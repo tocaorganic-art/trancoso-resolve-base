@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { BASE_URL } from "@/data/seoLocal";
 import { CONSENT_REOPEN_EVENT } from "@/utils/consent.js";
 import { AI_CHAT_SUSPENDED } from "@/lib/feature-flags";
+import { REVEILLON_PATH, REVEILLON_LABEL, reveillonAtivo } from "@/components/reveillon/ReveillonLanding";
 import { useApp } from "@/contexts/AppContext";
 import {
   Home, Calendar, Briefcase, UserCog,
@@ -312,6 +313,7 @@ export default function Layout({ children, currentPageName }) {
                   </>
                 ) : (
                   <>
+                    {reveillonAtivo() && <Link to={REVEILLON_PATH} className="text-sm font-semibold text-foreground hover:text-orange-500 transition-colors">{REVEILLON_LABEL}</Link>}
                     <Link to={createPageUrl("ComoFunciona")} className="text-sm font-semibold text-foreground hover:text-orange-500 transition-colors">{t('nav.howItWorks')}</Link>
                     <Link to={createPageUrl("ServicosCategoria")} className="text-sm font-semibold text-foreground hover:text-orange-500 transition-colors">{t('nav.services')}</Link>
                     <Link to={createPageUrl("SejaPrestador")} className="text-sm font-semibold text-foreground hover:text-orange-500 transition-colors">{t('nav.beProvider')}</Link>
@@ -407,6 +409,7 @@ export default function Layout({ children, currentPageName }) {
                   </>
                 ) : (
                   <>
+                    {reveillonAtivo() && <Link to={REVEILLON_PATH} className="block text-base font-semibold text-foreground hover:text-orange-500 py-3 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}>{REVEILLON_LABEL}</Link>}
                     <Link to={createPageUrl("ServicosCategoria")} className="block text-base font-semibold text-foreground hover:text-orange-500 py-3 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}>{t('nav.services')}</Link>
                     <Link to={createPageUrl("ComoFunciona")} className="block text-base font-semibold text-foreground hover:text-orange-500 py-3 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}>{t('nav.howItWorks')}</Link>
                     <Link to={createPageUrl("SejaPrestador")} className="block text-base font-semibold text-foreground hover:text-orange-500 py-3 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}>{t('nav.beProvider')}</Link>

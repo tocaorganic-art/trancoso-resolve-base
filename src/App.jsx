@@ -27,6 +27,7 @@ import ResetPassword from '@/pages/ResetPassword';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import { CONSENT_CHANGED_EVENT, activateOptionalTracking, readConsent } from '@/utils/consent.js';
 import { AI_CHAT_SUSPENDED } from '@/lib/feature-flags';
+import ReveillonLanding, { REVEILLON_PATH } from '@/components/reveillon/ReveillonLanding';
 // Páginas carregadas sob demanda (code-splitting) para reduzir o bundle inicial.
 const FilaVerificacaoPage = lazy(() => import('@/pages/FilaVerificacao'));
 const AdminPagamentosPage = lazy(() => import('@/pages/AdminPagamentos'));
@@ -207,9 +208,16 @@ const AuthenticatedApp = () => {
   }
 
   return (
+    <>
+    <ReveillonLanding
+      siteName="Trancoso Resolve"
+      utmSource="trancosoresolve"
+      theme={{ bar: "#1D1B18", text: "#FFFFFF", buttonBg: "#C1440E", buttonText: "#FFFFFF" }}
+    />
     <Suspense fallback={<RouteFallback />}>
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
+          <Route path={REVEILLON_PATH} element={<div />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -695,6 +703,7 @@ const AuthenticatedApp = () => {
         </Routes>
       </AnimatePresence>
     </Suspense>
+    </>
   );
 };
 

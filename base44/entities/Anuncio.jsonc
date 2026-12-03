@@ -4,23 +4,23 @@
   "properties": {
     "lojista_id": {
       "type": "string",
-      "description": "ID do lojista dono do anúncio"
+      "description": "ID do lojista dono do an\u00fancio"
     },
     "titulo": {
       "type": "string",
-      "description": "Título do anúncio"
+      "description": "T\u00edtulo do an\u00fancio"
     },
     "descricao": {
       "type": "string",
-      "description": "Descrição do anúncio"
+      "description": "Descri\u00e7\u00e3o do an\u00fancio"
     },
     "imagem_url": {
       "type": "string",
-      "description": "URL da imagem do anúncio"
+      "description": "URL da imagem do an\u00fancio"
     },
     "cta_label": {
       "type": "string",
-      "description": "Texto do botão de call-to-action"
+      "description": "Texto do bot\u00e3o de call-to-action"
     },
     "cta_url": {
       "type": "string",
@@ -28,16 +28,16 @@
     },
     "categoria": {
       "type": "string",
-      "description": "Categoria do anúncio"
+      "description": "Categoria do an\u00fancio"
     },
     "destino": {
       "type": "string",
-      "description": "Destino relacionado ao anúncio (ex: Trancoso, Arraial d'Ajuda)"
+      "description": "Destino relacionado ao an\u00fancio (ex: Trancoso, Arraial d'Ajuda)"
     },
     "ativo": {
       "type": "boolean",
       "default": true,
-      "description": "Se o anúncio está ativo e visível na plataforma"
+      "description": "Se o an\u00fancio est\u00e1 ativo e vis\u00edvel na plataforma"
     },
     "plano": {
       "type": "string",
@@ -46,27 +46,32 @@
         "destaque",
         "premium"
       ],
-      "description": "Plano de veiculação do anúncio"
+      "description": "Plano de veicula\u00e7\u00e3o do an\u00fancio"
     },
     "impressoes": {
       "type": "number",
       "default": 0,
-      "description": "Número de impressões do anúncio"
+      "description": "N\u00famero de impress\u00f5es do an\u00fancio"
     },
     "cliques": {
       "type": "number",
       "default": 0,
-      "description": "Número de cliques no CTA do anúncio"
+      "description": "N\u00famero de cliques no CTA do an\u00fancio"
     },
     "data_inicio": {
       "type": "string",
       "format": "date",
-      "description": "Data de início da veiculação"
+      "description": "Data de in\u00edcio da veicula\u00e7\u00e3o"
     },
     "data_fim": {
       "type": "string",
       "format": "date",
-      "description": "Data de término da veiculação"
+      "description": "Data de t\u00e9rmino da veicula\u00e7\u00e3o"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Descri\u00e7\u00e3o livre do registro para busca e IA (opcional, at\u00e9 1000 caracteres). O texto exibido ao p\u00fablico continua em 'descricao'."
     }
   },
   "required": [

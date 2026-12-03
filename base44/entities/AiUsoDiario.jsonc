@@ -10,6 +10,11 @@
       "type": "integer",
       "default": 1,
       "description": "Contagem de usos no dia para esta chave"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Descri\u00e7\u00e3o livre do registro (opcional, at\u00e9 1000 caracteres)."
     }
   },
   "required": [

@@ -9,19 +9,19 @@
         "pj"
       ],
       "default": "pf",
-      "description": "Pessoa física ou jurídica para o cadastro de Cliente"
+      "description": "Pessoa f\u00edsica ou jur\u00eddica para o cadastro de Cliente"
     },
     "cpf": {
       "type": "string",
-      "description": "CPF do cliente pessoa física"
+      "description": "CPF do cliente pessoa f\u00edsica"
     },
     "cnpj": {
       "type": "string",
-      "description": "CNPJ do cliente pessoa jurídica (obrigatório quando tipo_pessoa = pj)"
+      "description": "CNPJ do cliente pessoa jur\u00eddica (obrigat\u00f3rio quando tipo_pessoa = pj)"
     },
     "razao_social": {
       "type": "string",
-      "description": "Razão social da empresa (tipo_pessoa = pj)"
+      "description": "Raz\u00e3o social da empresa (tipo_pessoa = pj)"
     },
     "nome_fantasia": {
       "type": "string",
@@ -33,6 +33,11 @@
         "type": "string"
       },
       "description": "URLs de fotos do trabalho/empresa do cliente, enviadas no cadastro (opcional)"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Descri\u00e7\u00e3o livre do registro (opcional, at\u00e9 1000 caracteres)."
     }
   },
   "required": [

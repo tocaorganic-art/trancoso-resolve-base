@@ -126,7 +126,7 @@ describe('Formatação de moeda pt-BR', () => {
 
 /* ─── 4. Fórmulas da calculadora de cenário ──────────────────────────────── */
 describe('Fórmulas de cenário (ScenarioChart)', () => {
-  const FUNDADOR_PRICE = 59.9;
+  const FUNDADOR_PRICE = 59.99;
   const PROFISSIONAL_PRICE = 59;
 
   function calcScenario(providers) {
@@ -137,20 +137,20 @@ describe('Fórmulas de cenário (ScenarioChart)', () => {
     };
   }
 
-  it('100 prestadores: fundador = R$ 5.990', () => {
+  it('100 prestadores: fundador = R$ 5.999', () => {
     expect(calcScenario(100).fundador).toBe(5999);
   });
 
-  it('500 prestadores: fundador = R$ 29.950', () => {
-    expect(calcScenario(500).fundador).toBe(29950);
+  it('500 prestadores: fundador = R$ 29.995', () => {
+    expect(calcScenario(500).fundador).toBe(29995);
   });
 
   it('500 prestadores: profissional = R$ 29.500', () => {
     expect(calcScenario(500).profissional).toBe(29500);
   });
 
-  it('500 prestadores: total = R$ 59.450 (MRR cenário base)', () => {
-    expect(calcScenario(500).total).toBe(59450);
+  it('500 prestadores: total = R$ 59.495 (MRR cenário base)', () => {
+    expect(calcScenario(500).total).toBe(59495);
   });
 
   it('1000 prestadores: fundador = R$ 59.990', () => {
@@ -158,7 +158,7 @@ describe('Fórmulas de cenário (ScenarioChart)', () => {
   });
 
   it('preço do plano Fundador é R$ 59,99', () => {
-    expect(FUNDADOR_PRICE).toBe(59.9);
+    expect(FUNDADOR_PRICE).toBe(59.99);
   });
 
   it('preço do plano Profissional é R$ 59', () => {

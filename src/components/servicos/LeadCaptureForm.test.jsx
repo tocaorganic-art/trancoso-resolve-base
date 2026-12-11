@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+
+import { AppProvider } from '@/contexts/AppContext';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({
@@ -37,9 +39,9 @@ describe('Envio de lead sem WhatsApp público', () => {
     mocks.invoke.mockResolvedValue({ ok: true });
 
     render(
-      <MemoryRouter>
+      <AppProvider><MemoryRouter>
         <LeadCaptureForm serviceInterest="Limpeza" source="teste-mobile" />
-      </MemoryRouter>
+      </MemoryRouter></AppProvider>
     );
     fillForm();
     fireEvent.submit(screen.getByRole('button', { name: /Quero ser atendido/ }).closest('form'));
@@ -60,9 +62,9 @@ describe('Envio de lead sem WhatsApp público', () => {
     mocks.invoke.mockImplementation(() => invokePromise);
 
     render(
-      <MemoryRouter>
+      <AppProvider><MemoryRouter>
         <LeadCaptureForm serviceInterest="Limpeza" source="teste-mobile" />
-      </MemoryRouter>
+      </MemoryRouter></AppProvider>
     );
     fillForm();
     const form = screen.getByRole('button', { name: /Quero ser atendido/ }).closest('form');

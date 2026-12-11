@@ -1,5 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+
+import { AppProvider } from '@/contexts/AppContext';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import CookieConsent from '@/components/CookieConsent';
@@ -29,10 +31,10 @@ describe('consentimento e Meta Pixel', () => {
 
   it('inicializa o Pixel oficial após aceite e envia um único PageView', async () => {
     const view = render(
-      <MemoryRouter initialEntries={['/']}>
+      <AppProvider><MemoryRouter initialEntries={['/']}>
         <PageViewTracker />
         <CookieConsent />
-      </MemoryRouter>,
+      </MemoryRouter></AppProvider>,
     );
 
     expect(window.fbq).toBeUndefined();
@@ -47,10 +49,10 @@ describe('consentimento e Meta Pixel', () => {
     // Simula a ativação posterior do App e um rerender da mesma rota.
     initFacebookPixel();
     view.rerender(
-      <MemoryRouter initialEntries={['/']}>
+      <AppProvider><MemoryRouter initialEntries={['/']}>
         <PageViewTracker />
         <CookieConsent />
-      </MemoryRouter>,
+      </MemoryRouter></AppProvider>,
     );
 
     expect(pixelCalls(OFFICIAL_PIXEL_ID)).toHaveLength(1);
@@ -59,18 +61,18 @@ describe('consentimento e Meta Pixel', () => {
 
   it('mantém Pixel e PageView desativados quando marketing é recusado', async () => {
     const view = render(
-      <MemoryRouter initialEntries={['/']}>
+      <AppProvider><MemoryRouter initialEntries={['/']}>
         <PageViewTracker />
         <CookieConsent />
-      </MemoryRouter>,
+      </MemoryRouter></AppProvider>,
     );
 
     fireEvent.click(await screen.findByRole('button', { name: 'Rejeitar' }));
     view.rerender(
-      <MemoryRouter initialEntries={['/']}>
+      <AppProvider><MemoryRouter initialEntries={['/']}>
         <PageViewTracker />
         <CookieConsent />
-      </MemoryRouter>,
+      </MemoryRouter></AppProvider>,
     );
 
     expect(window.fbq).toBeUndefined();

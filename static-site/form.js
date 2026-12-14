@@ -29,6 +29,7 @@ if (form) {
       const r = await fetch(`https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/leads_resolve?key=${encodeURIComponent(cfg.apiKey)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: campos(pedido) }) });
       if (!r.ok) throw new Error('Firestore ' + r.status);
       form.hidden = true; ok.hidden = false;
+      document.dispatchEvent(new Event('resolve:lead'));
       const e2 = cfg.emailjs || {};
       if (e2.serviceId && e2.templateId && e2.publicKey) {
         fetch('https://api.emailjs.com/api/v1.0/email/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ service_id: e2.serviceId, template_id: e2.templateId, user_id: e2.publicKey, template_params: { nome: pedido.nome, whatsapp: pedido.whatsapp, evento: 'Trancoso Resolve (vitrine) ' + pedido.pagina, servicos: [pedido.servico, pedido.cidade].filter(Boolean).join(' | '), chegada: '', saida: '', pessoas: '', mensagem: pedido.mensagem, detalhes: '' } }) }).catch(() => {});

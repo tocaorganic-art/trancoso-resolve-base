@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const RAIZ = join(AQUI, '..');
-const SAIDA = join(AQUI, 'dist');
+const SAIDA = process.env.VITRINE_SAIDA || join(AQUI, 'dist'); // os testes geram em pasta temporária
 const BASE = 'https://trancosoresolve.com.br';
 export const WHATSAPP_LINK = 'https://wa.me/message/LTYBBLZ3AAIHO1';
 const WA_PATH = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z';
@@ -77,7 +77,7 @@ function rodape() {
 export function formulario(servicos, { servicoPadrao = '', cidadePadrao = '', pagina = '/', botao = 'Pedir orçamento' } = {}) {
   const opServ = ['<option value="">Escolha o serviço</option>', ...servicos.map((s) => `<option${s === servicoPadrao ? ' selected' : ''}>${esc(s)}</option>`)].join('');
   const opCid = ['<option value="">Escolha o local</option>', ...Object.values(CIDADES).map((c) => `<option${c === cidadePadrao ? ' selected' : ''}>${esc(c)}</option>`)].join('');
-  return `<form id="lead" class="form" data-pagina="${esc(pagina)}" novalidate>
+  return `<form id="lead" class="form" method="post" data-pagina="${esc(pagina)}" novalidate>
 <input type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" class="armadilha">
 <label>Seu nome<input name="nome" required maxlength="120" autocomplete="name"></label>
 <label>WhatsApp<input name="whatsapp" required maxlength="40" inputmode="tel" autocomplete="tel"></label>
@@ -98,7 +98,7 @@ export function pagina({ titulo, descricao, canonical, corpo, schema = [], robot
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:type" content="website"><meta property="og:image" content="${BASE}/brand/tr-og-link-1200x630.png">
 <link rel="icon" href="/brand/tr-casa-favicon-simplificado.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Nunito.woff2" as="font" type="font/woff2" crossorigin>${CSS_LINK}${ld}</head>
-<body>${cabecalho()}<main>${corpo}</main>${rodape()}<script src="/config.js"></script><script src="/form.js" defer></script></body></html>`;
+<body>${cabecalho()}<main>${corpo}</main>${rodape()}<script src="/config.js"></script><script src="/analytics.js" defer></script><script src="/form.js" defer></script></body></html>`;
 }
 
 export function paginaServico(s, todosServicos) {
@@ -149,6 +149,7 @@ export function construir() {
   copyFileSync(join(RAIZ, 'src/styles/brand/fonts/Nunito-VariableFont_wght.woff2'), join(SAIDA, 'fonts/Nunito.woff2'));
   copyFileSync(join(AQUI, 'site.css'), join(SAIDA, 'site.css'));
   copyFileSync(join(AQUI, 'form.js'), join(SAIDA, 'form.js'));
+  copyFileSync(join(AQUI, 'analytics.js'), join(SAIDA, 'analytics.js'));
   writeFileSync(join(SAIDA, 'index.html'), paginaHome(servicos));
   for (const s of servicos) {
     mkdirSync(join(SAIDA, 'servicos', s.slug), { recursive: true });
@@ -156,7 +157,7 @@ export function construir() {
   }
   writeFileSync(join(SAIDA, '404.html'), pagina({ titulo: 'Página não encontrada | Trancoso Resolve', descricao: 'Página não encontrada.', canonical: BASE + '/', robots: 'noindex', corpo: '<section class="hero"><h1>Essa página não existe.</h1><p class="lead">Volte para o início e encontre quem resolve.</p><a class="btn btn-main" href="/">Ir para o início</a></section>' }));
   const env = { ...lerEnv(join(AQUI, '.env.local')), ...process.env };
-  const cfg = { projectId: env.VITE_FIREBASE_PROJECT_ID || '', apiKey: env.VITE_FIREBASE_API_KEY || '', emailjs: { serviceId: env.VITE_EMAILJS_SERVICE_ID || '', templateId: env.VITE_EMAILJS_TEMPLATE_ID || '', publicKey: env.VITE_EMAILJS_PUBLIC_KEY || '' }, whatsapp: WHATSAPP_LINK };
+  const cfg = { projectId: env.VITE_FIREBASE_PROJECT_ID || '', apiKey: env.VITE_FIREBASE_API_KEY || '', emailjs: { serviceId: env.VITE_EMAILJS_SERVICE_ID || '', templateId: env.VITE_EMAILJS_TEMPLATE_ID || '', publicKey: env.VITE_EMAILJS_PUBLIC_KEY || '' }, whatsapp: WHATSAPP_LINK, ga4: env.VITE_GA4_ID || 'G-3KF75243B4', pixel: env.VITE_META_PIXEL_ID || '1469130194903035' };
   writeFileSync(join(SAIDA, 'config.js'), `window.RESOLVE_CFG=${JSON.stringify(cfg)};`);
   const urls = [BASE + '/', ...servicos.map((s) => s.canonicalUrl)];
   writeFileSync(join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);

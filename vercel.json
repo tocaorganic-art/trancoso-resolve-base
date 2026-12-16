@@ -269,6 +269,22 @@
       "destination": "/costa-do-descobrimento.html"
     },
     {
+      "source": "/CadastroNovo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/CadastroTipo",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/index.html"
+    },
+    {
       "source": "/((?!sitemap\\.xml$|robots\\.txt$).*)",
       "destination": "/index.html"
     }

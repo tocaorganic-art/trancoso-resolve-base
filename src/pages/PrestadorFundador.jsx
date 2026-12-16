@@ -11,7 +11,7 @@ import FounderCounter from "@/components/prestador-fundador/FounderCounter";
 import FounderBadge from "@/components/prestador-fundador/FounderBadge";
 
 const BENEFICIOS = [
-  { icon: ShieldCheck, title: "Perfil verificado", desc: "Selo de prestador verificado pela plataforma." },
+  { icon: ShieldCheck, title: "Perfil na nossa rede", desc: "Perfil de prestador da nossa rede na plataforma." },
   { icon: Search, title: "Mais visibilidade regional", desc: "Destaque nas buscas de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro." },
   { icon: CalendarCheck, title: "Até 10 serviços ativos", desc: "Cadastre até 10 serviços simultaneamente no seu perfil." },
   { icon: MessageSquare, title: "Contato direto com clientes", desc: "Receba pedidos e converse diretamente pelo chat da plataforma." },
@@ -24,7 +24,7 @@ const BENEFICIOS = [
 const PASSOS = [
   { n: 1, title: "Crie sua conta", desc: "Cadastro gratuito como prestador na Trancoso Resolve." },
   { n: 2, title: "Cadastre seus serviços", desc: "Adicione até 10 serviços com fotos e descrição." },
-  { n: 3, title: "Envie os dados para verificação", desc: "Documento de identidade e autorização para consulta de antecedentes." },
+  { n: 3, title: "Complete seu perfil", desc: "Foto, biografia, especialidades, região e preços." },
   { n: 4, title: "Aguarde a aprovação", desc: "Nossa equipe analisa e aprova prestadores elegíveis." },
   { n: 5, title: "Escolha o plano Profissional", desc: "GRÁTIS para os 100 primeiros: 2 meses sem cartão e sem cobrança. Sem comissão." },
   { n: 6, title: "Receba o Selo Fundador", desc: "Se ainda houver vagas, você recebe o Selo Prestador Fundador." },
@@ -33,7 +33,7 @@ const PASSOS = [
 const FAQ = [
   {
     q: "Quem pode participar?",
-    r: "Prestadores de serviços que concluírem o cadastro, enviarem a documentação e forem aprovados na verificação de antecedentes. A promoção é exclusiva para prestadores. Lojistas não participam desta oferta.",
+    r: "Prestadores de serviços que concluírem o cadastro e completarem o perfil. A promoção é exclusiva para prestadores. Lojistas não participam desta oferta.",
   },
   {
     q: "Como funciona o período grátis?",
@@ -64,12 +64,12 @@ const FAQ = [
     r: "Não. Caso volte futuramente, você ficará sujeito ao preço e às condições vigentes na época, e não recuperará automaticamente o Selo Fundador.",
   },
   {
-    q: "Como funciona a verificação?",
-    r: "Enviamos documento de identidade e autorizamos a consulta de antecedentes criminais (LGPD). A aprovação é feita pela nossa equipe. A verificação é obrigatória para receber o Selo Fundador.",
+    q: "Como funciona a entrada na rede?",
+    r: "Complete o perfil com serviços, fotos, região e preços. A equipe confere as informações apresentadas e a disponibilidade por data.",
   },
   {
     q: "O cadastro garante uma vaga?",
-    r: "Não. O cadastro e a verificação são pré-requisitos, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis entre as 100. A concessão é por ordem de aprovação.",
+    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis entre as 100. A concessão é por ordem de aprovação.",
   },
   {
     q: "O que acontece quando as 100 vagas acabarem?",

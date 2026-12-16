@@ -30,7 +30,7 @@ const PLANO = {
     "Serviços ativos simultâneos",
     "Destaque nas buscas da região",
     "Agenda integrada de atendimentos",
-    "Selo de prestador verificado",
+    "Selo de prestador da nossa rede",
     "Selo Prestador Fundador para os primeiros 100 aprovados",
     "Sem comissão sobre os serviços",
     "Negociação direta com o cliente",
@@ -304,7 +304,7 @@ export default function PlanosPage() {
         <div className="text-center mb-12">
           <p className="text-muted-foreground text-sm flex items-center justify-center gap-2">
             <Users className="w-5 h-5 text-orange-500" />
-            Junte-se aos primeiros prestadores verificados de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro
+            Junte-se aos primeiros prestadores da nossa rede de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro
           </p>
         </div>
 

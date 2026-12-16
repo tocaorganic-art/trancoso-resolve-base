@@ -1,7 +1,7 @@
 import { Crown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-// Selo Prestador Fundador — visual distinto do selo de prestador verificado.
+// Selo Prestador Fundador — visual distinto do selo de prestador da nossa rede.
 // Exibe a posição única do fundador quando disponível.
 export default function FounderBadge({ position, className, size = "md" }) {
   const sizes = {

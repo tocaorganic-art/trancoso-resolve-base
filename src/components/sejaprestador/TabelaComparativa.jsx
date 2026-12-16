@@ -9,7 +9,7 @@ const items = [
   { label: 'Gestão de agenda integrada com IA', solo: false, toca: true },
   { label: 'Avaliações e reputação online', solo: false, toca: true },
   { label: 'Agente de IA e suporte 24h', solo: false, toca: true },
-  { label: 'Pagamento garantido e seguro', solo: false, toca: true },
+  { label: 'Pagamento combinado antes do serviço', solo: false, toca: true },
   { label: 'Visibilidade em buscas locais', solo: 'Parcial', toca: true },
   { label: 'Criação de imagens com IA (Toca Vision)', solo: false, toca: true },
 ];

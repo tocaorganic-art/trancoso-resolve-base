@@ -273,6 +273,10 @@
       "destination": "/CadastroNovo.html"
     },
     {
+      "source": "/MeuPerfilPrestador",
+      "destination": "/MeuPerfilPrestador.html"
+    },
+    {
       "source": "/CadastroTipo",
       "destination": "/CadastroTipo.html"
     },

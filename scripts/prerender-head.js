@@ -81,6 +81,12 @@ const ROUTES = [
     noIndex: true,
   },
   {
+    path: '/MeuPerfilPrestador',
+    title: 'Meu Perfil de Prestador | Trancoso Resolve',
+    description: 'Gerencie seu perfil de prestador na Trancoso Resolve.',
+    noIndex: true,
+  },
+  {
     path: '/CadastroTipo',
     title: 'Cadastro | Trancoso Resolve',
     description: 'Crie sua conta na Trancoso Resolve com e-mail e senha.',

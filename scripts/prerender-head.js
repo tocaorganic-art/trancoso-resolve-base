@@ -60,8 +60,8 @@ const ROUTES = [
   },
   {
     path: '/About',
-    title: 'Sobre a Trancoso Resolve | Plataforma de Serviços Verificados na Costa do Descobrimento',
-    description: 'Conheça a Trancoso Resolve: a vitrine digital oficial que conecta moradores, turistas e prestadores verificados em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva.',
+    title: 'Sobre a Trancoso Resolve | Profissionais da nossa rede na Costa do Descobrimento',
+    description: 'Conheça a Trancoso Resolve: a vitrine digital oficial que conecta moradores, turistas e prestadores da nossa rede em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva.',
   },
   {
     path: '/Contact',

@@ -17,7 +17,7 @@ const FAQ_CATEGORIES = [
     items: [
       {
         question: 'O que é o Trancoso Resolve?',
-        answer: 'Somos a plataforma que conecta clientes a prestadores de serviços verificados em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva. Você encontra diaristas, eletricistas, cozinheiros, Jardineiros e muitos outros profissionais, com avaliações reais e agenda online.'
+        answer: 'Somos a plataforma que conecta clientes a prestadores de serviços da nossa rede em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva. Você encontra diaristas, eletricistas, cozinheiros, Jardineiros e muitos outros profissionais, com avaliações reais e agenda online.'
       },
       {
         question: 'Quanto custa para usar a plataforma?',
@@ -44,7 +44,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Como sei que um profissional é confiável?',
-        answer: 'Procure pelo selo "Verificado": significa que o prestador passou por verificação de identidade e consulta de antecedentes criminais. Leia também as avaliações de outros clientes e confira o portfólio de trabalhos.'
+        answer: 'Confira o perfil, as avaliações de outros clientes e o portfólio de trabalhos. A disponibilidade é confirmada por data antes da proposta.'
       },
       {
         question: 'Como funciona o pagamento?',
@@ -70,8 +70,8 @@ const FAQ_CATEGORIES = [
         answer: 'Acesse "Seja um Prestador", crie sua conta e complete seu perfil com foto, bio, especialidades e preços. Quanto mais completo o perfil, mais solicitações você recebe.'
       },
       {
-        question: 'Como consigo o selo de Verificado?',
-        answer: 'No seu perfil de prestador, envie uma foto do seu documento e autorize a consulta de antecedentes. Nossa equipe analisa e, aprovado, o selo aparece automaticamente, o que aumenta muito a confiança dos clientes.'
+        question: 'Como entro para a rede de prestadores?',
+        answer: 'Complete seu perfil de prestador com serviços, fotos e região de atendimento. Nossa equipe confere as informações do perfil e a disponibilidade por data.'
       },
       {
         question: 'Quanto pago para usar a plataforma?',
@@ -128,7 +128,7 @@ export default function AjudaFaq() {
 
   useSEO({
     title: 'FAQ e Ajuda',
-    description: 'Dúvidas frequentes sobre o Trancoso Resolve: como contratar profissionais verificados, planos, pagamentos, verificação de prestadores e segurança.',
+    description: 'Dúvidas frequentes sobre o Trancoso Resolve: como contratar profissionais da nossa rede, planos, pagamentos, disponibilidade e segurança.',
     canonical: '/ajuda',
   });
 
@@ -201,7 +201,7 @@ export default function AjudaFaq() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar dúvida (ex: cancelar, verificado, plano...)"
+            placeholder="Buscar dúvida (ex: cancelar, disponibilidade, plano...)"
             className="pl-10"
             aria-label="Buscar nas perguntas frequentes"
           />

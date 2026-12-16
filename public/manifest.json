@@ -1,7 +1,7 @@
 {
-  "name": "Trancoso Resolve | Profissionais Verificados",
+  "name": "Trancoso Resolve | Profissionais da nossa rede",
   "short_name": "Trancoso Resolve",
-  "description": "Encontre profissionais verificados para todos os tipos de serviço em Trancoso, Bahia. Diaristas, eletricistas, encanadores, jardineiros e muito mais.",
+  "description": "Encontre profissionais da nossa rede para todos os tipos de serviço em Trancoso, Bahia. Diaristas, eletricistas, encanadores, jardineiros e muito mais.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -39,7 +39,7 @@
     {
       "name": "Buscar Serviços",
       "short_name": "Buscar",
-      "description": "Busque profissionais verificados em Trancoso",
+      "description": "Busque profissionais da nossa rede em Trancoso",
       "url": "/ServicosCategoria",
       "icons": [
         {

@@ -49,13 +49,13 @@ export default function PoliticaPrivacidade() {
           <ul className="list-disc pl-6 space-y-2">
             <li>Criar e gerenciar sua conta</li>
             <li>Processar pagamentos e assinaturas</li>
-            <li>Verificação de identidade (verificação de antecedentes)</li>
+            <li>Organização do perfil e confirmação de disponibilidade por data</li>
             <li>Melhorar a experiência do usuário</li>
             <li>Conformidade legal e combate ao abuso</li>
           </ul>
           <h3 className="text-xl font-semibold text-foreground mt-6">Bases Legais do Tratamento (art. 7º da LGPD)</h3>
           <ul className="list-disc pl-6 space-y-2">
-            <li><strong>Consentimento:</strong> marketing, cookies de analytics, comunicações opcionais e verificação de antecedentes criminais (dado sensível, tratado apenas mediante autorização expressa do prestador, nos termos do art. 11 da LGPD).</li>
+            <li><strong>Consentimento:</strong> marketing, cookies de analytics e comunicações opcionais.</li>
             <li><strong>Execução de contrato:</strong> criação de conta, cadastro de prestador/cliente, assinatura de planos e processamento de pagamentos.</li>
             <li><strong>Legítimo interesse:</strong> segurança da plataforma, prevenção a fraudes e combate ao abuso.</li>
             <li><strong>Cumprimento de obrigação legal ou regulatória:</strong> retenção de dados fiscais/financeiros pelo prazo exigido em lei (ver seção 6: Retenção de Dados).</li>

@@ -36,7 +36,7 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">2. Descrição do Serviço</h2>
           <p>
-            A Trancoso Resolve é uma plataforma digital que conecta clientes com prestadores de serviços verificados em Trancoso, Bahia. Oferecemos serviços nas categorias de limpeza, reparos, jardinagem, culinária e outros serviços especializados.
+            A Trancoso Resolve é uma plataforma digital que conecta clientes com prestadores de serviços da nossa rede em Trancoso, Bahia. Oferecemos serviços nas categorias de limpeza, reparos, jardinagem, culinária e outros serviços especializados.
           </p>
         </motion.section>
 
@@ -100,7 +100,7 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">8. Verificação e Segurança</h2>
           <p>
-            Todos os prestadores são submetidos a verificações de identidade e antecedentes. A Trancoso Resolve não garante a honestidade, integridade ou comportamento de nenhum usuário, mas se compromete a investigar comportamentos suspeitos.
+            A disponibilidade é confirmada por data antes da proposta. A Trancoso Resolve não garante a honestidade, integridade ou comportamento de nenhum usuário, mas se compromete a investigar comportamentos suspeitos.
           </p>
         </motion.section>
 

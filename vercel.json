@@ -270,19 +270,19 @@
     },
     {
       "source": "/CadastroNovo",
-      "destination": "/index.html"
+      "destination": "/CadastroNovo.html"
     },
     {
       "source": "/CadastroTipo",
-      "destination": "/index.html"
+      "destination": "/CadastroTipo.html"
     },
     {
       "source": "/login",
-      "destination": "/index.html"
+      "destination": "/login.html"
     },
     {
       "source": "/register",
-      "destination": "/index.html"
+      "destination": "/register.html"
     },
     {
       "source": "/((?!sitemap\\.xml$|robots\\.txt$).*)",

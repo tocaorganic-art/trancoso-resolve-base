@@ -6,7 +6,6 @@ import { UserPlus, Mail, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
-import GoogleIcon from "@/components/GoogleIcon";
 import { toast } from "@/components/ui/use-toast";
 import { withTimeout } from "@/lib/utils";
 
@@ -43,7 +42,7 @@ function FloatingInput({ id, label, type = 'text', value, onChange, ...props }) 
 export default function Register() {
   useEffect(() => {
     document.title = 'Cadastrar | Trancoso Resolve';
-    const desc = 'Crie sua conta na Trancoso Resolve. Conecte-se com os melhores profissionais verificados de Trancoso, Bahia.';
+    const desc = 'Crie sua conta na Trancoso Resolve com e-mail e senha. Profissionais da nossa rede, com disponibilidade confirmada por data.';
     let m = document.querySelector('meta[name="description"]');
     if (m) m.content = desc;
   }, []);
@@ -82,7 +81,7 @@ export default function Register() {
       if (result?.access_token) {
         base44.auth.setToken(result.access_token);
       }
-      window.location.href = "/CadastroTipo";
+      window.location.href = "/CadastroNovo";
     } catch (err) {
       setError(err.message || "Invalid verification code");
     } finally {
@@ -103,9 +102,6 @@ export default function Register() {
     }
   };
 
-  const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", "/CadastroTipo");
-  };
 
   if (showOtp) {
     return (
@@ -186,32 +182,6 @@ export default function Register() {
         </>
       }
     >
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2, duration: 0.4 }}
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.97 }}
-      >
-        <Button
-          variant="outline"
-          className="w-full h-12 text-sm font-medium mb-6 border-border text-foreground hover:bg-muted"
-          onClick={handleGoogle}
-        >
-          <GoogleIcon className="w-5 h-5 mr-2" />
-          Continuar com Google
-        </Button>
-      </motion.div>
-
-      <div className="relative my-4">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-2 text-muted-foreground">ou</span>
-        </div>
-      </div>
-
       <AnimatePresence>
         {error && (
           <motion.div

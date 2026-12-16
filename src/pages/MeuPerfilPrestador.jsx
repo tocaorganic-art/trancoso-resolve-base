@@ -10,8 +10,6 @@ import ResponsiveSelect from '@/components/ui/ResponsiveSelect';
 import { Loader2, User, Camera, AlertCircle, ImagePlus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import PortfolioGallery from '@/components/perfil/PortfolioGallery';
-import VerificacaoStatusCard from '@/components/verificacao/VerificacaoStatusCard';
-import VerificacaoBadge from '@/components/verificacao/VerificacaoBadge';
 import { toast } from 'sonner';
 import ServiceLocationMap from '@/components/map/ServiceLocationMap';
 import { Progress } from '@/components/ui/progress';
@@ -22,14 +20,6 @@ import SecurityBadge from '@/components/security/SecurityBadge';
 const occupations = ["Limpeza", "Garçom", "Pedreiro", "Jardinagem", "Babá", "Eletricista", "Encanador", "Pintor", "Cozinheiro", "Outro"];
 const priceRanges = ["$", "$$", "$$$"];
 const paymentMethods = ["Dinheiro", "PIX", "Cartão de Débito", "Cartão de Crédito"];
-
-const formatCpf = (value) => {
-  const digits = value.replace(/\D/g, '').substring(0, 11);
-  if (digits.length > 9) return `${digits.slice(0,3)}.${digits.slice(3,6)}.${digits.slice(6,9)}-${digits.slice(9)}`;
-  if (digits.length > 6) return `${digits.slice(0,3)}.${digits.slice(3,6)}.${digits.slice(6)}`;
-  if (digits.length > 3) return `${digits.slice(0,3)}.${digits.slice(3)}`;
-  return digits;
-};
 
 const formatCnpj = (value) => {
   const digits = value.replace(/\D/g, '').substring(0, 14);
@@ -138,18 +128,9 @@ function MeuPerfilPrestadorContent() {
     enabled: !!user,
   });
 
-  const { data: providerPrivate } = useQuery({
-    queryKey: ['myServiceProviderPrivate', provider?.id],
-    queryFn: async () => {
-      if (!provider?.id) return null;
-      const results = await base44.entities.ServiceProviderPrivate.filter({ service_provider_id: provider.id });
-      return results[0] || null;
-    },
-    enabled: !!provider?.id,
-  });
 
   const [formData, setFormData] = useState(null);
-  const [uploading, setUploading] = useState({ profile: false, document: false, cover: false });
+  const [uploading, setUploading] = useState({ profile: false, cover: false });
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
@@ -166,10 +147,6 @@ function MeuPerfilPrestadorContent() {
           lng: provider.location?.lng || -39.0931, // Default Trancoso lng
           address: provider.location?.address || '',
         },
-        // Campos sensíveis lidos de ServiceProviderPrivate (LGPD)
-        cpf: providerPrivate?.cpf || '',
-        data_nascimento: providerPrivate?.data_nascimento || '',
-        nome_mae: providerPrivate?.nome_mae || '',
       });
     } else if (!isLoadingProvider) {
       setFormData({
@@ -186,54 +163,31 @@ function MeuPerfilPrestadorContent() {
         location: { city: 'Trancoso', coverage_radius_km: 5, lat: -16.5925, lng: -39.0931, address: '' },
         portfolio_images: [],
         payment_methods: [],
-        verification_document_url: '',
         cover_photo_url: '',
         full_body_photo_url: '',
         tipo_pessoa: 'pf',
-        cpf: '',
-        data_nascimento: '',
-        nome_mae: '',
         cnpj: '',
         tem_ponto_fisico_em_trancoso: false,
         razao_social: '',
         nome_fantasia: '',
       });
     }
-  }, [provider, providerPrivate, isLoadingProvider, user]);
+  }, [provider, isLoadingProvider, user]);
 
 
 
   const mutation = useMutation({
     mutationFn: async (data) => {
-      const PRIVATE_FIELDS = ['cpf', 'data_nascimento', 'nome_mae'];
+      const SENSITIVE_FIELDS = ['cpf', 'data_nascimento', 'nome_mae', 'verification_document_url'];
       const { id, ...rest } = data;
-      const privateData = {};
       const publicData = {};
       for (const [k, v] of Object.entries(rest)) {
-        if (PRIVATE_FIELDS.includes(k)) {
-          privateData[k] = v;
-        } else {
-          publicData[k] = v;
-        }
+        if (!SENSITIVE_FIELDS.includes(k)) publicData[k] = v;
       }
-      // Salva campos públicos no ServiceProvider
-      let providerId = id;
       if (id) {
         await base44.entities.ServiceProvider.update(id, publicData);
       } else {
-        const created = await base44.entities.ServiceProvider.create(publicData);
-        providerId = created.id;
-      }
-      // Salva campos sensíveis no ServiceProviderPrivate (LGPD)
-      if (Object.values(privateData).some(v => v)) {
-        if (providerPrivate?.id) {
-          await base44.entities.ServiceProviderPrivate.update(providerPrivate.id, privateData);
-        } else {
-          await base44.entities.ServiceProviderPrivate.create({
-            service_provider_id: providerId,
-            ...privateData,
-          });
-        }
+        await base44.entities.ServiceProvider.create(publicData);
       }
     },
     onMutate: async (newData) => {
@@ -316,8 +270,6 @@ function MeuPerfilPrestadorContent() {
         handleInputChange('cover_photo_url', file_url);
       } else if (type === 'fullbody') {
         handleInputChange('full_body_photo_url', file_url);
-      } else if (type === 'document') {
-        handleInputChange('verification_document_url', file_url);
       }
       toast.success('Upload concluído!');
     } catch (error) {
@@ -488,25 +440,16 @@ function MeuPerfilPrestadorContent() {
                   onValueChange={(v) => handleInputChange('tipo_pessoa', v)}
                   placeholder="Tipo de Pessoa"
                   options={[
-                    { value: 'pf', label: 'Pessoa Física (CPF)' },
+                    { value: 'pf', label: 'Pessoa Física' },
                     { value: 'mei', label: 'MEI: Microempreendedor Individual' },
-                    { value: 'pj', label: 'Empresa / PJ (CNPJ)' },
+                    { value: 'pj', label: 'Empresa / PJ' },
                   ]}
                 />
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="cpf">CPF do responsável <span className="text-red-500">*</span></Label>
-                  <Input
-                    id="cpf"
-                    placeholder="000.000.000-00"
-                    value={formatCpf(formData.cpf || '')}
-                    onChange={(e) => handleInputChange('cpf', formatCpf(e.target.value))}
-                  />
-                </div>
                 {(formData.tipo_pessoa === 'mei' || formData.tipo_pessoa === 'pj') && (
                   <div>
-                    <Label htmlFor="cnpj">CNPJ <span className="text-red-500">*</span></Label>
+                    <Label htmlFor="cnpj">CNPJ (opcional)</Label>
                     <Input
                       id="cnpj"
                       placeholder="00.000.000/0000-00"
@@ -515,19 +458,6 @@ function MeuPerfilPrestadorContent() {
                     />
                   </div>
                 )}
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <Label htmlFor="data_nascimento">Data de Nascimento <span className="text-red-500">*</span></Label>
-                  <Input
-                    id="data_nascimento"
-                    type="date"
-                    required
-                    value={formData.data_nascimento || ''}
-                    onChange={(e) => handleInputChange('data_nascimento', e.target.value)}
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">Necessário para verificação de antecedentes criminais.</p>
-                </div>
                 </div>
               {(formData.tipo_pessoa === 'mei' || formData.tipo_pessoa === 'pj') && (
                 <>
@@ -703,15 +633,6 @@ function MeuPerfilPrestadorContent() {
                   ))}
                 </div>
               </div>
-            </div>
-
-            {/* Verificação */}
-            <div className="space-y-4 pt-2">
-              <h3 className="text-lg font-semibold border-b pb-2 flex items-center gap-2">
-                Verificação de Identidade
-                {provider?.verified && <VerificacaoBadge verified showLabel size="md" />}
-              </h3>
-              {user && <VerificacaoStatusCard user={user} />}
             </div>
 
             {/* Ações */}

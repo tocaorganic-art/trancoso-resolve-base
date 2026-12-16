@@ -27,3 +27,14 @@ test('login e registro ocultam Google e apontam para CadastroNovo', async () => 
   assert.match(register, /\/CadastroNovo/);
   assert.match(config, /"CadastroNovo": CadastroNovo/);
 });
+
+test('MeuPerfilPrestador tem rota direta e nao coleta dado sensivel', async () => {
+  const profile = await read('../src/pages/MeuPerfilPrestador.jsx');
+  const vercel = await read('../vercel.json');
+  const prerender = await read('../scripts/prerender-head.js');
+  assert.match(vercel, /"source": "\/MeuPerfilPrestador"/);
+  assert.match(vercel, /"destination": "\/MeuPerfilPrestador\.html"/);
+  assert.match(prerender, /path: '\/MeuPerfilPrestador'/);
+  assert.doesNotMatch(profile, /CPF do responsável|Data de Nascimento|nome da mãe|antecedentes|VerificacaoStatusCard|ServiceProviderPrivate/);
+  assert.doesNotMatch(profile, /htmlFor="cpf"|htmlFor="data_nascimento"|type="date"/);
+});

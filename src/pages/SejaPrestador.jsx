@@ -257,7 +257,7 @@ export default function SejaPrestadorPage() {
             Conecte-se a uma audiência VIP de moradores, proprietários de villas e turistas de alto padrão que buscam exatamente o que você oferece. Sem custo de marketing. Sem intermediários.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to={createPageUrl('CadastroTipo')}>
+            <Link to={createPageUrl('CadastroNovo')}>
               <Button size="lg" className="bg-linear-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-lg px-10 shadow-xl shadow-orange-900/30 min-h-[52px] w-full sm:w-auto">
                 Cadastre-se Agora, É Grátis
               </Button>

@@ -193,7 +193,7 @@ const AuthenticatedApp = () => {
     userTypeUndefined &&
     GATED_PATHS.includes(location.pathname)
   ) {
-    return <Navigate to="/CadastroTipo" replace />;
+    return <Navigate to="/CadastroNovo" replace />;
   }
 
   // Chat IA suspenso (decisão do Tony, Rodada 3 — ver feature-flags.js):

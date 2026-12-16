@@ -6,8 +6,8 @@ const selos = [
     color: 'text-blue-600',
     bg: 'bg-blue-50',
     border: 'border-blue-100',
-    title: 'Prestador Verificado',
-    description: 'Documentos e identidade conferidos pela equipe Trancoso Resolve, garantindo segurança e confiança.',
+    title: 'Profissional da nossa rede',
+    description: 'Disponibilidade confirmada por data antes de cada proposta, sem promessa de volume de pedidos.',
   },
   {
     icon: Star,

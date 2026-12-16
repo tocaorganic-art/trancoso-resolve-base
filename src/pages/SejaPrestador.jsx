@@ -69,7 +69,7 @@ export default function SejaPrestadorPage() {
 
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = "Cadastre-se como prestador de serviços em Trancoso Resolve. Receba clientes verificados, custo zero de marketing, gestão com IA e construa sua reputação online.";
+    meta.content = "Cadastre-se como prestador de serviços em Trancoso Resolve. Receba pedidos de clientes, custo zero de marketing, gestão com IA e construa sua reputação online.";
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -85,7 +85,7 @@ export default function SejaPrestadorPage() {
 
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
-    ogDesc.content = 'Cadastre-se como prestador de serviços em Trancoso Resolve. Receba clientes verificados, custo zero de marketing, gestão com IA e construa sua reputação online.';
+    ogDesc.content = 'Cadastre-se como prestador de serviços em Trancoso Resolve. Receba pedidos de clientes, custo zero de marketing, gestão com IA e construa sua reputação online.';
 
     const schemaId = 'schema-seja-prestador';
     const existing = document.getElementById(schemaId);
@@ -268,7 +268,7 @@ export default function SejaPrestadorPage() {
               </Button>
             </Link>
           </div>
-          <p className="text-slate-400 text-xs mt-6">Todos os prestadores passam por verificação de identidade e análise de antecedentes.</p>
+          <p className="text-slate-400 text-xs mt-6">Profissionais da nossa rede, com disponibilidade confirmada por data para cada pedido.</p>
         </motion.div>
       </div>
 

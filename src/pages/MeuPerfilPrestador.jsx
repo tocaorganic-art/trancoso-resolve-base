@@ -294,9 +294,6 @@ function MeuPerfilPrestadorContent() {
       newErrors.photo_url = 'Foto de perfil é obrigatória para o seu perfil.';
     }
 
-    if (!formData.cover_photo_url || formData.cover_photo_url.trim() === '') {
-      newErrors.cover_photo_url = 'Foto de capa é obrigatória.';
-    }
 
     
     if (!formData.phone || formData.phone.trim() === '') {
@@ -305,11 +302,7 @@ function MeuPerfilPrestadorContent() {
       newErrors.phone = 'Telefone inválido. Use o formato (XX) XXXXX-XXXX.';
     }
     
-    if (!formData.bio || formData.bio.trim() === '') {
-      newErrors.bio = 'Biografia é obrigatória.';
-    } else if (formData.bio.length < 50) {
-      newErrors.bio = `Biografia muito curta. Escreva pelo menos 50 caracteres (você digitou ${formData.bio.length}).`;
-    }
+    // Foto de capa e biografia são opcionais para cadastro rápido.
     
     if (!formData.rates?.hourly && !formData.rates?.daily) {
       newErrors.rates = 'Informe pelo menos um valor (por hora ou por dia) para seus serviços.';
@@ -404,7 +397,7 @@ function MeuPerfilPrestadorContent() {
             {/* Foto de Capa */}
             <div className="space-y-2">
               <Label>
-                Foto de Capa <span className="text-red-500">*</span>
+                Foto de Capa (opcional)
                 <span className="ml-2 text-xs font-normal text-muted-foreground">JPG/PNG/WebP · máx. 5MB · proporção 16:9</span>
               </Label>
               <div className={`relative w-full aspect-video rounded-xl overflow-hidden border-2 border-dashed flex items-center justify-center bg-muted ${errors.cover_photo_url ? 'border-red-400' : 'border-border'}`}>
@@ -548,12 +541,12 @@ function MeuPerfilPrestadorContent() {
             <div>
               <div className="flex items-center justify-between mb-1">
                 <Label htmlFor="bio">
-                  Sobre mim (Biografia) <span className="text-red-500">*</span>
+                  Sobre mim (Biografia, opcional)
                 </Label>
                 <span className={`text-xs font-medium ${
                   (formData.bio?.length || 0) >= 50 ? 'text-[#3E8E5A]' : 'text-red-500'
                 }`}>
-                  {formData.bio?.length || 0}/50 {(formData.bio?.length || 0) >= 50 ? '✓ Mínimo atingido' : `caracteres mínimos`}
+                  {formData.bio?.length || 0} caracteres, opcional
                 </span>
               </div>
               <Textarea 

@@ -35,7 +35,7 @@ export default function CostaDoDescobrimento() {
               orçamento.
             </p>
             <p>
-              Para quem oferece serviço, o cadastro começa com dois meses grátis sem cartão, e os cem primeiros
+              Para quem oferece serviço, o cadastro é grátis até 12/01/2027 sem cartão, na oferta de Natal, e os primeiros
               prestadores da região recebem o Selo Fundador. Para quem contrata, buscar e falar com o profissional não
               tem custo.
             </p>

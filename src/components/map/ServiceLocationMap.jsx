@@ -11,7 +11,7 @@ const trancosoDefault = { lat: -16.5925, lng: -39.0931 };
 function loadGoogleMaps() {
   return new Promise((resolve, reject) => {
     if (!GOOGLE_MAPS_API_KEY) {
-      reject(new Error('Google Maps não configurado'));
+      reject(new Error('Mapa indisponível no momento. Digite seu endereço acima e toque em Buscar para salvar, sem travar seu cadastro.'));
       return;
     }
     if (window.google?.maps) { resolve(); return; }
@@ -25,7 +25,7 @@ function loadGoogleMaps() {
     script.async = true;
     script.defer = true;
     script.onload = resolve;
-    script.onerror = () => reject(new Error('Falha ao carregar Google Maps'));
+    script.onerror = () => reject(new Error('Mapa indisponível no momento. Digite seu endereço acima e toque em Buscar para salvar, sem travar seu cadastro.'));
     document.head.appendChild(script);
   });
 }
@@ -132,7 +132,13 @@ export default function ServiceLocationMap({ initialPosition, onLocationSelect }
   };
 
   const handleManualSearch = async () => {
-    if (!searchQuery.trim() || !loaded) return;
+    if (!searchQuery.trim()) return;
+    if (!loaded) {
+      // Sem mapa, o endereço digitado vale e não bloqueia o cadastro.
+      setSelectedAddress(searchQuery.trim());
+      if (onLocationSelect) onLocationSelect([initialLatLng.lat, initialLatLng.lng], searchQuery.trim());
+      return;
+    }
     setSearching(true);
     try {
       const geocoder = new window.google.maps.Geocoder();
@@ -241,7 +247,7 @@ export default function ServiceLocationMap({ initialPosition, onLocationSelect }
         {/* Mapa */}
         <div className="h-[380px] w-full relative bg-slate-800">
           {error && (
-            <div className="absolute inset-0 flex items-center justify-center text-red-400 text-sm p-4 text-center z-10">
+            <div className="absolute inset-0 flex items-center justify-center text-slate-200 text-sm p-4 text-center z-10">
               {error}
             </div>
           )}

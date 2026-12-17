@@ -281,7 +281,7 @@ export default function Participar() {
             </p>
             <p>
               Quem oferece serviço recebe orientação sobre o cadastro, que pede documento, foto de perfil e as
-              regiões atendidas. O cadastro começa com dois meses grátis, sem cartão de crédito, e os cem primeiros
+              regiões atendidas. O cadastro é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal, e os primeiros
               prestadores recebem o Selo Fundador.
             </p>
             <p>

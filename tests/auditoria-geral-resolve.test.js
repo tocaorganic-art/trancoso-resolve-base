@@ -13,5 +13,5 @@ test('auditoria: CadastroTipo e fluxos sensíveis redirecionam',()=>{
 test('auditoria: WhatsApp concierge tem código TR',()=>assert.match(read('src/data/conciergeContent.js'),/TR-CONCIERGE/));
 test('auditoria: promessas públicas proibidas fora do escopo interno',()=>{
  const files=['index.html','scripts/prerender-head.js','src/Layout.jsx','src/pages/Home.jsx','src/data/conciergeContent.js'];
- for(const f of files) assert.doesNotMatch(read(f).replaceAll('AdminAntecedentes','AdminInterno'),/verificad[oa]s?|homologad[oa]s?|pagamento garantido|antecedentes|avaliações reais/i,f);
+ for(const f of files) assert.doesNotMatch(read(f).replaceAll('AdminAntecedentes','AdminInterno'),/verificad[oa]s?|verificação de identidade|confirmação criminal|homologad[oa]s?|pagamento garantido|antecedentes|avaliações reais/i,f);
 });

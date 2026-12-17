@@ -15,9 +15,9 @@ const BENEFICIOS = [
   { icon: Search, title: "Mais visibilidade regional", desc: "Destaque nas buscas de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro." },
   { icon: CalendarCheck, title: "Até 10 serviços ativos", desc: "Cadastre até 10 serviços simultaneamente no seu perfil." },
   { icon: MessageSquare, title: "Contato direto com clientes", desc: "Receba pedidos e converse diretamente pelo chat da plataforma." },
-  { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com 100% do valor do serviço." },
+  { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com profissionais da nossa rede% do valor do serviço." },
   { icon: Calendar, title: "Agenda integrada", desc: "Gerencie seus atendimentos pela agenda integrada." },
-  { icon: Crown, title: "Selo Fundador", desc: "O Selo Prestador Fundador para os primeiros 100 aprovados." },
+  { icon: Crown, title: "Selo Fundador", desc: "O Selo Prestador Fundador para os profissionais da nossa rede." },
   { icon: HelpCircle, title: "Suporte por WhatsApp", desc: "Atendimento direto pela nossa equipe." },
 ];
 
@@ -27,7 +27,7 @@ const PASSOS = [
   { n: 3, title: "Complete seu perfil", desc: "Foto, biografia, especialidades, região e preços." },
   { n: 4, title: "Aguarde a aprovação", desc: "Nossa equipe analisa e aprova prestadores elegíveis." },
   { n: 5, title: "Escolha o plano Profissional", desc: "Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão. Sem comissão." },
-  { n: 6, title: "Receba o Selo Fundador", desc: "Se ainda houver vagas, você recebe o Selo Prestador Fundador." },
+  { n: 6, title: "Receba o Selo Fundador", desc: "Você recebe o Selo Prestador Fundador." },
 ];
 
 const FAQ = [
@@ -49,7 +49,7 @@ const FAQ = [
   },
   {
     q: "Existe comissão sobre os serviços?",
-    r: "Não. Você negocia diretamente com o cliente e fica com 100% do valor do serviço. Cobramos apenas a assinatura mensal da plataforma.",
+    r: "Não. Você negocia diretamente com o cliente e fica com profissionais da nossa rede% do valor do serviço. Cobramos apenas a assinatura mensal da plataforma.",
   },
   {
     q: "Posso cancelar?",
@@ -69,11 +69,11 @@ const FAQ = [
   },
   {
     q: "O cadastro garante uma vaga?",
-    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis entre as 100. A concessão é por ordem de aprovação.",
+    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis entre profissionais da nossa rede. A concessão é por ordem de aprovação.",
   },
   {
-    q: "O que acontece quando as 100 vagas acabarem?",
-    r: "As novas concessões do Selo Fundador são interrompidas. Os fundadores existentes mantêm o benefício. A página informará claramente que as vagas foram encerradas. O plano Profissional normal continua disponível pelo preço vigente.",
+    q: "O que acontece quando profissionais da nossa rede vagas acabarem?",
+    r: "O plano Profissional continua disponível pelo preço vigente, sem renovação automática.",
   },
   {
     q: "Existe mais de um plano?",
@@ -96,7 +96,7 @@ export default function PrestadorFundador() {
             transition={{ duration: 0.5 }}
             className="text-3xl md:text-5xl font-extrabold tracking-tight text-foreground mb-4"
           >
-            Seja um dos 100 Prestadores Fundadores da Costa do Descobrimento
+            Seja um dos profissionais da nossa rede da Costa do Descobrimento
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -104,7 +104,7 @@ export default function PrestadorFundador() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-6"
           >
-            Cadastre seus serviços na Trancoso Resolve, passe pela verificação e conquiste o Selo Prestador Fundador.
+            Cadastre seus serviços na Trancoso Resolve, complete seu cadastro e apresente o Selo Prestador Fundador.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
@@ -240,7 +240,7 @@ export default function PrestadorFundador() {
         <div className="bg-linear-to-br from-orange-500 to-amber-600 rounded-2xl p-8 md:p-12 text-white">
           <Users className="w-10 h-10 mx-auto mb-4 opacity-90" />
           <h2 className="text-2xl md:text-3xl font-extrabold mb-3">
-            Restam vagas para os primeiros 100 prestadores
+            Oferta única: grátis até 12/01/2027, sem cartão
           </h2>
           <p className="text-orange-50 mb-6 max-w-xl mx-auto">
             Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão, sem cobrança e sem comissão sobre seus serviços.

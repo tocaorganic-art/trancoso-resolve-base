@@ -318,7 +318,7 @@ export default function ComoFuncionaPage() {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="text-lg text-slate-300 mb-8 max-w-xl mx-auto leading-relaxed"
           >
-            Conectamos você aos melhores profissionais de Trancoso. Entenda como transformamos suas necessidades em soluções em 3 passos.
+            Conectamos você a profissionais da nossa rede em Trancoso. Entenda o processo em 3 passos. Atualizado em 16/12/2026.
           </motion.p>
 
           <motion.div

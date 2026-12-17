@@ -74,6 +74,7 @@ const ROUTES = [
     description: "Explore todas as categorias de serviço disponíveis em Trancoso, Arraial d'Ajuda e Porto Seguro: diaristas, eletricistas, piscineiros, jardineiros e muito mais.",
   },
 
+  { path: '/Ajuda', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
   { path: '/AjudaFaq', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
   { path: '/ajuda', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
   { path: '/FAQ', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },

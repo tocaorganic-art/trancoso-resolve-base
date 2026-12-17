@@ -265,7 +265,7 @@ export default function CadastroNovo() {
               <UserPlus className="mx-auto mb-3 h-10 w-10 text-orange-500" />
               <h1 className="text-3xl font-bold text-foreground">Cadastro Trancoso Resolve</h1>
               <p className="mt-2 text-muted-foreground">
-                Conta com e-mail e senha. Profissionais da nossa rede, com disponibilidade confirmada por data.
+                Oferta única: cadastre-se grátis até 12/01/2027, sem cartão e sem renovação automática. Depois, plano Profissional de R$ 59,99 por mês somente se você optar por assinar, sem comissão sobre serviços.
               </p>
             </div>
 
@@ -417,8 +417,9 @@ export default function CadastroNovo() {
                 <label className="flex items-start gap-3 rounded-xl border border-border p-4">
                   <input type="checkbox" required checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1 h-4 w-4 accent-orange-600" />
                   <span className="text-sm text-muted-foreground">
-                    Autorizo o armazenamento dos meus dados para uso da conta, conforme a{' '}
-                    <Link to="/PoliticaPrivacidade" className="text-orange-600 underline">Política de Privacidade</Link>.
+                    Li e aceito os{' '}
+                    <Link to="/TermosDeServico" className="text-orange-700 underline">Termos de Serviço</Link>{' '}e a{' '}
+                    <Link to="/PoliticaPrivacidade" className="text-orange-700 underline">Política de Privacidade</Link>, e autorizo o armazenamento dos meus dados para uso da conta.
                   </span>
                 </label>
 

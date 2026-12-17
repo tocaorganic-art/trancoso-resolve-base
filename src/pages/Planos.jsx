@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import {
   Check, Zap, Star, Calendar, Lock, Users,
-  ChevronDown, Loader2, Shield
+  ChevronDown, Loader2
 } from "lucide-react";
 import { toast } from "sonner";
 import CancelSubscriptionButton from "@/components/dashboard/CancelSubscriptionButton";
@@ -31,22 +31,21 @@ const PLANO = {
     "Destaque nas buscas da região",
     "Agenda integrada de atendimentos",
     "Selo de prestador da nossa rede",
-    "Selo Prestador Fundador para os primeiros 100 aprovados",
     "Sem comissão sobre os serviços",
     "Negociação direta com o cliente",
     "Suporte por WhatsApp",
   ],
-  ctaLabel: "Quero ser Prestador Fundador",
+  ctaLabel: "Cadastre-se grátis até 12/01/2027",
 };
 
 const FAQ_ITEMS = [
   {
     q: "Posso cancelar a qualquer momento?",
-    r: "Sim. Você cancela quando quiser, sem multa. Seu acesso continua até o fim do período já pago.",
+    r: "Sim. Você cancela quando quiser, sem multa e sem renovação automática. Seu acesso continua até o fim do período já pago.",
   },
   {
     q: "Como funciona o período gratuito?",
-    r: "Todos os prestadores usam a plataforma de graça até 12/01/2027. Nenhuma cobrança acontece nesse período. Só depois dessa data a assinatura de R$ 59,99 por mês começa, e você pode cancelar antes.",
+    r: "Oferta única: cadastro grátis até 12/01/2027, sem cartão e sem renovação automática. Depois dessa data, o plano Profissional custa R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre serviços.",
   },
   {
     q: "Existe mais de um plano?",
@@ -181,24 +180,6 @@ export default function PlanosPage() {
     enabled: !!user,
   });
 
-  // Contagem de vagas Fundador (prestadores ativos).
-  // Em erro (invoke lança exceção — SDK usa axios, que rejeita em não-2xx) ou
-  // em resposta unavailable:true, NÃO caímos em taken:0/remaining:100/open:true.
-  // Isso reproduziria o fail-open que getFounderStats foi corrigido para evitar.
-  const FOUNDER_STATS_UNAVAILABLE = { taken: null, remaining: null, limit: 100, open: false, unavailable: true };
-  const { data: founderStats } = useQuery({
-    queryKey: ["founderProgress"],
-    queryFn: async () => {
-      try {
-        const res = await base44.functions.invoke("getFounderStats", {});
-        return res?.data && typeof res.data.taken !== "undefined" ? res.data : FOUNDER_STATS_UNAVAILABLE;
-      } catch {
-        return FOUNDER_STATS_UNAVAILABLE;
-      }
-    },
-    staleTime: 60000,
-  });
-
   const handleCheckout = async (planKey) => {
     if (window.self !== window.top) {
       toast.error("O checkout só funciona no app publicado. Acesse trancosoresolve.com.br");
@@ -228,9 +209,6 @@ export default function PlanosPage() {
     }
   };
 
-  const founderStatsUnavailable = founderStats?.unavailable || typeof founderStats?.remaining !== "number";
-  const founderRestam = founderStats?.remaining;
-
   return (
     <div className="bg-background min-h-screen py-12">
       <MetaTags
@@ -252,30 +230,6 @@ export default function PlanosPage() {
           <p className="text-muted-foreground max-w-lg mx-auto text-base">
             Sem comissão sobre serviços. Você negocia direto com o cliente e fica com 100% do valor.
           </p>
-          {founderStats && founderStatsUnavailable && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, type: 'spring', stiffness: 300, damping: 18 }}
-              className="mt-3 inline-flex items-center gap-2 bg-muted border border-border text-muted-foreground text-sm font-semibold rounded-full px-4 py-1.5"
-            >
-              <Shield className="w-4 h-4" />
-              Disponibilidade de vagas Fundador temporariamente indisponível
-            </motion.div>
-          )}
-          {!founderStatsUnavailable && founderRestam > 0 && founderRestam <= 100 && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, type: 'spring', stiffness: 300, damping: 18 }}
-              className="mt-3 inline-flex items-center gap-2 bg-orange-900/30 border border-orange-600 text-orange-200 text-sm font-semibold rounded-full px-4 py-1.5"
-            >
-              <Shield className="w-4 h-4 text-orange-400" />
-              {founderRestam === 100
-                ? "Seja um dos 100 Prestadores Fundadores da Costa do Descobrimento"
-                : `Restam ${founderRestam} vagas de Prestador Fundador`}
-            </motion.div>
-          )}
         </motion.div>
 
         {/* Forma de pagamento: exclusivamente Pix */}
@@ -297,7 +251,7 @@ export default function PlanosPage() {
         </div>
 
         <div className="bg-orange-900/20 border border-orange-700/50 rounded-xl p-4 text-sm text-orange-200 text-center mb-8">
-          <strong>Transparência total:</strong> Todos usam grátis até 12/01/2027, sem cartão. A cobrança de R$ 59,99 por mês só começa depois dessa data. Sem comissão sobre seus serviços: você negocia diretamente com o cliente e fica com 100% do valor.
+          <strong>Transparência total:</strong> Oferta única: grátis até 12/01/2027, sem cartão e sem renovação automática. Depois, R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre seus serviços: você negocia diretamente com o cliente e fica com 100% do valor.
         </div>
 
         {/* Prova social */}

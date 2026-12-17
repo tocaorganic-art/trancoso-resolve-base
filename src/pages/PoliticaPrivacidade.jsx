@@ -36,8 +36,9 @@ export default function PoliticaPrivacidade() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">2. Dados Coletados</h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li>Informações de cadastro: nome, e-mail, telefone, endereço</li>
-            <li>Dados de pagamento (via Asaas: nunca armazenados diretamente)</li>
+            <li>Informações de cadastro: nome, e-mail e, conforme o perfil, WhatsApp, ocupação, região de atendimento, especialidades, fotos de trabalhos ou da empresa e dados da empresa informados pelo usuário</li>
+            <li>Dados do prestador exibidos no perfil: nome, ocupação, região, especialidades, fotos e descrição informados no cadastro</li>
+            <li>Dados necessários para assinatura opcional após o período gratuito, quando o usuário optar por assinar</li>
             <li>Dados de navegação e uso da plataforma (via Google Analytics)</li>
             <li>Comunicações e mensagens entre usuários</li>
           </ul>
@@ -47,7 +48,7 @@ export default function PoliticaPrivacidade() {
           <h2 className="text-2xl font-bold text-orange-400">3. Finalidade do Tratamento</h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>Criar e gerenciar sua conta</li>
-            <li>Processar pagamentos e assinaturas</li>
+            <li>Gerenciar a assinatura opcional após 12/01/2027, quando o usuário optar por assinar</li>
             <li>Organização do perfil e confirmação de disponibilidade por data</li>
             <li>Melhorar a experiência do usuário</li>
             <li>Conformidade legal e combate ao abuso</li>
@@ -64,7 +65,7 @@ export default function PoliticaPrivacidade() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">4. Armazenamento e Segurança</h2>
           <p>
-            Seus dados são armazenados em servidores seguros com criptografia HTTPS em trânsito. O cadastro não pede CPF, RG nem data de nascimento. Mensagens de pagamento são processadas via Asaas e nunca armazenadas em nossos servidores.
+            Seus dados são armazenados em servidores seguros com criptografia HTTPS em trânsito. O cadastro não pede CPF, RG nem data de nascimento. O pagamento do serviço é direto entre cliente e prestador e não é processado pela plataforma.
           </p>
         </motion.section>
 
@@ -88,6 +89,11 @@ export default function PoliticaPrivacidade() {
         </motion.section>
 
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
+          <h2 className="text-2xl font-bold text-orange-400">6.1 Compartilhamentos</h2>
+          <p>Dados podem ser compartilhados somente quando necessários para operar a conta e o serviço: com a infraestrutura da plataforma, com prestadores ou clientes envolvidos em um pedido, com o WhatsApp quando o contato é feito por esse canal, com ferramentas de análise mediante consentimento e com autoridades quando houver obrigação legal. Não vendemos dados pessoais.</p>
+        </motion.section>
+
+        <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">7. Cookies</h2>
           <p>
             Usamos cookies para análise de tráfego (Google Analytics) e funcionalidade da plataforma. Você pode aceitar ou rejeitar cookies no banner de consentimento exibido ao acessar o site.
@@ -99,7 +105,7 @@ export default function PoliticaPrivacidade() {
           <p>
             Podemos atualizar esta política periodicamente. A data da última atualização é mostrada abaixo.
           </p>
-          <p className="text-sm text-muted-foreground">Última atualização: 30 de agosto de 2026</p>
+          <p className="text-sm text-muted-foreground">Última atualização: 16 de dezembro de 2026</p>
         </motion.section>
 
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">

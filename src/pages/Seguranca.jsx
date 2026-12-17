@@ -74,7 +74,7 @@ function TwoFAPanel({ user }) {
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-lg flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-amber-600" />
+          <ShieldCheck className="w-5 h-5 text-amber-800" />
           Autenticação em dois fatores (2FA)
         </CardTitle>
       </CardHeader>
@@ -163,7 +163,7 @@ function DangerZonePanel({ user }) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-600 font-medium">Excluir minha conta</p>
-              <p className="text-xs text-slate-400">Esta ação é irreversível. Todos os seus dados serão removidos.</p>
+              <p className="text-xs text-slate-700">Esta ação é irreversível. Todos os seus dados serão removidos.</p>
             </div>
             <Button variant="destructive" onClick={() => setStep(1)}>Excluir conta</Button>
           </div>
@@ -222,7 +222,7 @@ const SecurityFeature = ({ icon, title, description, index = 0 }) => (
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ type: 'spring', stiffness: 200, damping: 14, delay: index * 0.07 + 0.1 }}
-        className="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4"
+        className="w-16 h-16 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto mb-4"
       >
         {icon}
       </motion.div>
@@ -278,7 +278,7 @@ export default function SegurancaPage() {
         {isPrestador && (
           <div className="max-w-2xl mx-auto mb-16 space-y-6">
             <div className="flex items-center gap-3 mb-2">
-              <KeyRound className="w-6 h-6 text-amber-700" />
+              <KeyRound className="w-6 h-6 text-amber-900" />
               <h2 className="text-2xl font-bold text-slate-900">Configurações de segurança da conta</h2>
             </div>
 
@@ -298,7 +298,7 @@ export default function SegurancaPage() {
             animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 200, damping: 14 }}
           >
-            <ShieldCheck className="w-16 h-16 mx-auto text-amber-600 mb-4" />
+            <ShieldCheck className="w-16 h-16 mx-auto text-amber-800 mb-4" />
           </motion.div>
           <h1 className="text-4xl font-extrabold text-slate-900 mb-4">Sua Segurança é Nossa Prioridade</h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto">
@@ -312,9 +312,9 @@ export default function SegurancaPage() {
           <SecurityFeature index={1} icon={<ShieldCheck className="w-8 h-8" />} title="Disponibilidade por data"
             description="A disponibilidade do profissional é confirmada para a data do pedido antes da proposta." />
           <SecurityFeature index={2} icon={<Star className="w-8 h-8" />} title="Avaliações de clientes"
-            description="Após cada serviço, clientes avaliam os prestadores. Feedbacks reais para você escolher com confiança." />
+            description="Após cada serviço, clientes avaliam os prestadores. Avaliações registradas após serviços, quando houver." />
           <SecurityFeature index={3} icon={<Lock className="w-8 h-8" />} title="Proteção de Dados"
-            description="Seus dados são protegidos conforme a LGPD. Nunca vendemos ou compartilhamos seus dados com terceiros." />
+            description="Seus dados são protegidos conforme a LGPD. Não vendemos dados pessoais. Compartilhamentos ocorrem somente quando necessários para operar a conta, o pedido ou cumprir obrigação legal, conforme a Política de Privacidade." />
         </div>
 
         <div className="mt-12 bg-linear-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-8">
@@ -354,7 +354,7 @@ export default function SegurancaPage() {
             </div>
             <div>
               <h4 className="font-semibold text-lg text-slate-800">Resolução de Disputas</h4>
-              <p>Incentivamos a comunicação aberta para resolver qualquer problema. Nossa equipe de suporte está disponível para mediar a situação.</p>
+              <p>Incentivamos a comunicação aberta para resolver qualquer problema. O suporte pode registrar a ocorrência e orientar os canais de contato, sem prometer mediação ou resultado.</p>
             </div>
             <div>
               <h4 className="font-semibold text-lg text-slate-800">Dicas para uma Boa Experiência</h4>
@@ -391,7 +391,7 @@ export default function SegurancaPage() {
                 </motion.div>
               ))}
             </div>
-            <Link to={createPageUrl("ServicosCategoria")} className="text-sm text-amber-700 hover:underline font-medium">
+            <Link to={createPageUrl("ServicosCategoria")} className="text-sm text-amber-900 hover:underline font-medium">
               Ver todos os profissionais da nossa rede →
             </Link>
           </div>
@@ -407,7 +407,7 @@ export default function SegurancaPage() {
               </Button>
             </Link>
             <Link to={createPageUrl("SejaPrestador")}>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto border-amber-300 text-amber-700 hover:bg-amber-50">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto border-amber-700 text-amber-900 hover:bg-amber-50">
                 Seja um Prestador
               </Button>
             </Link>

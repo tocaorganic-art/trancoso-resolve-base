@@ -212,7 +212,7 @@ export default function WhatsAppCallButton({ provider, className = "", size = "d
             : 'bg-slate-200 text-slate-400 cursor-not-allowed'
         } ${className}`}
         title={
-          provider?.status_verificacao === 'reprovado' ? 'Prestador não verificado' :
+          provider?.status_verificacao === 'reprovado' ? 'Prestador não da nossa rede' :
           provider?.status_verificacao === 'pendente' || provider?.status_verificacao === 'em_analise_manual' ? 'Prestador em verificação' :
           !isProviderActive ? 'Prestador indisponível no momento' : ''
         }

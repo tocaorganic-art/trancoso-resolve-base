@@ -198,9 +198,9 @@ const categoryDescriptionMap = {
   'Jardinagem': 'Criação e manutenção de jardins tropicais com plantas nativas da Bahia. Poda especializada, adubação orgânica e design paisagístico.',
   'Cozinheiro': 'Chef particular para jantares e eventos com menu personalizado focado na culinária baiana e frutos do mar frescos.',
   'Encanador': 'Soluções completas para vazamentos, entupimentos e instalações hidráulicas. Atendimento emergencial 24h com equipe qualificada.',
-  'Pedreiro': 'Construção, reforma e manutenção com materiais de qualidade. Acabamento perfeito e prazo garantido.',
+  'Pedreiro': 'Construção, reforma e manutenção com materiais de qualidade. Acabamento perfeito e prazo combinado.',
   'Garçom': 'Serviço profissional para eventos e jantares. Equipe treinada e uniformizada para elevar o padrão do seu evento.',
-  'Babá': 'Cuidados especializados para crianças de todas as idades. Profissionais com experiência e referências verificadas.',
+  'Babá': 'Cuidados especializados para crianças de todas as idades. Profissionais com experiência e referências da nossa rede.',
   'Pintor': 'Pintura residencial e comercial com técnicas modernas. Acabamento de alta qualidade em ambientes internos e externos.',
 };
 
@@ -431,12 +431,12 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Trancoso Resolve | Profissionais Verificados em Trancoso";
+    document.title = "Trancoso Resolve | Profissionais da nossa rede em Trancoso";
 
     // Meta description otimizada
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = "Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva. Profissionais verificados, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.";
+    meta.content = "Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva. Profissionais da nossa rede, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.";
 
     // Canonical + OG URL da Home
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -459,7 +459,7 @@ export default function HomePage() {
         {
           "@type": "LocalBusiness",
           "name": "Trancoso Resolve",
-          "description": "Marketplace de serviços locais em Trancoso, Porto Seguro e Caraíva. Profissionais verificados para limpeza, elétrica, jardinagem, cozinha, encanamento e muito mais na Costa do Descobrimento.",
+          "description": "Marketplace de serviços locais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede para limpeza, elétrica, jardinagem, cozinha, encanamento e muito mais na Costa do Descobrimento.",
           "url": `${window.location.origin}`,
           "logo": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
           "image": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
@@ -505,7 +505,7 @@ export default function HomePage() {
             {
               "@type": "Question",
               "name": "Como encontrar prestadores de serviços em Trancoso?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Na Trancoso Resolve você encontra prestadores verificados de limpeza, elétrica, jardinagem, garçom, pedreiro, encanador, pintor, cozinheiro e babá. Todos passam por verificação de antecedentes criminais antes de serem listados." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Na Trancoso Resolve você encontra prestadores da nossa rede de limpeza, elétrica, jardinagem, garçom, pedreiro, encanador, pintor, cozinheiro e babá. Todos passam por confirmação de disponibilidade antes de serem listados." }
             },
             {
               "@type": "Question",
@@ -514,8 +514,8 @@ export default function HomePage() {
             },
             {
               "@type": "Question",
-              "name": "Os prestadores são verificados e confiáveis?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Sim. Todos os prestadores passam por verificação de antecedentes criminais em bases oficiais (Polícia Federal e órgãos estaduais) antes de aparecerem nas buscas. Apenas prestadores aprovados recebem o Selo Verificado." }
+              "name": "Os prestadores são da nossa rede e confiáveis?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Sim. Todos os prestadores passam por confirmação de disponibilidade em bases oficiais (Polícia Federal e órgãos estaduais) antes de aparecerem nas buscas. Apenas prestadores aprovados recebem o Selo da nossa rede." }
             },
             {
               "@type": "Question",
@@ -587,8 +587,8 @@ export default function HomePage() {
     (p.tipo_pessoa === 'pj' && !p.tem_ponto_fisico_em_trancoso)
   ).length || 0;
   const vagasRestantes = Math.max(0, 50 - totalPrestadoresVagas);
-  // listPublicProviders já devolve só verificados, com o campo `verified`.
-  const totalVerificados = allProviders?.filter(p => p.verified === true).length || 0;
+  // listPublicProviders já devolve só da nossa rede, com o campo `verified`.
+  const totalRede = allProviders?.filter(p => p.verified === true).length || 0;
   const _totalCategorias = 9;
   
   const { data: services, isLoading: isLoadingServices } = useQuery({
@@ -659,7 +659,7 @@ export default function HomePage() {
       </div>
 
       {/* Barra prova social */}
-      <SocialProofBar totalVerificados={totalVerificados} />
+      <SocialProofBar totalRede={totalRede} />
 
       <div className="container mx-auto max-w-6xl px-4 py-8 md:py-16">
         {/* Recomendações com IA */}

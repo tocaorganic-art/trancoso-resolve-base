@@ -4,14 +4,14 @@ export default function JardineiroArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Arraial d'Ajuda | Paisagismo e Manutenção | Trancoso Resolve"
-      metaDescription="Jardineiro verificado em Arraial d'Ajuda, BA. Manutenção de jardins, paisagismo e poda para pousadas, villas e residências. Planos semanais. Orçamento grátis!"
+      metaDescription="Jardineiro da nossa rede em Arraial d'Ajuda, BA. Manutenção de jardins, paisagismo e poda para pousadas, villas e residências. Planos semanais. Orçamento grátis!"
       keywords="jardineiro Arraial d'Ajuda, jardim Arraial d'Ajuda, paisagismo Arraial Ajuda BA, manutenção jardim Arraial d'Ajuda"
       canonicalUrl="https://trancosoresolve.com.br/servicos/jardineiro-arraial-dajuda"
       schemaData={{
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: "Jardineiro em Arraial d'Ajuda",
-        description: "Jardineiros verificados em Arraial d'Ajuda, BA. Manutenção, paisagismo e poda para pousadas e residências de temporada.",
+        description: "Jardineiros da nossa rede em Arraial d'Ajuda, BA. Manutenção, paisagismo e poda para pousadas e residências de temporada.",
         serviceType: 'Jardinagem',
         provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://trancosoresolve.com.br' },
         areaServed: { '@type': 'City', name: "Arraial d'Ajuda, BA" },
@@ -32,8 +32,8 @@ export default function JardineiroArraialDajuda() {
           answer: "Sim. Além de manutenção, os profissionais oferecem paisagismo com espécies nativas e tropicais adaptadas ao clima litorâneo de Arraial d'Ajuda.",
         },
       ]}
-      h1="Jardineiro em Arraial d'Ajuda: Manutenção e Paisagismo Verificado"
-      intro="A vegetação exuberante de Arraial d'Ajuda é um dos charmes do destino, e manter o jardim da sua pousada ou villa impecável exige profissional que conheça as espécies locais e o ritmo de crescimento no clima úmido da Bahia. Na Trancoso Resolve você encontra jardineiros verificados com experiência em imóveis de alto padrão da região."
+      h1="Jardineiro em Arraial d'Ajuda: Manutenção e Paisagismo da nossa rede"
+      intro="A vegetação exuberante de Arraial d'Ajuda é um dos charmes do destino, e manter o jardim da sua pousada ou villa impecável exige profissional que conheça as espécies locais e o ritmo de crescimento no clima úmido da Bahia. Na Trancoso Resolve você encontra jardineiros da nossa rede com experiência em imóveis de alto padrão da região."
       servicesTitle="Serviços de jardineiro em Arraial d'Ajuda"
       services={[
         'Manutenção semanal, quinzenal ou mensal de jardins e áreas verdes',
@@ -45,9 +45,9 @@ export default function JardineiroArraialDajuda() {
         'Projeto de jardim para pousadas e villas',
         'Limpeza de áreas externas, decks e caminhos',
       ]}
-      howTitle="Jardineiros verificados em Arraial d'Ajuda"
-      howText="Em Arraial d'Ajuda, onde o verde faz parte da identidade do destino, um jardim bem cuidado valoriza o imóvel e encanta os hóspedes. Todos os jardineiros da plataforma são verificados e têm avaliações de clientes, para proprietários que moram fora, é a garantia de que o jardim está em boas mãos."
-      cta="Descreva o tamanho e tipo de jardim em Arraial d'Ajuda e receba contato de jardineiros verificados."
+      howTitle="Jardineiros da nossa rede em Arraial d'Ajuda"
+      howText="Em Arraial d'Ajuda, onde o verde faz parte da identidade do destino, um jardim bem cuidado valoriza o imóvel e encanta os hóspedes. Todos os jardineiros da plataforma são da nossa rede e têm avaliações de clientes, para proprietários que moram fora, é a garantia de que o jardim está em boas mãos."
+      cta="Descreva o tamanho e tipo de jardim em Arraial d'Ajuda e receba contato de jardineiros da nossa rede."
       ctaButton="Contratar jardineiro em Arraial d'Ajuda"
       category="Jardineiro"
       serviceLabel="jardineiros"

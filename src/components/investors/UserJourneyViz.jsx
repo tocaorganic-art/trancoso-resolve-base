@@ -27,7 +27,7 @@ const DEFAULT_STEPS = [
     emoji: '🔍',
     label: 'Buscar o profissional',
     desc: 'Acessa a Trancoso Resolve, filtra por categoria, destino e disponibilidade.',
-    value: 'Plataforma centraliza oferta verificada, sem depender de grupos de WhatsApp.',
+    value: 'Plataforma centraliza oferta da nossa rede, sem depender de grupos de WhatsApp.',
   },
   {
     id: 3,

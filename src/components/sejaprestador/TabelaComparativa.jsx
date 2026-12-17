@@ -53,7 +53,7 @@ export default function TabelaComparativa() {
           <div className="grid grid-cols-3 text-center bg-slate-50 p-4">
             <div /><div />
             <div className="flex justify-center">
-              <Link to={createPageUrl('CadastroTipo')}>
+              <Link to={createPageUrl('CadastroNovo')}>
                 <Button className="bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold">
                   Quero ser Parceiro
                 </Button>
@@ -86,7 +86,7 @@ export default function TabelaComparativa() {
             </div>
           ))}
           <div className="pt-2">
-            <Link to={createPageUrl('CadastroTipo')}>
+            <Link to={createPageUrl('CadastroNovo')}>
               <Button className="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold h-12">
                 Quero ser Parceiro Trancoso Resolve 🌴
               </Button>

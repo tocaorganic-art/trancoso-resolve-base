@@ -289,6 +289,62 @@
       "destination": "/register.html"
     },
     {
+      "source": "/AjudaFaq",
+      "destination": "/AjudaFaq.html"
+    },
+    {
+      "source": "/ajuda",
+      "destination": "/ajuda.html"
+    },
+    {
+      "source": "/FAQ",
+      "destination": "/FAQ.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/ComoFunciona",
+      "destination": "/ComoFunciona.html"
+    },
+    {
+      "source": "/como-funciona",
+      "destination": "/como-funciona.html"
+    },
+    {
+      "source": "/Seguranca",
+      "destination": "/Seguranca.html"
+    },
+    {
+      "source": "/Termos",
+      "destination": "/Termos.html"
+    },
+    {
+      "source": "/TermosDeServico",
+      "destination": "/TermosDeServico.html"
+    },
+    {
+      "source": "/TermosDeUso",
+      "destination": "/TermosDeUso.html"
+    },
+    {
+      "source": "/termos-de-uso",
+      "destination": "/termos-de-uso.html"
+    },
+    {
+      "source": "/Privacidade",
+      "destination": "/Privacidade.html"
+    },
+    {
+      "source": "/PoliticaPrivacidade",
+      "destination": "/PoliticaPrivacidade.html"
+    },
+    {
+      "source": "/politica-privacidade",
+      "destination": "/politica-privacidade.html"
+    },
+    {
       "source": "/((?!sitemap\\.xml$|robots\\.txt$).*)",
       "destination": "/index.html"
     }

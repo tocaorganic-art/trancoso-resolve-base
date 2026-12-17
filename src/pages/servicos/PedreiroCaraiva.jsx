@@ -4,20 +4,20 @@ export default function PedreiroCaraiva() {
   return (
     <ServicoLocalPage
       title="Pedreiro em Caraíva | Obras e Reformas | Trancoso Resolve"
-      metaDescription="Encontre pedreiro verificado em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre pedreiro da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="pedreiro Caraíva, pedreiro Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, obra Caraíva"
       canonicalUrl="https://trancosoresolve.com.br/servicos/pedreiro-caraiva"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Pedreiro Caraíva",
-        "description": "Pedreiros verificados em Caraíva, BA. Obras e reformas para pousadas e villas.",
+        "description": "Pedreiros da nossa rede em Caraíva, BA. Obras e reformas para pousadas e villas.",
         "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Caraíva, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.7397, "longitude": -39.1731 }
       }}
       h1="Pedreiro em Caraíva"
-      intro="Obras em Caraíva têm um grau de complexidade logística incomum: todo material precisa chegar de barco ou por estrada de terra, e os prazos dependem da maré e das condições climáticas. Profissionais que já trabalharam em Caraíva conhecem essa realidade e sabem planejar obras dentro dessas restrições. A Trancoso Resolve conecta você a pedreiros verificados com experiência no lugar."
+      intro="Obras em Caraíva têm um grau de complexidade logística incomum: todo material precisa chegar de barco ou por estrada de terra, e os prazos dependem da maré e das condições climáticas. Profissionais que já trabalharam em Caraíva conhecem essa realidade e sabem planejar obras dentro dessas restrições. A Trancoso Resolve conecta você a pedreiros da nossa rede com experiência no lugar."
       servicesTitle="Serviços de pedreiro em Caraíva"
       services={[
         'Reforma e ampliação de pousadas, bangalôs e residências',
@@ -28,8 +28,8 @@ export default function PedreiroCaraiva() {
         'Construção de banheiros, lavabos e áreas molhadas completas',
       ]}
       howTitle="Por que contratar pedreiro em Caraíva pela Trancoso Resolve?"
-      howText="A arquitetura de Caraíva mistura construção vernacular com requinte contemporâneo, usando bambu, madeira de reflorestamento, barro e pedras locais. Pedreiros com experiência nesse estilo entendem as técnicas específicas e os cuidados com materiais naturais em clima tropical úmido. Todos são verificados e têm avaliações de clientes reais na plataforma."
-      cta="Descreva sua obra em Caraíva e receba contato de pedreiros verificados com experiência na região."
+      howText="A arquitetura de Caraíva mistura construção vernacular com requinte contemporâneo, usando bambu, madeira de reflorestamento, barro e pedras locais. Pedreiros com experiência nesse estilo entendem as técnicas específicas e os cuidados com materiais naturais em clima tropical úmido. Todos são da nossa rede e têm avaliações de clientes na plataforma."
+      cta="Descreva sua obra em Caraíva e receba contato de pedreiros da nossa rede com experiência na região."
       ctaButton="Contratar pedreiro em Caraíva"
       category="Pedreiro"
       heroEmoji="🧱"

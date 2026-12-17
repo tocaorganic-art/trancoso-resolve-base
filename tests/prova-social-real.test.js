@@ -26,8 +26,8 @@ test('Barra de prova social: sem fallback fixo de profissionais', async () => {
   assert.match(source, /total > 0/);
 });
 
-test('Home: contagem de verificados usa o campo `verified` de listPublicProviders', async () => {
+test('Home: contagem da rede usa o campo `verified` de listPublicProviders', async () => {
   const source = await read('../src/pages/Home.jsx');
 
-  assert.match(source, /const totalVerificados = allProviders\?\.filter\(p => p\.verified === true\)/);
+  assert.match(source, /const totalRede = allProviders\?\.filter\(p => p\.verified === true\)/);
 });

@@ -154,7 +154,7 @@ export default function PrestadorPerfilPage() {
 
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = `${provider.full_name}, ${provider.occupation} verificado em Trancoso, Bahia. ${provider.rating ? `Avaliação ${provider.rating.toFixed(1)}/5 estrelas.` : 'Novo profissional.'} ${provider.bio ? provider.bio.slice(0, 100) + '...' : 'Contrate agora!'}`;
+    meta.content = `${provider.full_name}, ${provider.occupation} da nossa rede em Trancoso, Bahia. ${provider.rating ? `Avaliação ${provider.rating.toFixed(1)}/5 estrelas.` : 'Novo profissional.'} ${provider.bio ? provider.bio.slice(0, 100) + '...' : 'Contrate agora!'}`;
 
     // Canonical dinâmico por prestador — usar window.location.origin
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -172,7 +172,7 @@ export default function PrestadorPerfilPage() {
 
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
-    ogDesc.content = `${provider.full_name}, ${provider.occupation} verificado em Trancoso, Bahia. ${provider.rating ? `Avaliação ${provider.rating.toFixed(1)}/5 estrelas.` : 'Novo profissional.'} ${provider.bio ? provider.bio.slice(0, 100) + '...' : 'Contrate agora!'}`;
+    ogDesc.content = `${provider.full_name}, ${provider.occupation} da nossa rede em Trancoso, Bahia. ${provider.rating ? `Avaliação ${provider.rating.toFixed(1)}/5 estrelas.` : 'Novo profissional.'} ${provider.bio ? provider.bio.slice(0, 100) + '...' : 'Contrate agora!'}`;
 
     if (provider.photo_url) {
       let ogImage = document.querySelector('meta[property="og:image"]');

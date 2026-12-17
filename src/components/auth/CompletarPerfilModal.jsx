@@ -13,7 +13,6 @@ export default function CompletarPerfilModal({ user, open, onClose }) {
   const queryClient = useQueryClient();
   const [form, setForm] = useState({
     phone: '',
-    birth_date: '',
   });
 
   const mutation = useMutation({
@@ -34,21 +33,9 @@ export default function CompletarPerfilModal({ user, open, onClose }) {
       toast.error('Informe um telefone/WhatsApp válido.');
       return;
     }
-    if (form.birth_date) {
-      // Validar idade mínima 18 anos (apenas se preenchido)
-      const hoje = new Date();
-      const nasc = new Date(form.birth_date);
-      const idade = hoje.getFullYear() - nasc.getFullYear();
-      const mesPassou = hoje.getMonth() > nasc.getMonth() || (hoje.getMonth() === nasc.getMonth() && hoje.getDate() >= nasc.getDate());
-      if (idade < 18 || (idade === 18 && !mesPassou)) {
-        toast.error('É necessário ter pelo menos 18 anos.');
-        return;
-      }
-    }
 
     mutation.mutate({
       phone: form.phone,
-      ...(form.birth_date ? { birth_date: form.birth_date } : {}),
       profile_completed: true,
     });
   };
@@ -73,7 +60,7 @@ export default function CompletarPerfilModal({ user, open, onClose }) {
         onInteractOutside={handleClose}
       >
         <DialogTitle className="sr-only">Complete seu cadastro</DialogTitle>
-        <DialogDescription className="sr-only">Preencha seus dados para se conectar com prestadores verificados da comunidade de Trancoso.</DialogDescription>
+        <DialogDescription className="sr-only">Preencha seus dados para se conectar com prestadores da nossa rede na comunidade de Trancoso.</DialogDescription>
         {/* Header */}
         <div className="px-4 md:px-5 py-4 md:py-5 text-white relative sticky top-0 z-10 bg-amber-800">
           <button
@@ -89,7 +76,7 @@ export default function CompletarPerfilModal({ user, open, onClose }) {
           </div>
           <h2 className="text-xl font-bold leading-tight">Complete seu cadastro</h2>
           <p className="text-white/90 text-sm mt-1 leading-snug">
-            Preencha seus dados para se conectar com prestadores verificados da comunidade de Trancoso.
+            Preencha seus dados para se conectar com prestadores da nossa rede na comunidade de Trancoso.
           </p>
         </div>
 
@@ -122,22 +109,10 @@ export default function CompletarPerfilModal({ user, open, onClose }) {
               className="border-slate-300 text-xs md:text-sm h-9 md:h-10 focus:border-orange-500"
             />
             <p className="text-xs text-slate-600 leading-tight">
-              Usado apenas para conectar você com prestadores verificados. Seu número não será exibido publicamente.
+              Usado apenas para conectar você com prestadores da nossa rede. Seu número não será exibido publicamente.
             </p>
           </div>
 
-          {/* Data de nascimento */}
-          <div className="space-y-1">
-            <Label htmlFor="birth_date" className="text-xs md:text-sm font-semibold text-slate-700">Data de nascimento</Label>
-            <Input
-              id="birth_date"
-              type="date"
-              value={form.birth_date}
-              onChange={(e) => setForm(f => ({ ...f, birth_date: e.target.value }))}
-              max={new Date(new Date().setFullYear(new Date().getFullYear() - 18)).toISOString().split('T')[0]}
-              className="border-slate-300 text-xs md:text-sm h-9 md:h-10"
-            />
-          </div>
 
           <Button
             type="submit"

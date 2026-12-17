@@ -18,12 +18,12 @@ export default function VerificacaoBadge({ verified, size = "sm", showLabel = fa
           <span className="inline-flex items-center gap-2 align-middle" style={{ verticalAlign: "middle" }}>
             <BadgeCheck className={`${sizes[size]} text-amber-600 fill-amber-50 shrink-0`} />
             {showLabel && (
-              <span className="text-xs font-semibold text-amber-700 leading-none">Verificado</span>
+              <span className="text-xs font-semibold text-amber-700 leading-none">Da nossa rede</span>
             )}
           </span>
         </TooltipTrigger>
         <TooltipContent side="top">
-          <p className="text-xs">Identidade verificada pela plataforma</p>
+          <p className="text-xs">Profissional da nossa rede</p>
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

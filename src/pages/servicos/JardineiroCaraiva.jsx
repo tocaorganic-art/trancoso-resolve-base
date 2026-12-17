@@ -4,20 +4,20 @@ export default function JardineiroCaraiva() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Caraíva | Trancoso Resolve"
-      metaDescription="Encontre jardineiro verificado em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre jardineiro da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="jardineiro Caraíva, jardineiro Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, paisagismo Caraíva"
       canonicalUrl="https://trancosoresolve.com.br/servicos/jardineiro-caraiva"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Jardineiro Caraíva",
-        "description": "Jardineiros verificados em Caraíva, BA. Manutenção e paisagismo para pousadas e villas.",
+        "description": "Jardineiros da nossa rede em Caraíva, BA. Manutenção e paisagismo para pousadas e villas.",
         "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Caraíva, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.7397, "longitude": -39.1731 }
       }}
       h1="Jardineiro em Caraíva"
-      intro="A vegetação de Caraíva é exuberante e selvagem, parte intrínseca do charme do lugar. Manter um jardim que dialogue com essa natureza ao redor exige um jardineiro que conheça as espécies nativas da Mata Atlântica, o solo arenoso da região e o ritmo das chuvas e secas da Costa do Descobrimento. A Trancoso Resolve conecta você a profissionais verificados com essa expertise local."
+      intro="A vegetação de Caraíva é exuberante e selvagem, parte intrínseca do charme do lugar. Manter um jardim que dialogue com essa natureza ao redor exige um jardineiro que conheça as espécies nativas da Mata Atlântica, o solo arenoso da região e o ritmo das chuvas e secas da Costa do Descobrimento. A Trancoso Resolve conecta você a profissionais da nossa rede com essa expertise local."
       servicesTitle="Serviços de jardineiro em Caraíva"
       services={[
         'Manutenção periódica de jardins em pousadas, villas e residências',
@@ -28,8 +28,8 @@ export default function JardineiroCaraiva() {
         'Manejo de hortas orgânicas com ervas e temperos locais',
       ]}
       howTitle="Jardineiros que conhecem a vegetação de Caraíva"
-      howText="O solo arenoso de Caraíva e a proximidade com o rio exigem conhecimento específico sobre drenagem, irrigação e escolha das espécies certas. Jardineiros com experiência local evitam os erros comuns, como plantar espécies que não sobrevivem à brisa marinha ou que crescem em demasia e precisam de manejo intensivo. Todos são verificados e têm avaliações públicas de clientes reais."
-      cta="Descreva seu jardim em Caraíva e receba contato de jardineiros verificados com experiência na região."
+      howText="O solo arenoso de Caraíva e a proximidade com o rio exigem conhecimento específico sobre drenagem, irrigação e escolha das espécies certas. Jardineiros com experiência local evitam os erros comuns, como plantar espécies que não sobrevivem à brisa marinha ou que crescem em demasia e precisam de manejo intensivo. Todos são da nossa rede e têm avaliações públicas de clientes."
+      cta="Descreva seu jardim em Caraíva e receba contato de jardineiros da nossa rede com experiência na região."
       ctaButton="Contratar jardineiro em Caraíva"
       category="Jardinagem"
       heroEmoji="🌿"

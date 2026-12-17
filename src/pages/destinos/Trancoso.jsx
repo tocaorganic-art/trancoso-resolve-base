@@ -32,15 +32,15 @@ const bairros = [
 
 export default function DestinoTrancoso() {
   useDestinationSeo({
-    title: "Trancoso Bahia | Serviços e Profissionais Verificados | Trancoso Resolve",
-    description: "Encontre diaristas, eletricistas, piscineiros, chefs e mais em Trancoso, BA. Profissionais verificados para sua villa, pousada ou residência no Quadrado.",
+    title: "Trancoso Bahia | Serviços e Profissionais da nossa rede | Trancoso Resolve",
+    description: "Encontre diaristas, eletricistas, piscineiros, chefs e mais em Trancoso, BA. Profissionais da nossa rede para sua villa, pousada ou residência no Quadrado.",
     canonical: "https://trancosoresolve.com.br/trancoso",
     schemaId: "schema-destino-trancoso",
     schema: {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Trancoso Resolve: Serviços em Trancoso",
-      "description": "Marketplace de serviços locais em Trancoso, Bahia. Profissionais verificados para villas, pousadas e residências.",
+      "description": "Marketplace de serviços locais em Trancoso, Bahia. Profissionais da nossa rede para villas, pousadas e residências.",
       "url": "https://trancosoresolve.com.br/trancoso",
       "address": { "@type": "PostalAddress", "addressLocality": "Trancoso", "addressRegion": "BA", "addressCountry": "BR" },
       "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 },
@@ -57,7 +57,7 @@ export default function DestinoTrancoso() {
             <MapPin className="w-4 h-4" /> Trancoso, Bahia
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-            Serviços Verificados<br />em <span className="text-orange-400">Trancoso</span>
+            Serviços da nossa rede<br />em <span className="text-orange-400">Trancoso</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
             O charme rústico-chique e a exclusividade de um paraíso baiano, com profissionais de confiança para sua villa, pousada ou residência.
@@ -86,11 +86,11 @@ export default function DestinoTrancoso() {
                 Trancoso é sinônimo de exclusividade. Com o famoso Quadrado repleto de casas coloridas, restaurantes de alto padrão e praias como Rio Verde e Pitinga, o destino atrai viajantes VIP do Brasil e do mundo.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                A Trancoso Resolve conecta proprietários de villas, gestores de pousadas e moradores a profissionais verificados e avaliados, da diarista ao chef particular, do eletricista ao piscineiro.
+                A Trancoso Resolve conecta proprietários de villas, gestores de pousadas e moradores a profissionais da nossa rede e avaliados, da diarista ao chef particular, do eletricista ao piscineiro.
               </p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { icon: Star, label: 'Profissionais verificados' },
+                  { icon: Star, label: 'Profissionais da nossa rede' },
                   { icon: Heart, label: 'Avaliados pela comunidade' },
                   { icon: MapPin, label: 'Locais e conhecidos' },
                 ].map(({ icon: Icon, label }) => (
@@ -120,7 +120,7 @@ export default function DestinoTrancoso() {
         <section className="mb-16">
           <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Serviços Disponíveis em Trancoso</h2>
-            <p className="text-muted-foreground">Profissionais verificados para cada necessidade da sua villa ou pousada</p>
+            <p className="text-muted-foreground">Profissionais da nossa rede para cada necessidade da sua villa ou pousada</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {servicos.map((s) => (

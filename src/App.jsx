@@ -38,8 +38,6 @@ const SolicitacaoConfirmadaPage = lazy(() => import('@/pages/SolicitacaoConfirma
 const AboutPage = lazy(() => import('@/pages/About'));
 const ConciergePage = lazy(() => import('@/pages/ConciergePage'));
 const ContactPage = lazy(() => import('@/pages/Contact'));
-const VerificacaoDocumentoPage = lazy(() => import('@/pages/VerificacaoDocumento'));
-const VerificacaoAntecedentesPage = lazy(() => import('@/pages/VerificacaoAntecedentes'));
 const PoliticaDevolucoesPage = lazy(() => import('@/pages/PoliticaDevolucoes'));
 const TermosDeServicoPage = lazy(() => import('@/pages/TermosDeServico'));
 const AssinaturaConfirmadaPage = lazy(() => import('@/pages/AssinaturaConfirmada'));
@@ -137,7 +135,7 @@ const GATED_PATHS = [
   '/Dashboard', '/MeusPedidos', '/MeuPerfilPrestador', '/MinhaAgenda',
   '/MeusServicos', '/DashboardLojista', '/Financeiro', '/Chat',
   '/Assistentevirtual', '/Recomendador', '/configuracoes',
-  '/VerificacaoDocumento', '/VerificacaoAntecedentes',
+  
 ];
 
 // Rodada 3, Tarefa 6: chaves de src/pages.config.js renderizadas pelo loop
@@ -146,7 +144,7 @@ const GATED_PATHS = [
 // Páginas públicas/SEO (ex.: Planos, ServicosCategoria, PrestadorPerfil,
 // SejaPrestador, Manual, ConciergePage) ficam de fora de propósito.
 const AUTHENTICATED_PAGE_KEYS = [
-  'Financeiro', 'CadastroTipo', 'MeuPerfilPrestador', 'MinhaAgenda',
+  'Financeiro', 'MeuPerfilPrestador', 'MinhaAgenda',
   'Dashboard', 'MeusServicos', 'Chat', 'DashboardLojista',
 ];
 
@@ -232,7 +230,7 @@ const AuthenticatedApp = () => {
           {Object.entries(Pages).map(([path, Page]) => {
             // /Assistentevirtual já tem rota própria protegida mais abaixo
             // (suspensão de chat IA) — não duplicar aqui.
-            if (path === 'Assistentevirtual') return null;
+            if (path === 'Assistentevirtual' || path === 'CadastroTipo') return null;
             // /MeusPedidos já tem guarda de autenticação própria dentro do
             // componente (ver PR #126) — não duplicar aqui.
             if (path === 'MeusPedidos') {
@@ -327,16 +325,8 @@ const AuthenticatedApp = () => {
             } />
           </Route>
           <Route path="/AssistenteIA" element={<Navigate to="/Assistentevirtual" replace />} />
-          <Route path="/VerificacaoDocumento" element={
-            <LayoutWrapper currentPageName="VerificacaoDocumento">
-              <AnimatedPage><VerificacaoDocumentoPage /></AnimatedPage>
-            </LayoutWrapper>
-          } />
-          <Route path="/VerificacaoAntecedentes" element={
-            <LayoutWrapper currentPageName="VerificacaoAntecedentes">
-              <AnimatedPage><VerificacaoAntecedentesPage /></AnimatedPage>
-            </LayoutWrapper>
-          } />
+          <Route path="/VerificacaoDocumento" element={<Navigate to="/CadastroNovo" replace />} />
+          <Route path="/VerificacaoAntecedentes" element={<Navigate to="/CadastroNovo" replace />} />
           <Route path="/PoliticaDevolucoes" element={
             <LayoutWrapper currentPageName="PoliticaDevolucoes">
               <AnimatedPage><PoliticaDevolucoesPage /></AnimatedPage>
@@ -557,6 +547,12 @@ const AuthenticatedApp = () => {
             <AnimatedPage><OAuthConsentPage /></AnimatedPage>
           } />
 
+          <Route path="/CadastroTipo" element={<Navigate to="/CadastroNovo" replace />} />
+          <Route path="/AjudaFaq" element={<Navigate to="/ajuda" replace />} />
+          <Route path="/FAQ" element={<Navigate to="/ajuda" replace />} />
+          <Route path="/faq" element={<Navigate to="/ajuda" replace />} />
+          <Route path="/Termos" element={<Navigate to="/TermosDeServico" replace />} />
+          <Route path="/Privacidade" element={<Navigate to="/PoliticaPrivacidade" replace />} />
           {/* FAQ e Ajuda */}
           <Route path="/ajuda" element={
             <LayoutWrapper currentPageName="AjudaFaq">

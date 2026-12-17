@@ -109,7 +109,7 @@ export default function Layout({ children, currentPageName }) {
       '/Assistentevirtual': 'Converse com o TrIA, o assistente inteligente da Trancoso Resolve. Encontre o profissional certo para sua necessidade em segundos.',
       '/login': 'Acesse sua conta na Trancoso Resolve para gerenciar pedidos, contratar serviços e conectar-se com profissionais da nossa rede em Trancoso.',
       '/register': 'Crie sua conta gratuita na Trancoso Resolve e acesse os melhores profissionais da nossa rede de Trancoso, Bahia.',
-      '/prestador-fundador': 'Seja um dos 100 Prestadores Fundadores do Trancoso Resolve. Os 100 primeiros entram GRÁTIS, sem cartão, e ganham o Selo Fundador para sempre. Vagas limitadas.',
+      '/prestador-fundador': 'Seja um Prestador Fundador da Trancoso Resolve. Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão, e ganhe o Selo Fundador.',
       '/AssinaturaConfirmada': 'Sua assinatura foi confirmada com sucesso. Bem-vindo ao Trancoso Resolve!',
       '/costa-do-descobrimento': 'Quatro destinos da Costa do Descobrimento conectados por uma experiência regional de descoberta de serviços, profissionais e negócios locais.',
       '/participar': 'Escolha como participar da Trancoso Resolve como cliente, prestador ou lojista. Preencha o formulário e entraremos em contato.',
@@ -236,6 +236,10 @@ export default function Layout({ children, currentPageName }) {
     { name: "Meus Anúncios", path: createPageUrl("DashboardLojista"), icon: Megaphone },
     { name: "Meu Perfil", path: createPageUrl("DashboardLojista"), icon: UserCog },
     { name: "Ver Site", path: "/", icon: Globe, clearLogin: true },
+  ] : !user ? [
+    { name: "Início", path: "/", icon: Home },
+    { name: "Serviços", path: createPageUrl("ServicosCategoria"), icon: Briefcase },
+    { name: "Seja Prestador", path: createPageUrl("SejaPrestador"), icon: UserCog },
   ] : [
     { name: "Início", path: "/", icon: Home },
     { name: "Serviços", path: createPageUrl("ServicosCategoria"), icon: Briefcase },
@@ -245,7 +249,7 @@ export default function Layout({ children, currentPageName }) {
   ];
 
 
-  const publicPages = ['/', '/Home', '/ServicosCategoria', '/PrestadorPerfil', '/ServicoDetalhes', '/MeusPedidos', '/PoliticaPrivacidade', '/Manual', '/SejaPrestador', '/ComoFunciona', '/Seguranca', '/Assistentevirtual', '/GeradorDeImagem', '/Chat', '/About', '/Contact', '/ServicoLanding', '/SolicitacaoConfirmada', '/Planos', '/PrestadorFundador', '/AssinaturaConfirmada', '/costa-do-descobrimento', '/participar', '/ajuda', '/termos-de-uso', '/configuracoes'];
+  const publicPages = ['/', '/Home', '/ServicosCategoria', '/PrestadorPerfil', '/ServicoDetalhes', '/MeusPedidos', '/PoliticaPrivacidade', '/Manual', '/SejaPrestador', '/ComoFunciona', '/Seguranca', '/Assistentevirtual', '/GeradorDeImagem', '/Chat', '/About', '/Contact', '/ServicoLanding', '/SolicitacaoConfirmada', '/Planos', '/PrestadorFundador', '/AssinaturaConfirmada', '/costa-do-descobrimento', '/participar', '/ajuda', '/termos-de-uso', '/configuracoes', '/CadastroNovo', '/CadastroTipo', '/login', '/register', '/forgot-password', '/reveillon-trancoso-2027', '/PrestadorFundador', '/prestador-fundador', '/trancoso', '/arraial-dajuda', '/porto-seguro', '/caraiva'];
   const isPublicPage = publicPages.some((page) => {
     const pagePath = page === '/Home' ? '/' : page;
     const currentLocationPath = location.pathname === '/Home' ? '/' : location.pathname;
@@ -269,7 +273,7 @@ export default function Layout({ children, currentPageName }) {
           <header role="banner">
           <nav className={`bg-card border-b border-border sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'shadow-warm-md' : 'shadow-warm-sm'}`} style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}>
             <div className={`container mx-auto px-3 md:px-4 flex items-center justify-between gap-2 transition-all duration-300 ${scrolled ? 'py-1.5' : 'py-3'}`}>
-              <Link to={createPageUrl("Home")} className="flex items-center gap-2 shrink-0 min-w-fit" data-testid="nav-logo-link" aria-label="Trancoso Resolve, página inicial">
+              <Link to="/" className="flex items-center gap-2 shrink-0 min-w-fit" data-testid="nav-logo-link" aria-label="Trancoso Resolve, página inicial">
                 <Logo className="h-10 md:h-12" />
               </Link>
 
@@ -285,16 +289,16 @@ export default function Layout({ children, currentPageName }) {
                     <DropdownMenuLabel>{t('nav.cities')}</DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
-                      <Link to="/destinos/trancoso"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Trancoso</Link>
+                      <Link to="/trancoso"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Trancoso</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/destinos/arraial-dajuda"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Arraial d'Ajuda</Link>
+                      <Link to="/arraial-dajuda"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Arraial d'Ajuda</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/destinos/porto-seguro"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Porto Seguro</Link>
+                      <Link to="/porto-seguro"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Porto Seguro</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link to="/destinos/caraiva"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Caraíva</Link>
+                      <Link to="/caraiva"><MapPin className="w-3.5 h-3.5 mr-2 text-orange-500" />Caraíva</Link>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -393,10 +397,10 @@ export default function Layout({ children, currentPageName }) {
             <div className="md:hidden animate-fade-in pb-4 space-y-1 px-4 bg-card border-t border-border" data-testid="mobile-menu-content-public">
                 <div className="py-2 border-b border-border">
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">{t('nav.destinos')}</p>
-                  <Link to="/destinos/trancoso" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Trancoso</Link>
-                  <Link to="/destinos/arraial-dajuda" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Arraial d'Ajuda</Link>
-                  <Link to="/destinos/porto-seguro" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Porto Seguro</Link>
-                  <Link to="/destinos/caraiva" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Caraíva</Link>
+                  <Link to="/trancoso" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Trancoso</Link>
+                  <Link to="/arraial-dajuda" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Arraial d'Ajuda</Link>
+                  <Link to="/porto-seguro" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Porto Seguro</Link>
+                  <Link to="/caraiva" className="flex items-center gap-2 text-base font-semibold text-foreground hover:text-orange-500 py-2 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}><MapPin className="w-4 h-4 text-orange-500" />Caraíva</Link>
                 </div>
                 {user ? (
                   <>
@@ -515,10 +519,10 @@ export default function Layout({ children, currentPageName }) {
 
               {/* Links de Destinos */}
               <div className="flex justify-center gap-x-5 gap-y-1 mb-3 flex-wrap text-sm">
-                <Link to="/destinos/trancoso" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Trancoso</Link>
-                <Link to="/destinos/arraial-dajuda" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Arraial d'Ajuda</Link>
-                <Link to="/destinos/porto-seguro" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Porto Seguro</Link>
-                <Link to="/destinos/caraiva" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Caraíva</Link>
+                <Link to="/trancoso" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Trancoso</Link>
+                <Link to="/arraial-dajuda" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Arraial d'Ajuda</Link>
+                <Link to="/porto-seguro" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Porto Seguro</Link>
+                <Link to="/caraiva" className="text-orange-500 hover:text-orange-400 font-semibold transition-colors flex items-center gap-1"><MapPin className="w-3.5 h-3.5" />Caraíva</Link>
               </div>
 
               {/* Links SEO — Todas as cidades */}

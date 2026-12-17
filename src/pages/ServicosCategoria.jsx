@@ -480,7 +480,7 @@ export default function ServicosCategoriaPage() {
             <h3 className="text-lg font-bold text-foreground pt-2">Quanto custa usar a plataforma</h3>
             <p>
               Para quem contrata, buscar e falar com prestadores é gratuito. Para quem oferece serviço, o cadastro
-              começa com dois meses grátis, sem cartão de crédito, e os cem primeiros prestadores recebem o Selo
+              é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal, e os primeiros prestadores recebem o Selo
               Fundador. Depois do período gratuito, só continua quem quiser.
             </p>
             <p>

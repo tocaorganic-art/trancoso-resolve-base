@@ -24,7 +24,7 @@ const SECTIONS = [
     paragraphs: [
       'Para utilizar as funcionalidades da plataforma, é necessário criar uma conta com informações verdadeiras, completas e atualizadas. É necessário ter no mínimo 18 anos.',
       'Você é responsável pela guarda da sua senha e por toda atividade realizada em sua conta. Contas são pessoais e intransferíveis. Na suspeita de acesso não autorizado, notifique imediatamente o suporte.',
-      'Prestadores devem ainda fornecer dados de identificação válidos (nome completo, CPF e data de nascimento) e manter seus dados cadastrais e de contato sempre atualizados.'
+      'Prestadores devem fornecer nome completo e manter seus dados cadastrais e de contato sempre atualizados. O cadastro não pede CPF nem data de nascimento.'
     ]
   },
   {

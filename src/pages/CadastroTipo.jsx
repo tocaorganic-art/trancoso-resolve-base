@@ -301,7 +301,7 @@ export default function CadastroTipoPage() {
                       diarista, eletricista, piscineiro, pedreiro, pintor, jardineiro, encanador, cozinheiro,
                       segurança, motorista, entre outras funções. O cadastro pede documento, foto de perfil e as
                       regiões onde você atende. Prestador com CNPJ ou MEI envia também o documento da empresa. O
-                      cadastro começa com dois meses grátis, sem cartão de crédito.
+                      cadastro é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal.
                     </p>
                     <p>
                       <strong className="text-foreground">Sou lojista</strong> é para quem tem loja, restaurante ou

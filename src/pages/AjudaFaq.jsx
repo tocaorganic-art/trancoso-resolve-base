@@ -21,7 +21,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Quanto custa para usar a plataforma?',
-        answer: 'Para clientes, é totalmente gratuito buscar, solicitar e contratar serviços. Prestadores têm planos a partir do Teste Gratuito de 2 meses (60 dias): confira a página de Planos para detalhes.'
+        answer: 'Para clientes, é totalmente gratuito buscar, solicitar e contratar serviços. Prestadores entram na oferta de Natal: cadastro grátis até 12/01/2027, sem cartão. Confira a página de Planos para detalhes.'
       },
       {
         question: 'Em quais cidades a plataforma atende?',
@@ -75,7 +75,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Quanto pago para usar a plataforma?',
-        answer: 'Você começa com o Teste Gratuito de 2 meses (60 dias), sem cartão. Depois, escolha entre os planos mensais disponíveis na página de Planos, com benefícios como destaque nas buscas.'
+        answer: 'Você começa na oferta de Natal: grátis até 12/01/2027, sem cartão. Depois, escolha entre os planos mensais disponíveis na página de Planos, com benefícios como destaque nas buscas.'
       },
       {
         question: 'Como recebo pelos serviços?',
@@ -90,7 +90,7 @@ const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Como funciona o Teste Gratuito?',
-        answer: 'Ao se cadastrar como prestador, você tem 2 meses (60 dias) grátis para experimentar todos os recursos, sem precisar de cartão de crédito. Ao final, pode assinar um plano para continuar com os benefícios.'
+        answer: 'Ao se cadastrar como prestador, você entra na oferta de Natal: grátis até 12/01/2027, sem precisar de cartão de crédito. Ao final, pode assinar um plano para continuar com os benefícios.'
       },
       {
         question: 'Como cancelar minha assinatura?',
@@ -171,7 +171,7 @@ export default function AjudaFaq() {
           <div className="text-left space-y-3 text-sm md:text-base text-muted-foreground mt-8 mb-4">
             <p>
               Aqui estão as respostas para as dúvidas que mais aparecem no atendimento: como funciona a verificação de
-              um prestador, o que está incluído nos dois meses grátis, como cancelar, como pedir um serviço para uma
+              um prestador, o que está incluído no período grátis até 12/01/2027, como cancelar, como pedir um serviço para uma
               casa de temporada e o que fazer quando o combinado não é cumprido.
             </p>
             <p>

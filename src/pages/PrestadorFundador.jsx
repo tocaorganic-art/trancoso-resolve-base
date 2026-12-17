@@ -26,7 +26,7 @@ const PASSOS = [
   { n: 2, title: "Cadastre seus serviços", desc: "Adicione até 10 serviços com fotos e descrição." },
   { n: 3, title: "Complete seu perfil", desc: "Foto, biografia, especialidades, região e preços." },
   { n: 4, title: "Aguarde a aprovação", desc: "Nossa equipe analisa e aprova prestadores elegíveis." },
-  { n: 5, title: "Escolha o plano Profissional", desc: "GRÁTIS para os 100 primeiros: 2 meses sem cartão e sem cobrança. Sem comissão." },
+  { n: 5, title: "Escolha o plano Profissional", desc: "Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão. Sem comissão." },
   { n: 6, title: "Receba o Selo Fundador", desc: "Se ainda houver vagas, você recebe o Selo Prestador Fundador." },
 ];
 
@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Como funciona o período grátis?",
-    r: "Os 100 primeiros clientes entram GRÁTIS no plano Profissional: 2 meses sem cartão e sem nenhuma cobrança. Se quiser continuar depois, você escolhe; se cancelar antes do fim do período, não paga nada.",
+    r: "Na oferta de Natal, o plano Profissional é grátis até 12/01/2027, sem cartão e sem nenhuma cobrança. Se quiser continuar depois, você escolhe; se cancelar antes do fim do período, não paga nada.",
   },
   {
     q: "Quando ocorre a primeira cobrança?",
@@ -113,7 +113,7 @@ export default function PrestadorFundador() {
             className="inline-flex flex-col items-center gap-1 mb-8"
           >
             <p className="text-2xl md:text-3xl font-extrabold text-orange-600">
-              GRÁTIS para os 100 primeiros. Sem cartão.
+              Oferta de Natal: grátis até 12/01/2027, sem cartão.
             </p>
             <p className="text-sm md:text-base text-muted-foreground">Sem comissão sobre seus serviços.</p>
           </motion.div>
@@ -210,7 +210,7 @@ export default function PrestadorFundador() {
           <Lock className="w-6 h-6 text-orange-600 mx-auto mb-2" />
           <p className="text-sm text-foreground leading-relaxed">
             <strong>Transparência total:</strong> Oferta exclusiva para prestadores aprovados no processo de verificação.
-            Limitada aos primeiros 100 prestadores elegíveis. A cobrança começa somente após os 2 meses (60 dias) gratuitos;
+            Oferta de Natal válida para cadastros até 12/01/2027. A cobrança começa somente após essa data;
             cancele antes do término do período gratuito para não ser cobrado. O cancelamento posterior remove
             definitivamente o Selo Prestador Fundador. Ao retornar, serão aplicados o preço e as condições vigentes.
           </p>
@@ -243,7 +243,7 @@ export default function PrestadorFundador() {
             Restam vagas para os primeiros 100 prestadores
           </h2>
           <p className="text-orange-50 mb-6 max-w-xl mx-auto">
-            Os 100 primeiros entram GRÁTIS: 2 meses sem cartão, sem cobrança e sem comissão sobre seus serviços.
+            Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão, sem cobrança e sem comissão sobre seus serviços.
           </p>
           <Button asChild size="lg" className="bg-white text-orange-700 hover:bg-orange-50 font-bold text-base h-12 px-8">
             <Link to="/Planos" onClick={() => pixelClickFounderCTA('cta_final')}>Quero ser Prestador Fundador</Link>

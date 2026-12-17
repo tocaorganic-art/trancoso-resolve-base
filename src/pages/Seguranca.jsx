@@ -311,7 +311,7 @@ export default function SegurancaPage() {
             description="Prestadores apresentam serviços, fotos, região de atendimento e avaliações no perfil." />
           <SecurityFeature index={1} icon={<ShieldCheck className="w-8 h-8" />} title="Disponibilidade por data"
             description="A disponibilidade do profissional é confirmada para a data do pedido antes da proposta." />
-          <SecurityFeature index={2} icon={<Star className="w-8 h-8" />} title="Avaliações Reais"
+          <SecurityFeature index={2} icon={<Star className="w-8 h-8" />} title="Avaliações de clientes"
             description="Após cada serviço, clientes avaliam os prestadores. Feedbacks reais para você escolher com confiança." />
           <SecurityFeature index={3} icon={<Lock className="w-8 h-8" />} title="Proteção de Dados"
             description="Seus dados são protegidos conforme a LGPD. Nunca vendemos ou compartilhamos seus dados com terceiros." />

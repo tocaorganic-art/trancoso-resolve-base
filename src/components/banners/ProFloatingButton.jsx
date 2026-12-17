@@ -5,7 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { Zap, X } from "lucide-react";
 
 const TRIAL_DAYS = 60;
-const HIDDEN_PATHS = ["/Planos", "/planos", "/Login", "/Register", "/CadastroTipo"];
+const HIDDEN_PATHS = ["/Planos", "/planos", "/Login", "/Register", "/CadastroNovo"];
 
 export default function ProFloatingButton() {
   const location = useLocation();

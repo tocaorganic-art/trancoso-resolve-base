@@ -4,20 +4,20 @@ export default function MotoristaTrancoso() {
   return (
     <ServicoLocalPage
       title="Motorista Particular em Trancoso, BA | Transfer e Passeios | Trancoso Resolve"
-      metaDescription="Contrate motorista verificado em Trancoso, Bahia. Transfer para aeroporto, passeios locais e transporte para festas. Antecedentes verificados."
+      metaDescription="Contrate motorista da nossa rede em Trancoso, Bahia. Transfer para aeroporto, passeios locais e transporte para festas. Disponibilidade confirmada."
       keywords="motorista Trancoso, motorista Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, transfer Trancoso"
       canonicalUrl="https://trancosoresolve.com.br/servicos/motorista-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Motorista Trancoso",
-        "description": "Motoristas verificados em Trancoso, BA. Transfer, passeios e transporte executivo.",
+        "description": "Motoristas da nossa rede em Trancoso, BA. Transfer, passeios e transporte executivo.",
         "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
       h1="Motorista Particular em Trancoso: Transfer, Passeios e Transporte Executivo"
-      intro="Trancoso tem estradas com características únicas, de lama na temporada de chuva ao cascalho das estradas para praias remotas, e chegar com conforto e segurança ao seu destino exige um motorista que conheça a região. Na Trancoso Resolve você encontra motoristas verificados com experiência em transfer, passeios locais e transporte executivo para hóspedes e proprietários de villas."
+      intro="Trancoso tem estradas com características únicas, de lama na temporada de chuva ao cascalho das estradas para praias remotas, e chegar com conforto e segurança ao seu destino exige um motorista que conheça a região. Na Trancoso Resolve você encontra motoristas da nossa rede com experiência em transfer, passeios locais e transporte executivo para hóspedes e proprietários de villas."
       servicesTitle="Serviços de motorista em Trancoso"
       services={[
         'Transfer aeroporto de Porto Seguro ↔ Trancoso e regiões próximas',
@@ -30,8 +30,8 @@ export default function MotoristaTrancoso() {
         'Locação de veículo com motorista para explorar toda a Costa do Descobrimento',
       ]}
       howTitle="Por que contratar um motorista pela Trancoso Resolve?"
-      howText="Motoristas de confiança são um recurso escasso em Trancoso, especialmente na alta temporada, quando a demanda ultrapassa a oferta. Todos os motoristas da plataforma passam por verificação de identidade, análise de antecedentes e têm avaliações publicadas por passageiros anteriores. Você reserva com antecedência e chega ao seu destino com pontualidade e segurança."
-      cta="Informe o trajeto ou o período e receba contato de motoristas verificados com experiência em transporte de alto padrão em Trancoso."
+      howText="Motoristas de confiança são um recurso escasso em Trancoso, especialmente na alta temporada, quando a demanda ultrapassa a oferta. Todos os motoristas da plataforma passam por verificação de identidade, confirmação de disponibilidade e têm avaliações publicadas por passageiros anteriores. Você reserva com antecedência e chega ao seu destino com pontualidade e segurança."
+      cta="Informe o trajeto ou o período e receba contato de motoristas da nossa rede com experiência em transporte de alto padrão em Trancoso."
       ctaButton="Contratar motorista em Trancoso"
       category="Motorista"
       heroEmoji="🚗"

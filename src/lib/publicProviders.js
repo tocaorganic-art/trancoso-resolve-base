@@ -1,6 +1,6 @@
 import { base44 } from '@/api/base44Client';
 
-// Busca prestadores públicos (verificados, sanitizados) via função backend
+// Busca prestadores públicos (da nossa rede, sanitizados) via função backend
 // listPublicProviders, paginando até esgotar os resultados ou atingir o teto
 // de segurança. Usado onde antes se lia ServiceProvider diretamente (RLS
 // agora restringe leitura a dono/admin — ver PR fix/auditoria-p0-2).

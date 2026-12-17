@@ -108,7 +108,7 @@ function AudienceCard({ icon, title, desc, delay = 0 }) {
 
 const pillars = [
   { icon: <Shield className="w-6 h-6 text-orange-400" />, title: "Profissionais da nossa rede", desc: "Profissionais da nossa rede, com disponibilidade confirmada por data antes de cada proposta." },
-  { icon: <Star className="w-6 h-6 text-amber-400" />, title: "Avaliações Transparentes", desc: "Clientes reais, avaliações reais. Nada de notas infladas: o feedback ajuda você a escolher quem contratar." },
+  { icon: <Star className="w-6 h-6 text-amber-400" />, title: "Avaliações Transparentes", desc: "Clientes reais, avaliações de clientes. Nada de notas infladas: o feedback ajuda você a escolher quem contratar." },
   { icon: <Bot className="w-6 h-6 text-blue-400" />, title: "TrIA | IA 24 horas", desc: "Nosso agente de inteligência artificial está disponível a qualquer momento para sugerir o profissional certo, responder dúvidas e agilizar seu pedido, tudo em português (e espanhol)." },
   { icon: <Camera className="w-6 h-6 text-violet-400" />, title: "Toca Vision | Criação Visual com IA", desc: "Prestadores têm acesso a um gerador de imagens exclusivo: crie posts, cardápios e materiais visuais de alto padrão em segundos, sem custo adicional." },
   { icon: <BarChart2 className="w-6 h-6 text-green-400" />, title: "Dashboard Financeiro Integrado", desc: "Controle de receitas, despesas, previsão de ganhos e relatórios: tudo dentro da plataforma. Sem planilhas, sem complicação." },

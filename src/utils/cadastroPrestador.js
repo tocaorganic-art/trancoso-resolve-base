@@ -57,7 +57,7 @@ export function validatePrestadorForm({
     return 'Informe seu nome completo.';
   }
   if (!dataNascimento) {
-    return 'Informe sua data de nascimento. Ela é obrigatória para a verificação de antecedentes.';
+    return 'Informe sua data de nascimento. Ela é obrigatória para a confirmação de disponibilidade.';
   }
   if (!isValidBirthDate(dataNascimento, today)) {
     return 'Informe uma data de nascimento válida.';
@@ -66,7 +66,7 @@ export function validatePrestadorForm({
     return 'Informe um CNPJ válido.';
   }
   if (!autorizouVerificacao) {
-    return 'Autorize a verificação de antecedentes para continuar como prestador.';
+    return 'Autorize a confirmação de disponibilidade para continuar como prestador.';
   }
   return null;
 }

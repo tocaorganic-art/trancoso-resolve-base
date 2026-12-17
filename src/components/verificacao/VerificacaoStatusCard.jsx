@@ -33,7 +33,7 @@ const statusConfig = {
     bg: "bg-blue-50 border-blue-200",
     badge: "bg-blue-100 text-blue-700 border-blue-300",
     label: "Verificado",
-    description: "Sua identidade foi verificada! O selo azul já aparece no seu perfil.",
+    description: "Seu perfil está cadastrado na nossa rede.",
     showResubmit: false,
     showBadge: true,
   },
@@ -154,7 +154,7 @@ export default function VerificacaoStatusCard({ user }) {
                 <div>
                   <p className="text-sm font-medium text-slate-700">Verificar minha identidade</p>
                   <p className="text-xs text-slate-600 mt-0.5">
-                    Envie um documento (CNH ou RG) para receber o selo azul de identidade verificada.
+                    Complete seu perfil para aparecer nas buscas.
                   </p>
                 </div>
                 <Button

@@ -20,8 +20,8 @@ const statusConfig = {
     icon: CheckCircle,
     color: "bg-green-50 border-green-200",
     iconColor: "text-green-500",
-    title: "Perfil verificado ✓",
-    message: "Seu perfil foi verificado com sucesso. Você já pode aparecer nas buscas e receber pedidos.",
+    title: "Perfil cadastrado",
+    message: "Seu perfil está cadastrado. Você já pode aparecer nas buscas e receber pedidos.",
     ctas: [],
   },
   em_analise_manual: {

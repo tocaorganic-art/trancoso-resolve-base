@@ -138,7 +138,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
     // deixava a página em branco (return null) e travava o acesso às telas de gestão.
     if (!requiredRole) {
       const userTypeUndefined = !user.user_type || user.user_type === 'indefinido';
-      if (userTypeUndefined && window.location.pathname !== '/CadastroTipo') {
+      if (userTypeUndefined && window.location.pathname !== '/CadastroNovo') {
         setPermissionStatus('needs_setup');
         return;
       }
@@ -203,7 +203,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
   }
 
   if (permissionStatus === 'needs_setup') {
-    window.location.href = '/CadastroTipo';
+    window.location.href = '/CadastroNovo';
     // Durante o redirect mostra a tela de verificação em vez de página em branco
     return (
       <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-orange-50 to-sand/30">

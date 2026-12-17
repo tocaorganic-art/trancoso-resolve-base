@@ -65,8 +65,8 @@ export default function Layout({ children, currentPageName }) {
 
   useEffect(() => {
     const pageTitles = {
-      '/': 'Trancoso Resolve | Profissionais Verificados em Trancoso',
-      '/Home': 'Trancoso Resolve | Profissionais Verificados em Trancoso',
+      '/': 'Trancoso Resolve | Profissionais da nossa rede em Trancoso',
+      '/Home': 'Trancoso Resolve | Profissionais da nossa rede em Trancoso',
       '/ServicosCategoria': 'Buscar Serviços | Trancoso Resolve',
       '/PrestadorPerfil': 'Perfil do Prestador | Trancoso Resolve',
       '/ServicoDetalhes': 'Detalhes do Serviço | Trancoso Resolve',
@@ -96,19 +96,19 @@ export default function Layout({ children, currentPageName }) {
     };
 
     const pageDescriptions = {
-      '/': 'Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Profissionais verificados, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.',
-      '/Home': 'Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Profissionais verificados, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.',
+      '/': 'Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.',
+      '/Home': 'Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.',
       '/ServicosCategoria': 'Navegue por categorias e encontre o profissional que resolve seu problema em Trancoso.',
-      '/PrestadorPerfil': 'Veja o perfil detalhado e avaliações dos profissionais verificados em Trancoso.',
+      '/PrestadorPerfil': 'Veja o perfil detalhado e avaliações dos profissionais da nossa rede em Trancoso.',
       '/ServicoDetalhes': 'Conheça os detalhes de cada serviço e contrate com confiança em Trancoso.',
       '/About': 'Conheça a Trancoso Resolve, a plataforma que conecta quem precisa de serviço a profissionais da nossa rede em Trancoso, Bahia.',
       '/Contact': 'Entre em contato com a Trancoso Resolve. Estamos aqui para ajudar clientes e prestadores de serviço em Trancoso, Bahia.',
       '/ComoFunciona': 'Veja como conectar sua necessidade ao profissional certo em Trancoso em 3 passos simples, com disponibilidade confirmada por data.',
-      '/SejaPrestador': 'Cadastre-se como prestador de serviços em Trancoso e receba clientes verificados. Eletricista, diarista, piscineiro, cozinheiro, sua agenda cheia começa aqui.',
+      '/SejaPrestador': 'Cadastre-se como prestador de serviços em Trancoso e receba clientes da nossa rede. Eletricista, diarista, piscineiro, cozinheiro, sua agenda cheia começa aqui.',
       '/Planos': 'Escolha o plano ideal para expandir seus serviços em Trancoso. Comece grátis e cresça com nossa plataforma de profissionais da nossa rede.',
       '/Assistentevirtual': 'Converse com o TrIA, o assistente inteligente da Trancoso Resolve. Encontre o profissional certo para sua necessidade em segundos.',
-      '/login': 'Acesse sua conta na Trancoso Resolve para gerenciar pedidos, contratar serviços e conectar-se com profissionais verificados em Trancoso.',
-      '/register': 'Crie sua conta gratuita na Trancoso Resolve e acesse os melhores profissionais verificados de Trancoso, Bahia.',
+      '/login': 'Acesse sua conta na Trancoso Resolve para gerenciar pedidos, contratar serviços e conectar-se com profissionais da nossa rede em Trancoso.',
+      '/register': 'Crie sua conta gratuita na Trancoso Resolve e acesse os melhores profissionais da nossa rede de Trancoso, Bahia.',
       '/prestador-fundador': 'Seja um dos 100 Prestadores Fundadores do Trancoso Resolve. Os 100 primeiros entram GRÁTIS, sem cartão, e ganham o Selo Fundador para sempre. Vagas limitadas.',
       '/AssinaturaConfirmada': 'Sua assinatura foi confirmada com sucesso. Bem-vindo ao Trancoso Resolve!',
       '/costa-do-descobrimento': 'Quatro destinos da Costa do Descobrimento conectados por uma experiência regional de descoberta de serviços, profissionais e negócios locais.',
@@ -217,7 +217,7 @@ export default function Layout({ children, currentPageName }) {
     { name: "Financeiro", path: createPageUrl("Financeiro"), icon: TrendingUp },
     { name: "Planos", path: createPageUrl("Planos"), icon: CreditCard },
     { name: "Verificações", path: "/FilaVerificacao", icon: ShieldCheck },
-    { name: "Antecedentes", path: "/AdminAntecedentes", icon: ShieldCheck },
+    { name: "disponibilidade", path: "/AdminAntecedentes", icon: ShieldCheck },
     { name: "Pagamentos", path: "/AdminPagamentos", icon: Banknote },
     { name: "Métricas", path: "/admin/metricas", icon: BarChart2 },
     { name: "Campanha Regional", path: "/admin/campanha-regional", icon: Megaphone },

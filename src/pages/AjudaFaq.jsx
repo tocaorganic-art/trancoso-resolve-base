@@ -17,7 +17,7 @@ const FAQ_CATEGORIES = [
     items: [
       {
         question: 'O que é o Trancoso Resolve?',
-        answer: 'Somos a plataforma que conecta clientes a prestadores de serviços da nossa rede em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva. Você encontra diaristas, eletricistas, cozinheiros, Jardineiros e muitos outros profissionais, com avaliações reais e agenda online.'
+        answer: 'Somos a plataforma que conecta clientes a prestadores de serviços da nossa rede em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva. Você encontra diaristas, eletricistas, cozinheiros, Jardineiros e muitos outros profissionais, com avaliações de clientes e agenda online.'
       },
       {
         question: 'Quanto custa para usar a plataforma?',

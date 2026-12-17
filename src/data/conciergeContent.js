@@ -76,7 +76,7 @@ export const TOCA_DEPOIMENTOS = [
 
 export const CONCIERGE_CONTATO = {
   whatsapp: '+55 73 99828-3579',
-  whatsappLink: 'https://wa.me/5573998283579',
+  whatsappLink: 'https://wa.me/5573998283579?text=Oi%21%20Vim%20pela%20Trancoso%20Resolve%20%5BTR-CONCIERGE%5D.%20Preciso%20de%20ajuda.',
   email: 'concierge@trancosoresolve.com.br',
   siteToca: 'https://www.tocaexperience.com.br',
 };

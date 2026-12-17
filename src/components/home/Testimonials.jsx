@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Star } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 
-// Depoimentos só entram aqui quando vierem de avaliações reais de clientes
+// Depoimentos só entram aqui quando vierem de avaliações de clientes de clientes
 // (ex.: entidade de avaliação), passados pela prop `testimonials`.
 // Nunca usar texto fixo no código nem avatar de banco de imagem: sem
 // depoimento real, a seção não é exibida.

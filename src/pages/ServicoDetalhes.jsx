@@ -55,7 +55,7 @@ export default function ServicoDetalhesPage() {
     // Meta description
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = `${service.title} com ${provider?.full_name || 'profissional verificado'}. R$ ${service.price.toFixed(2)} por ${service.price_unit}. Avaliações reais, agendamento seguro em Trancoso.`;
+    meta.content = `${service.title} com ${provider?.full_name || 'profissional da nossa rede'}. R$ ${service.price.toFixed(2)} por ${service.price_unit}. Avaliações de clientes, agendamento seguro em Trancoso.`;
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -73,7 +73,7 @@ export default function ServicoDetalhesPage() {
 
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
-    ogDesc.content = `${service.title} com ${provider?.full_name || 'profissional verificado'} em Trancoso.`;
+    ogDesc.content = `${service.title} com ${provider?.full_name || 'profissional da nossa rede'} em Trancoso.`;
 
     let ogImage = document.querySelector('meta[property="og:image"]');
     if (!ogImage) { ogImage = document.createElement('meta'); ogImage.setAttribute('property', 'og:image'); document.head.appendChild(ogImage); }

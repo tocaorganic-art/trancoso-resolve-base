@@ -20,7 +20,7 @@ const NODES = [
     emoji: '🏠',
     color: '#C1440E',
     angle: -90,
-    value: 'Proprietários de villas, pousadas e moradores locais que precisam de serviços verificados e rápidos.',
+    value: 'Proprietários de villas, pousadas e moradores locais que precisam de serviços da nossa rede e rápidos.',
   },
   {
     id: 'prestadores',
@@ -28,7 +28,7 @@ const NODES = [
     emoji: '🔧',
     color: '#6B7C3A',
     angle: -30,
-    value: 'Eletricistas, diaristas, piscineiros, chefs e mais de 20 categorias de profissionais verificados.',
+    value: 'Eletricistas, diaristas, piscineiros, chefs e mais de 20 categorias de profissionais da nossa rede.',
   },
   {
     id: 'turismo',

@@ -78,7 +78,7 @@ export default function ProviderCard({ provider }) {
                             {provider.full_name}
                         </span>
                         {provider.verified && (
-                            <span className="text-orange-500 text-sm" title="Verificado" aria-label="Profissional verificado">✔</span>
+                            <span className="text-orange-500 text-sm" title="da nossa rede" aria-label="Profissional da nossa rede">✔</span>
                         )}
                     </div>
                     {/* Selo Fundador — exibido apenas quando confirmado pelo servidor */}

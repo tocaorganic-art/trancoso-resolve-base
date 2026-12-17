@@ -76,7 +76,7 @@ const pt = {
   product: {
     eyebrow: 'Produto principal · tese',
     title: 'Um produto simples na superfície, disciplinado no fundo.',
-    subtitle: 'Marketplace curado de serviços locais, com perfil verificado, reputação e pedido guiado.',
+    subtitle: 'Marketplace curado de serviços locais, com perfil cadastrado, reputação e pedido guiado.',
     steps: [
       { n: '01', title: 'Descoberta', desc: 'Categoria, localização e contexto da necessidade organizam a busca.' },
       { n: '02', title: 'Confiança', desc: 'Verificação, evidências e avaliações úteis reduzem a incerteza.' },
@@ -225,7 +225,7 @@ const pt = {
     columns: ['KPI', 'Definição', 'Frequência', 'Status'],
     groups: [
       { phase: '0 a 3 meses', items: [
-        { kpi: 'Prestadores verificados ativos', def: 'Perfis aprovados com disponibilidade recente', freq: 'Semanal', status: 'A medir' },
+        { kpi: 'Prestadores da nossa rede ativos', def: 'Perfis aprovados com disponibilidade recente', freq: 'Semanal', status: 'A medir' },
         { kpi: 'Cobertura por categoria', def: 'Categorias com oferta mínima útil por microterritório', freq: 'Semanal', status: 'A definir' },
         { kpi: 'Tempo de resposta', def: 'Mediana entre pedido e primeira resposta válida', freq: 'Semanal', status: 'A instrumentar' },
       ]},
@@ -412,7 +412,7 @@ const es = {
   product: {
     eyebrow: 'Producto principal · tesis',
     title: 'Un producto simple en la superficie, disciplinado en el fondo.',
-    subtitle: 'Marketplace curado de servicios locales, con perfil verificado, reputación y pedido guiado.',
+    subtitle: 'Marketplace curado de servicios locales, con perfil cadastrado, reputación y pedido guiado.',
     steps: [
       { n: '01', title: 'Descubrimiento', desc: 'Categoría, ubicación y contexto de la necesidad organizan la búsqueda.' },
       { n: '02', title: 'Confianza', desc: 'Verificación, evidencias y reseñas útiles reducen la incertidumbre.' },
@@ -561,7 +561,7 @@ const es = {
     columns: ['KPI', 'Definición', 'Frecuencia', 'Estado'],
     groups: [
       { phase: '0 a 3 meses', items: [
-        { kpi: 'Prestadores verificados activos', def: 'Perfiles aprobados con disponibilidad reciente', freq: 'Semanal', status: 'Por medir' },
+        { kpi: 'Prestadores da nossa rede activos', def: 'Perfiles aprobados con disponibilidad reciente', freq: 'Semanal', status: 'Por medir' },
         { kpi: 'Cobertura por categoría', def: 'Categorías con oferta mínima útil por microterritorio', freq: 'Semanal', status: 'Por definir' },
         { kpi: 'Tiempo de respuesta', def: 'Mediana entre pedido y primera respuesta válida', freq: 'Semanal', status: 'Por instrumentar' },
       ]},
@@ -897,7 +897,7 @@ const en = {
     columns: ['KPI', 'Definition', 'Frequency', 'Status'],
     groups: [
       { phase: '0 to 3 months', items: [
-        { kpi: 'Active verified providers', def: 'Approved profiles with recent availability', freq: 'Weekly', status: 'To be measured' },
+        { kpi: 'Active providers in our network', def: 'Approved profiles with recent availability', freq: 'Weekly', status: 'To be measured' },
         { kpi: 'Coverage by category', def: 'Categories with minimum useful supply per micro-territory', freq: 'Weekly', status: 'To be defined' },
         { kpi: 'Response time', def: 'Median time between request and first valid response', freq: 'Weekly', status: 'To be instrumented' },
       ]},

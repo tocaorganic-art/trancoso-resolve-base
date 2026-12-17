@@ -197,7 +197,7 @@ const categoryDescriptionMap = {
   'Eletricista': 'Instalação e manutenção de sistemas elétricos residenciais e comerciais. Profissionais certificados com garantia de segurança.',
   'Jardinagem': 'Criação e manutenção de jardins tropicais com plantas nativas da Bahia. Poda especializada, adubação orgânica e design paisagístico.',
   'Cozinheiro': 'Chef particular para jantares e eventos com menu personalizado focado na culinária baiana e frutos do mar frescos.',
-  'Encanador': 'Soluções completas para vazamentos, entupimentos e instalações hidráulicas. Atendimento emergencial 24h com equipe qualificada.',
+  'Encanador': 'Soluções completas para vazamentos, entupimentos e instalações hidráulicas. Atendimento conforme disponibilidade confirmada por data.',
   'Pedreiro': 'Construção, reforma e manutenção com materiais de qualidade. Acabamento perfeito e prazo combinado.',
   'Garçom': 'Serviço profissional para eventos e jantares. Equipe treinada e uniformizada para elevar o padrão do seu evento.',
   'Babá': 'Cuidados especializados para crianças de todas as idades. Profissionais com experiência e referências da nossa rede.',
@@ -581,12 +581,6 @@ export default function HomePage() {
     staleTime: 5 * 60 * 1000,
   });
 
-  const totalPrestadoresVagas = allProviders?.filter(p =>
-    p.tipo_pessoa === 'pf' ||
-    (p.tipo_pessoa === 'mei' && !p.tem_ponto_fisico_em_trancoso) ||
-    (p.tipo_pessoa === 'pj' && !p.tem_ponto_fisico_em_trancoso)
-  ).length || 0;
-  const vagasRestantes = Math.max(0, 50 - totalPrestadoresVagas);
   // listPublicProviders já devolve só da nossa rede, com o campo `verified`.
   const totalRede = allProviders?.filter(p => p.verified === true).length || 0;
   const _totalCategorias = 9;
@@ -982,7 +976,7 @@ export default function HomePage() {
         </Suspense>
 
         {/* CTA Prestadores */}
-        <CTAPrestador vagasRestantes={vagasRestantes} />
+        <CTAPrestador />
       </div>
 
     </div>

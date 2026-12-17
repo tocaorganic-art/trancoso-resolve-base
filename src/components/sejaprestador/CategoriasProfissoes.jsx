@@ -39,7 +39,7 @@ export default function CategoriasProfissoes() {
             Sua Profissão Tem Lugar Aqui
           </h2>
           <p className="text-muted-foreground mt-3 max-w-2xl mx-auto leading-relaxed">
-            Do técnico de campo ao consultor autônomo: a vitrine oficial da Costa do
+            Do técnico de campo ao consultor autônomo: a rede de profissionais da Costa do
             Descobrimento é um ecossistema completo para qualquer prestador sério da região.
           </p>
         </div>

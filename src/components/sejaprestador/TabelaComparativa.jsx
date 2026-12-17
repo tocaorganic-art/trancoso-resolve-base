@@ -5,10 +5,10 @@ import { Button } from '@/components/ui/button';
 
 const items = [
   { label: 'Clientes de alto padrão', solo: false, toca: true },
-  { label: 'Custo zero de marketing', solo: false, toca: true },
+  { label: 'Cadastro grátis até 12/01/2027, sem cartão', solo: false, toca: true },
   { label: 'Gestão de agenda integrada com IA', solo: false, toca: true },
   { label: 'Avaliações e reputação online', solo: false, toca: true },
-  { label: 'Agente de IA e suporte 24h', solo: false, toca: true },
+  { label: 'Suporte pelo WhatsApp oficial', solo: false, toca: true },
   { label: 'Pagamento combinado antes do serviço', solo: false, toca: true },
   { label: 'Visibilidade em buscas locais', solo: 'Parcial', toca: true },
   { label: 'Criação de imagens com IA (Toca Vision)', solo: false, toca: true },

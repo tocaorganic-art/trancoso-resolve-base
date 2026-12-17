@@ -321,6 +321,10 @@
       "destination": "/register.html"
     },
     {
+      "source": "/Ajuda",
+      "destination": "/Ajuda.html"
+    },
+    {
       "source": "/AjudaFaq",
       "destination": "/AjudaFaq.html"
     },

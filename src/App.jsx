@@ -548,6 +548,7 @@ const AuthenticatedApp = () => {
           } />
 
           <Route path="/CadastroTipo" element={<Navigate to="/CadastroNovo" replace />} />
+          <Route path="/Ajuda" element={<Navigate to="/ajuda" replace />} />
           <Route path="/AjudaFaq" element={<Navigate to="/ajuda" replace />} />
           <Route path="/FAQ" element={<Navigate to="/ajuda" replace />} />
           <Route path="/faq" element={<Navigate to="/ajuda" replace />} />

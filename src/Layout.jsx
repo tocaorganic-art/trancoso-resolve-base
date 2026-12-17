@@ -108,7 +108,7 @@ export default function Layout({ children, currentPageName }) {
       '/Planos': 'Escolha o plano ideal para expandir seus serviços em Trancoso. Comece grátis e cresça com nossa plataforma de profissionais da nossa rede.',
       '/Assistentevirtual': 'Converse com o TrIA, o assistente inteligente da Trancoso Resolve. Encontre o profissional certo para sua necessidade em segundos.',
       '/login': 'Acesse sua conta na Trancoso Resolve para gerenciar pedidos, contratar serviços e conectar-se com profissionais da nossa rede em Trancoso.',
-      '/register': 'Crie sua conta gratuita na Trancoso Resolve e acesse os melhores profissionais da nossa rede de Trancoso, Bahia.',
+      '/register': 'Crie sua conta gratuita na Trancoso Resolve e conheça profissionais da nossa rede de Trancoso, Bahia.',
       '/prestador-fundador': 'Seja um Prestador Fundador da Trancoso Resolve. Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão, e ganhe o Selo Fundador.',
       '/AssinaturaConfirmada': 'Sua assinatura foi confirmada com sucesso. Bem-vindo ao Trancoso Resolve!',
       '/costa-do-descobrimento': 'Quatro destinos da Costa do Descobrimento conectados por uma experiência regional de descoberta de serviços, profissionais e negócios locais.',
@@ -478,6 +478,10 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl("Contact")} className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors min-h-[44px] flex items-center px-2">
                   {t('footer.contact')}
                 </Link>
+                <Link to="/ajuda" className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors min-h-[44px] flex items-center px-2">Ajuda</Link>
+                <Link to="/ComoFunciona" className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors min-h-[44px] flex items-center px-2">Como funciona</Link>
+                <Link to="/Seguranca" className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors min-h-[44px] flex items-center px-2">Segurança</Link>
+                <Link to="/TermosDeServico" className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors min-h-[44px] flex items-center px-2">Termos</Link>
                 <Link to={createPageUrl("PoliticaPrivacidade")} className="text-base font-medium text-muted-foreground hover:text-foreground transition-colors min-h-[44px] flex items-center px-2" data-testid="footer-privacy-link">
                   {t('footer.privacy')}
                 </Link>

@@ -23,7 +23,7 @@ const selos = [
     bg: 'bg-purple-50',
     border: 'border-purple-100',
     title: 'Parceiro Premium',
-    description: 'Destaque no topo das buscas e acesso a clientes VIP.',
+    description: 'Perfil apresentado com serviços, região e disponibilidade por data.',
   },
   {
     icon: Zap,
@@ -43,7 +43,7 @@ export default function SelosQualidade() {
           <span className="text-sm font-semibold text-blue-600 uppercase tracking-widest">Programa de Qualidade</span>
           <h2 className="text-xl md:text-3xl font-bold text-slate-900 mt-2 mb-3">Selos de Reconhecimento Trancoso Resolve</h2>
           <p className="text-sm md:text-base text-slate-600 max-w-xl mx-auto">
-            Nossa plataforma reconhece e destaca os melhores profissionais com selos que aumentam sua visibilidade e credibilidade.
+            Selos apresentam informações do perfil e da disponibilidade informada.
           </p>
         </div>
 

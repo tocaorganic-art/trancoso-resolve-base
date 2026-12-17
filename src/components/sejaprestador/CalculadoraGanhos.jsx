@@ -25,7 +25,7 @@ export default function CalculadoraGanhos() {
   const ocupacao = ocupacoes[ocupacaoIndex];
 
   const ganhos = useMemo(() => {
-    // Sem comissão sobre serviços (modelo Asaas) — o prestador fica com 100%
+    // Sem comissão sobre serviços: pagamento direto combinado com o cliente
     // do valor negociado direto com o cliente.
     const bruto = ocupacao.valorHora * horasPorDia * diasPorMes;
     const liquido = bruto;
@@ -39,7 +39,7 @@ export default function CalculadoraGanhos() {
     <section className="py-12 md:py-20 bg-linear-to-br from-slate-900 to-blue-950">
       <div className="container mx-auto px-4 max-w-4xl">
         <div className="text-center mb-10">
-          <span className="text-sm font-semibold text-cyan-400 uppercase tracking-widest">Simule seus ganhos</span>
+          <span className="text-sm font-semibold text-cyan-400 uppercase tracking-widest">Simule valores de serviços</span>
           <h2 className="text-2xl md:text-4xl font-bold text-white mt-2">
             Quanto você pode ganhar em Trancoso?
           </h2>
@@ -118,7 +118,7 @@ export default function CalculadoraGanhos() {
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-1">
                   <DollarSign className="w-6 h-6 opacity-80" />
-                  <span className="text-sm font-medium opacity-90">Ganho líquido mensal</span>
+                  <span className="text-sm font-medium opacity-90">Valor mensal simulado</span>
                 </div>
                 <p className="text-4xl md:text-5xl font-black tracking-tight">{fmt(ganhos.liquido)}</p>
                 <p className="text-xs opacity-70 mt-1">Sem comissão sobre o serviço, você fica com 100%</p>
@@ -157,7 +157,7 @@ export default function CalculadoraGanhos() {
                   <li>✅ Clientes da nossa rede e pagamento combinado</li>
                   <li>✅ Visibilidade para turistas de alto padrão</li>
                   <li>✅ Painel de gestão completo e gratuito</li>
-                  <li>✅ Suporte e proteção em cada serviço</li>
+                  <li>✅ Pagamento combinado antes do serviço</li>
                 </ul>
               </CardContent>
             </Card>

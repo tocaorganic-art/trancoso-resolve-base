@@ -20,7 +20,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
 
-const BASE_URL = 'https://trancosoresolve.com.br';
+const BASE_URL = 'https://www.trancosoresolve.com.br';
 const DIST_DIR = path.join(__dirname, '..', 'dist');
 
 // Cada entrada = { path, title, description, ogTitle?, ogDescription?, noIndex? }
@@ -44,7 +44,7 @@ const ROUTES = [
   {
     path: '/caraiva',
     title: 'Serviços em Caraíva, BA | Diaristas, Piscineiros e Mais | Trancoso Resolve',
-    description: 'Precisa de um serviço em Caraíva? Encontre diaristas, piscineiros, jardineiros e pedreiros da nossa rede na vila de Caraíva, Bahia. Plataforma com avaliações de clientes.',
+    description: 'Precisa de um serviço em Caraíva? Encontre diaristas, piscineiros, jardineiros e pedreiros da nossa rede na vila de Caraíva, Bahia. Preço sob consulta pelo WhatsApp.',
   },
 
   // ── Páginas institucionais ─────────────────────────────────────────────
@@ -131,7 +131,7 @@ const ROUTES = [
   {
     path: '/servicos/diarista-trancoso',
     title: 'Diarista em Trancoso, BA | Limpeza de Villas e Pousadas | Trancoso Resolve',
-    description: 'Contrate diaristas da nossa rede em Trancoso, Bahia para limpeza de villas, pousadas e casas de temporada. Avaliações de clientes, resposta em até 2 horas.',
+    description: 'Contrate diaristas da nossa rede em Trancoso, Bahia para limpeza de villas, pousadas e casas de temporada. Preço sob consulta pelo WhatsApp.',
   },
   {
     path: '/servicos/eletricista-trancoso',
@@ -203,7 +203,7 @@ const ROUTES = [
   {
     path: '/servicos/diarista-arraial-dajuda',
     title: "Diarista em Arraial d'Ajuda, BA | Trancoso Resolve",
-    description: "Diaristas da nossa rede em Arraial d'Ajuda, Bahia para limpeza de pousadas, casas de temporada e villas. Avaliações de clientes, resposta rápida.",
+    description: "Diaristas da nossa rede em Arraial d'Ajuda, Bahia para limpeza de pousadas, casas de temporada e villas. Preço sob consulta pelo WhatsApp.",
   },
   {
     path: '/servicos/eletricista-arraial-dajuda',
@@ -388,7 +388,7 @@ function injectHead(html, route) {
       provider: {
         '@type': 'Organization',
         name: 'Trancoso Resolve',
-        url: 'https://trancosoresolve.com.br',
+        url: 'https://www.trancosoresolve.com.br',
       },
       areaServed,
       url: canonical,

@@ -40,4 +40,4 @@ Disallow: /*.json$
 
 Crawl-delay: 1
 
-Sitemap: https://trancosoresolve.com.br/sitemap.xml
+Sitemap: https://www.trancosoresolve.com.br/sitemap.xml

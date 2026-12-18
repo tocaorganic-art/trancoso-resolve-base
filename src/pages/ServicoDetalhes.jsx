@@ -77,7 +77,7 @@ export default function ServicoDetalhesPage() {
 
     let ogImage = document.querySelector('meta[property="og:image"]');
     if (!ogImage) { ogImage = document.createElement('meta'); ogImage.setAttribute('property', 'og:image'); document.head.appendChild(ogImage); }
-    ogImage.content = service.images?.[0] || 'https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png';
+    ogImage.content = service.images?.[0] || 'https://www.trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png';
 
     // Schema markup
     const schemaId = `schema-servico-${serviceId}`;
@@ -109,7 +109,6 @@ export default function ServicoDetalhesPage() {
             "@type": "Place",
             "name": "Trancoso, BA"
           },
-          "priceRange": "$",
           "offers": {
             "@type": "Offer",
             "price": service.price,

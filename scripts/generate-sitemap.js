@@ -1,6 +1,6 @@
 import { writeFileSync } from 'fs';
 
-const BASE_URL = 'https://trancosoresolve.com.br';
+const BASE_URL = 'https://www.trancosoresolve.com.br';
 const TODAY = new Date().toISOString().split('T')[0];
 
 const routes = [
@@ -11,7 +11,6 @@ const routes = [
   { path: '/Planos',          priority: '0.8', changefreq: 'monthly' },
   { path: '/About',           priority: '0.7', changefreq: 'monthly' },
   { path: '/Contact',         priority: '0.7', changefreq: 'monthly' },
-  { path: '/CadastroTipo',    priority: '0.7', changefreq: 'monthly' },
   { path: '/TermosDeServico',         priority: '0.4', changefreq: 'yearly' },
   { path: '/PoliticaPrivacidade',     priority: '0.4', changefreq: 'yearly' },
   { path: '/PoliticaDevolucoes',      priority: '0.4', changefreq: 'yearly' },
@@ -58,6 +57,7 @@ const routes = [
   // /investidores não entra no sitemap: a página é noIndex: true (src/pages/Investidores.jsx:34)
   { path: '/participar',          priority: '0.8', changefreq: 'weekly' },
   { path: '/costa-do-descobrimento', priority: '0.8', changefreq: 'monthly' },
+  { path: '/ajuda',          priority: '0.6', changefreq: 'monthly' },
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -371,7 +371,7 @@ function injectHead(html, route) {
   // O React substitui este bloco ao montar, sem mudar cadastro nem backend.
   const h1 = escapeForAttr(route.title.split('|')[0].trim());
   const staticMain = `<div id="root"><a href="#conteudo">Pular para o conteúdo</a><main id="conteudo"><h1>${h1}</h1><p>${desc}</p><p>A Trancoso Resolve conecta você a profissionais da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva, com disponibilidade confirmada para a data pedida antes da proposta. O preço é informado sob consulta pelo WhatsApp, sem valor publicado no site.</p><nav aria-label="Páginas principais"><a href="/ServicosCategoria">Todos os serviços</a> <a href="/ComoFunciona">Como funciona</a> <a href="/SejaPrestador">Seja prestador</a> <a href="/trancoso">Serviços em Trancoso</a> <a href="/PoliticaPrivacidade">Política de Privacidade</a> <a href="/TermosDeServico">Termos de Serviço</a></nav></main></div>`;
-  out = out.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script type="module")/, `${staticMain}\n    `);
+  out = out.replace(/<div id=\"root\">[\s\S]*?<\/main>\s*<\/div>/, staticMain);
 
   // LocalBusiness e FAQ só na home: nas internas eles repetiam schema rico
   // em toda página e conflitavam com noindex em rotas como CadastroNovo.

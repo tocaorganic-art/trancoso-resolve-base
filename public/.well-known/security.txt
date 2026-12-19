@@ -1,0 +1,4 @@
+Contact: mailto:contato@trancosoresolve.com.br
+Expires: 2027-12-19T23:59:59.000Z
+Preferred-Languages: pt-BR, en
+Canonical: https://www.trancosoresolve.com.br/.well-known/security.txt

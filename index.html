@@ -43,19 +43,23 @@
     <meta name="geo.placename" content="Trancoso, Bahia" />
     <meta name="geo.position" content="-16.5897;-39.0828" />
     <meta name="ICBM" content="-16.5897, -39.0828" />
-    <link rel="canonical" href="https://www.trancosoresolve.com.br/" />
+    <!-- Entrada fixa do Réveillon: a raiz sem query responde 307 para a experiência
+         de venda, então canonical, hreflang e og:url da home apontam para a variante
+         200 ?entrar=resolve. Ao reverter a entrada fixa depois de 03/01/2027,
+         voltar os três para https://www.trancosoresolve.com.br/ -->
+    <link rel="canonical" href="https://www.trancosoresolve.com.br/?entrar=resolve" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="manifest" href="/manifest.json" />
 
     <!-- Hreflang - o site não tem rotas /es/ ou /en/ (idioma trocado via seletor client-side,
          sem URLs próprias), então só pt-BR e x-default são anunciados -->
-    <link rel="alternate" hreflang="pt-BR" href="https://www.trancosoresolve.com.br/" />
-    <link rel="alternate" hreflang="x-default" href="https://www.trancosoresolve.com.br/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://www.trancosoresolve.com.br/?entrar=resolve" />
+    <link rel="alternate" hreflang="x-default" href="https://www.trancosoresolve.com.br/?entrar=resolve" />
 
     <!-- Open Graph (Facebook / WhatsApp) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Trancoso Resolve" />
-    <meta property="og:url" content="https://www.trancosoresolve.com.br/" />
+    <meta property="og:url" content="https://www.trancosoresolve.com.br/?entrar=resolve" />
     <meta property="og:title" content="Trancoso Resolve | Profissionais da nossa rede para Residências de Luxo em Trancoso, BA" />
     <meta property="og:description" content="Contrate diarista, eletricista, piscineiro e outros profissionais da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva. Preço sob consulta pelo WhatsApp, com código SEO-TR." />
     <meta property="og:image" content="https://www.trancosoresolve.com.br/brand/tr-og-link-1200x630.png" />

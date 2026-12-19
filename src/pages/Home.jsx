@@ -272,9 +272,10 @@ function getServiceImage(service) {
   return imgs[hash % imgs.length];
 }
 
-function getCategoryFallback(service) {
-  if (SERVICE_IMAGE_OVERRIDES[service.id]) return SERVICE_IMAGE_OVERRIDES[service.id];
-  const raw = (service.category || service.serviceType || service.name || '')
+function getCategoryFallback(service, primaryImage) {
+  // Nunca devolver o override nem a foto primária: se ela falhar, o
+  // fallback precisa ser outra foto real da categoria (pool licenciado).
+  const raw = `${service.category || ''} ${service.serviceType || ''} ${service.title || ''} ${service.name || ''}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
@@ -282,8 +283,11 @@ function getCategoryFallback(service) {
   const imgs = categoryImageMap[categoryKey];
   const id = service.id || service._id || '';
   const hash = id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  // +1 garante URL diferente de getServiceImage → fallback real
-  return imgs[(hash + 1) % imgs.length];
+  for (let offset = 1; offset <= imgs.length; offset += 1) {
+    const candidate = imgs[(hash + offset) % imgs.length];
+    if (candidate !== primaryImage) return candidate;
+  }
+  return imgs[0];
 }
 
 // Monta um mapa serviceId -> imagem para uma lista de serviços renderizada junta,
@@ -353,7 +357,7 @@ const ServiceCard = ({ service, provider, image }) => {
                 {imageSrc ? (
                     <LazyImage
                         src={imageSrc}
-                        fallbackSrc={getCategoryFallback(service)}
+                        fallbackSrc={getCategoryFallback(service, imageSrc)}
                         alt={`${service.title}, serviço de ${service.category} em Trancoso`}
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />

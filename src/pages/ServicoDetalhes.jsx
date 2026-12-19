@@ -178,7 +178,13 @@ export default function ServicoDetalhesPage() {
           src={imageSrc}
           alt={`Imagem de capa do serviço: ${service.title}`}
           className="absolute inset-0 w-full h-full object-cover opacity-30"
-          onError={e => { e.target.style.display = 'none'; }}
+          onError={e => {
+            if (!e.currentTarget.src.endsWith('/brand/tr-og-link-1200x630.png')) {
+              e.currentTarget.src = '/brand/tr-og-link-1200x630.png';
+            } else {
+              e.currentTarget.style.display = 'none';
+            }
+          }}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
       </motion.div>

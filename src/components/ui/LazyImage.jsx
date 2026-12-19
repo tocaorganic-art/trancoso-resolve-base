@@ -1,22 +1,28 @@
 import { useState, useEffect, useRef } from 'react';
 import { cn } from "@/lib/utils";
-import { ImageOff } from "lucide-react";
 import { getImageFormats } from "@/utils/images";
 
+// Último recurso local, servido pelo próprio site: card nunca fica com
+// ícone de imagem quebrada nem painel branco quando a foto externa falha.
+const BRAND_FALLBACK_SRC = "/brand/tr-og-link-1200x630.png";
+
 export default function LazyImage({ src, srcSet, sizes, alt, className, placeholderClassName, priority = false, fallbackSrc, hideErrorIcon = false }) {
-  const [imgSrc, setImgSrc] = useState(src);
-  const [imageFormats, setImageFormats] = useState(null);
+  // Cadeia de tentativas: foto original, fallback de categoria (quando
+  // diferente da original) e imagem de marca local.
+  const candidates = [...new Set([src, fallbackSrc, BRAND_FALLBACK_SRC].filter(Boolean))];
+  const [attempt, setAttempt] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [hasError, setHasError] = useState(false);
   const imgRef = useRef(null);
 
+  const imgSrc = candidates[attempt];
+  const hasError = attempt >= candidates.length;
+  const imageFormats = imgSrc ? getImageFormats(imgSrc) : null;
+
   useEffect(() => {
-    setImgSrc(src);
-    setImageFormats(getImageFormats(src));
+    setAttempt(0);
     setIsLoaded(false);
-    setHasError(false);
-  }, [src]);
+  }, [src, fallbackSrc]);
 
   useEffect(() => {
     if (priority) {
@@ -40,29 +46,27 @@ export default function LazyImage({ src, srcSet, sizes, alt, className, placehol
   }, [priority]);
 
   const handleError = () => {
-    if (fallbackSrc && imgSrc !== fallbackSrc) {
-      setImgSrc(fallbackSrc);
-      setImageFormats(getImageFormats(fallbackSrc));
-      setHasError(false);
-      setIsLoaded(false);
-    } else {
-      setHasError(true);
-      setIsLoaded(true);
-    }
+    setIsLoaded(false);
+    setAttempt((current) => current + 1);
   };
 
   return (
-    <div ref={imgRef} className={cn("relative overflow-hidden bg-slate-200", className)}>
+    <div ref={imgRef} className={cn("relative overflow-hidden bg-[#F3E3D0]", className)}>
       {!isLoaded && !hasError && (
         <div className={cn(
-          "absolute inset-0 bg-slate-200 transition-opacity duration-300 dark:bg-slate-700 flex items-center justify-center",
-          isLoaded ? "opacity-0" : "opacity-100",
+          "absolute inset-0 bg-[#F3E3D0] transition-opacity duration-300 flex items-center justify-center",
           placeholderClassName
         )} />
       )}
       {hasError && !hideErrorIcon && (
-        <div className="absolute inset-0 flex items-center justify-center bg-slate-100 text-slate-400">
-          <ImageOff className="w-1/4 h-1/4" />
+        <div
+          className="absolute inset-0 flex items-center justify-center bg-[#241D16] px-4 text-center"
+          role="img"
+          aria-label={alt}
+        >
+          <span className="font-nunito text-sm font-bold leading-snug text-[#F3E3D0]">
+            Trancoso Resolve
+          </span>
         </div>
       )}
       {isInView && !hasError && imageFormats && (
@@ -71,8 +75,9 @@ export default function LazyImage({ src, srcSet, sizes, alt, className, placehol
             <source srcSet={imageFormats.webp} type="image/webp" />
           )}
           <img
+            key={imgSrc}
             src={imgSrc}
-            srcSet={srcSet}
+            srcSet={attempt === 0 ? srcSet : undefined}
             sizes={sizes}
             alt={alt}
             className={cn(

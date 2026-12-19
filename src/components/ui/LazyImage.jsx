@@ -45,18 +45,29 @@ export default function LazyImage({ src, srcSet, sizes, alt, className, placehol
     return () => { if (currentRef) observer.unobserve(currentRef); };
   }, [priority]);
 
+  // Foto externa lenta ou travada não deixa card em branco: depois de
+  // 5 segundos sem carregar, avança para o fallback de categoria e,
+  // por fim, para a imagem de marca local.
+  useEffect(() => {
+    if (!isInView || isLoaded || hasError) return undefined;
+    const timer = setTimeout(() => setAttempt((current) => current + 1), 5000);
+    return () => clearTimeout(timer);
+  }, [isInView, isLoaded, hasError, attempt]);
+
   const handleError = () => {
     setIsLoaded(false);
     setAttempt((current) => current + 1);
   };
 
   return (
-    <div ref={imgRef} className={cn("relative overflow-hidden bg-[#F3E3D0]", className)}>
+    <div ref={imgRef} className={cn("relative overflow-hidden bg-[#241D16]", className)}>
       {!isLoaded && !hasError && (
         <div className={cn(
-          "absolute inset-0 bg-[#F3E3D0] transition-opacity duration-300 flex items-center justify-center",
+          "absolute inset-0 bg-[#241D16] transition-opacity duration-300 flex items-center justify-center",
           placeholderClassName
-        )} />
+        )}>
+          <span className="font-nunito text-sm font-bold leading-snug text-[#F3E3D0]">Trancoso Resolve</span>
+        </div>
       )}
       {hasError && !hideErrorIcon && (
         <div

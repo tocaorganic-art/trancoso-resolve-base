@@ -45,3 +45,12 @@ test('Card de prestador: capa sem foto usa marca local, nunca rosto mock', async
   assert.match(source, /fallbackSrc="\/brand\/tr-og-link-1200x630\.png"/);
   assert.doesNotMatch(source, /MOCK|mockProviderImages\.js.*photo/);
 });
+
+test('Cards: foto externa lenta nao deixa painel branco', async () => {
+  const home = await read('../src/pages/Home.jsx');
+  const lazy = await read('../src/components/ui/LazyImage.jsx');
+  assert.doesNotMatch(home, /manuscdn\.com/);
+  assert.match(lazy, /setTimeout\(\(\) => setAttempt/);
+  assert.match(lazy, /5000/);
+  assert.doesNotMatch(lazy, /bg-\[#F3E3D0\]/);
+});

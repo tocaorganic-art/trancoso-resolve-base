@@ -247,7 +247,7 @@ const ServiceSkeletonCard = () => (
 // Função para validar se uma URL de imagem parece válida e relevante
 const isValidImageUrl = (url) => {
   if (!url || typeof url !== 'string') return false;
-  const validDomains = ['unsplash.com', 'images.unsplash.com', 'storage.googleapis.com', 'base44.com', 'ui-avatars.com', 'manuscdn.com'];
+  const validDomains = ['unsplash.com', 'images.unsplash.com', 'storage.googleapis.com', 'base44.com', 'ui-avatars.com'];
   try {
     const urlObj = new URL(url);
     return validDomains.some(domain => urlObj.hostname.includes(domain));

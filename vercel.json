@@ -2,7 +2,29 @@
   "version": 2,
   "cleanUrls": true,
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://trancosoeventos.com.br/?entrar=resolve&utm_source=trancosoresolve&utm_medium=site&utm_campaign=reveillon-trancoso-2027",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "query",
+          "key": "entrar"
+        }
+      ]
+    }
+  ],
   "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "has": [

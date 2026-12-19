@@ -30,3 +30,18 @@ test('Detalhe do serviço: capa quebrada troca para imagem de marca local', asyn
 
   assert.match(source, /e\.currentTarget\.src = '\/brand\/tr-og-link-1200x630\.png'/);
 });
+
+test('Cards: sem preço inventado e sem promessa genérica de categoria', async () => {
+  const source = await read('../src/pages/Home.jsx');
+
+  assert.match(source, /service\.price > 0/);
+  assert.match(source, /Sob consulta/);
+  assert.doesNotMatch(source, /produtos ecológicos|Profissionais certificados|garantia de segurança/);
+});
+
+test('Card de prestador: capa sem foto usa marca local, nunca rosto mock', async () => {
+  const source = await read('../src/components/providers/ProviderCard.jsx');
+
+  assert.match(source, /fallbackSrc="\/brand\/tr-og-link-1200x630\.png"/);
+  assert.doesNotMatch(source, /MOCK|mockProviderImages\.js.*photo/);
+});

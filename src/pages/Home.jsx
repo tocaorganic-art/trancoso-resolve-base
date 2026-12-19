@@ -191,17 +191,18 @@ const categoryImageMap = {
   ],
 };
 
-// Descrições melhoradas por categoria para serviços sem descrição cadastrada
+// Descrições neutras por categoria para serviços sem descrição cadastrada.
+// Sem promessa que só o prestador pode confirmar.
 const categoryDescriptionMap = {
-  'Limpeza': 'Serviço completo de limpeza e higienização residencial com produtos ecológicos e técnicas avançadas para um ambiente impecável.',
-  'Eletricista': 'Instalação e manutenção de sistemas elétricos residenciais e comerciais. Profissionais certificados com garantia de segurança.',
-  'Jardinagem': 'Criação e manutenção de jardins tropicais com plantas nativas da Bahia. Poda especializada, adubação orgânica e design paisagístico.',
-  'Cozinheiro': 'Chef particular para jantares e eventos com menu personalizado focado na culinária baiana e frutos do mar frescos.',
-  'Encanador': 'Soluções completas para vazamentos, entupimentos e instalações hidráulicas. Atendimento conforme disponibilidade confirmada por data.',
-  'Pedreiro': 'Construção, reforma e manutenção com materiais de qualidade. Acabamento perfeito e prazo combinado.',
-  'Garçom': 'Serviço profissional para eventos e jantares. Equipe treinada e uniformizada para elevar o padrão do seu evento.',
-  'Babá': 'Cuidados especializados para crianças de todas as idades. Profissionais com experiência e referências da nossa rede.',
-  'Pintor': 'Pintura residencial e comercial com técnicas modernas. Acabamento de alta qualidade em ambientes internos e externos.',
+  'Limpeza': 'Limpeza e higienização de casas e hospedagens em Trancoso. Detalhes e disponibilidade sob consulta.',
+  'Eletricista': 'Instalação e manutenção elétrica residencial e comercial em Trancoso. Detalhes sob consulta.',
+  'Jardinagem': 'Manutenção de jardins e áreas externas em Trancoso. Detalhes e disponibilidade sob consulta.',
+  'Cozinheiro': 'Preparo de refeições para casas, hospedagens e eventos em Trancoso. Menu sob consulta.',
+  'Encanador': 'Reparos e instalações hidráulicas em Trancoso. Atendimento conforme disponibilidade confirmada por data.',
+  'Pedreiro': 'Construção, reforma e manutenção em Trancoso. Escopo e prazo combinados na cotação.',
+  'Garçom': 'Apoio de garçom para eventos e jantares em Trancoso. Detalhes sob consulta.',
+  'Babá': 'Apoio com crianças em Trancoso. Idades, horários e disponibilidade sob consulta.',
+  'Pintor': 'Pintura residencial e comercial em Trancoso. Detalhes e disponibilidade sob consulta.',
 };
 
 const categoryIconMap = {
@@ -410,10 +411,16 @@ const ServiceCard = ({ service, provider, image }) => {
                         )}
                     </div>
                     <div className="text-right">
-                        <p className="text-lg font-extrabold text-brand-primary leading-tight">
-                            R$ {formatPrice(service.price)}
-                        </p>
-                        <p className="text-xs text-muted-foreground">{t('service.per')} {service.price_unit || t('service.service')}</p>
+                        {service.price > 0 ? (
+                            <>
+                                <p className="text-lg font-extrabold text-brand-primary leading-tight">
+                                    R$ {formatPrice(service.price)}
+                                </p>
+                                <p className="text-xs text-muted-foreground">{t('service.per')} {service.price_unit || t('service.service')}</p>
+                            </>
+                        ) : (
+                            <p className="text-sm font-bold text-brand-primary leading-tight">Sob consulta</p>
+                        )}
                     </div>
                 </div>
 

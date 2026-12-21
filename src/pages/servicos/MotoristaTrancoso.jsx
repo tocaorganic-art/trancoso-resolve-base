@@ -30,7 +30,7 @@ export default function MotoristaTrancoso() {
         'Locação de veículo com motorista para explorar toda a Costa do Descobrimento',
       ]}
       howTitle="Por que contratar um motorista pela Trancoso Resolve?"
-      howText="Motoristas de confiança são um recurso escasso em Trancoso, especialmente na alta temporada, quando a demanda ultrapassa a oferta. Todos os motoristas da plataforma passam por verificação de identidade, confirmação de disponibilidade e têm avaliações publicadas por passageiros anteriores. Você reserva com antecedência e chega ao seu destino com pontualidade e segurança."
+      howText="Motoristas de confiança são um recurso escasso em Trancoso, especialmente na alta temporada, quando a demanda ultrapassa a oferta. Pela plataforma você confirma a disponibilidade e reserva com antecedência."
       cta="Informe o trajeto ou o período e receba contato de motoristas da nossa rede com experiência em transporte de alto padrão em Trancoso."
       ctaButton="Contratar motorista em Trancoso"
       category="Motorista"

@@ -29,7 +29,7 @@ export default function EletricistaPortoSeguro() {
         'Adequação elétrica para piscinas, spas e equipamentos de lazer',
       ]}
       howTitle="Eletricistas da nossa rede em Porto Seguro"
-      howText="Todos os eletricistas da plataforma passam por verificação de identidade e têm histórico de avaliações de clientes anteriores. Você compara perfis, vê avaliações de clientes e escolhe com quem contratar, sem intermediários e sem riscos de profissionais sem referência."
+      howText="Você compara perfis e escolhe com quem contratar, sem intermediários."
       cta="Descreva o problema elétrico ou projeto na sua propriedade em Porto Seguro e receba contato de eletricistas da nossa rede."
       ctaButton="Contratar eletricista em Porto Seguro"
       category="Eletricista"

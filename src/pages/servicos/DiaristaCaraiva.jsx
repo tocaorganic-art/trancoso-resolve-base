@@ -28,7 +28,7 @@ export default function DiaristaCaraiva() {
         'Plano de manutenção periódica para imóveis desocupados',
       ]}
       howTitle="Por que contratar diarista em Caraíva pela Trancoso Resolve?"
-      howText="Caraíva é isolada e especial, e isso exige profissionais que conhecem o local. Todas as diaristas da plataforma passam por verificação de identidade e têm avaliações públicas de clientes. Você combina diretamente horários, frequência e valores, sem intermediários."
+      howText="Caraíva é isolada e especial, e isso exige profissionais que conhecem o local. Você combina diretamente horários, frequência e valores, sem intermediários."
       cta="Descreva sua necessidade em Caraíva e receba contato de diaristas da nossa rede e experientes na região."
       ctaButton="Contratar diarista em Caraíva"
       category="Limpeza"

@@ -30,7 +30,7 @@ export default function QuadradoTrancoso() {
         'Chefs particulares para jantares privados e eventos gastronômicos',
       ]}
       howTitle="Por que usar a Trancoso Resolve no Quadrado?"
-      howText="O Quadrado de Trancoso tem suas particularidades: edificações históricas, alta demanda na temporada e pouca tolerância para prestadores despreparados. Todos os profissionais cadastrados na plataforma passam por verificação de identidade, confirmação de disponibilidade e têm avaliações publicadas por clientes anteriores, proprietários de pousadas, lojistas e moradores da região. Você contrata com confiança, sem depender de indicações de última hora."
+      howText="O Quadrado de Trancoso tem suas particularidades: edificações históricas, alta demanda na temporada e pouca tolerância para prestadores despreparados. Pela plataforma você confirma a disponibilidade e contrata sem depender de indicações de última hora."
       cta="Descreva o serviço que precisa no Quadrado e receba contato de profissionais da nossa rede com experiência na área central de Trancoso."
       ctaButton="Encontrar profissional no Quadrado"
       category="Diarista"

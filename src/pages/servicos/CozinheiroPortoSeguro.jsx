@@ -28,7 +28,7 @@ export default function CozinheiroPortoSeguro() {
         'Cozinheiro fixo para imóveis com ocupação sazonal ou permanente',
       ]}
       howTitle="Cozinheiros da nossa rede em Porto Seguro"
-      howText="Todos os cozinheiros da plataforma passam por verificação de identidade e têm avaliações de clientes. Você descreve sua necessidade, recebe contatos de profissionais disponíveis em Porto Seguro e escolhe com quem contratar, sem taxas e sem intermediários."
+      howText="Você descreve sua necessidade, recebe contatos de profissionais disponíveis em Porto Seguro e escolhe com quem contratar, sem taxas e sem intermediários."
       cta="Descreva o evento ou a necessidade e receba contato de cozinheiros da nossa rede em Porto Seguro."
       ctaButton="Contratar cozinheiro em Porto Seguro"
       category="Cozinheiro"

@@ -45,7 +45,7 @@ export default function EletricistaArraialDajuda() {
         'Adequação elétrica para piscinas e equipamentos de lazer',
       ]}
       howTitle="Eletricistas da nossa rede em Arraial d'Ajuda"
-      howText="Todos os eletricistas da plataforma passam por verificação de identidade e têm histórico de avaliações de clientes. Em Arraial d'Ajuda, onde muitos proprietários ficam fora do município, ter um profissional confiável é essencial, você contrata com segurança mesmo à distância."
+      howText="Em Arraial d'Ajuda, onde muitos proprietários ficam fora do município, ter um profissional de confiança é essencial, e pela plataforma você combina o serviço mesmo à distância."
       cta="Descreva o problema elétrico ou o projeto na sua propriedade em Arraial d'Ajuda e receba contato de eletricistas da nossa rede."
       ctaButton="Contratar eletricista em Arraial d'Ajuda"
       category="Eletricista"

@@ -28,7 +28,7 @@ export default function DiaristaPortoSeguro() {
         'Limpeza de áreas externas, varandas, solários e decks',
       ]}
       howTitle="Por que contratar diarista em Porto Seguro pela Trancoso Resolve?"
-      howText="Com o alto volume de imóveis de temporada e o fluxo intenso de hóspedes em Porto Seguro, ter uma diarista de confiança faz toda a diferença na gestão da propriedade. Todas as profissionais da plataforma passam por verificação de identidade e têm avaliações públicas, para você contratar com segurança, sem indicações de terceiros e sem riscos."
+      howText="Com o alto volume de imóveis de temporada e o fluxo intenso de hóspedes em Porto Seguro, ter uma diarista de confiança faz toda a diferença na gestão da propriedade. Pela plataforma você encontra diaristas da nossa rede sem depender de indicações de terceiros."
       cta="Descreva sua necessidade em Porto Seguro e receba contato de diaristas da nossa rede e experientes na região."
       ctaButton="Contratar diarista em Porto Seguro"
       category="Limpeza"

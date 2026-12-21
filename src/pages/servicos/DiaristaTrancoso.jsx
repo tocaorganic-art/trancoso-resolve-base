@@ -28,7 +28,7 @@ export default function DiaristaTrancoso() {
         'Plano de manutenção periódica para imóveis desocupados ou de segunda residência',
       ]}
       howTitle="Por que escolher uma diarista pela Trancoso Resolve?"
-      howText="Sabemos que em Trancoso, onde a maioria das residências é de alto valor e possui acabamentos especiais, não dá para arriscar com qualquer profissional. Por isso, todas as diaristas da plataforma passam por verificação de identidade, confirmação de disponibilidade criminais e têm avaliações públicas de clientes anteriores. Você combina diretamente valores, frequência e horário, sem intermediários nem taxas ocultas."
+      howText="Sabemos que em Trancoso, onde a maioria das residências é de alto valor e possui acabamentos especiais, não dá para arriscar com qualquer profissional. Você combina diretamente valores, frequência e horário, sem intermediários nem taxas ocultas."
       cta="Descreva sua necessidade e receba contato de diaristas da nossa rede e experientes em imóveis de alto padrão em Trancoso."
       ctaButton="Contratar diarista em Trancoso"
       category="Limpeza"

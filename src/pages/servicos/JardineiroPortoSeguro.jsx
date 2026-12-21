@@ -29,7 +29,7 @@ export default function JardineiroPortoSeguro() {
         'Controle fitossanitário e manejo de pragas tropicais',
       ]}
       howTitle="Por que contratar jardineiro pela Trancoso Resolve?"
-      howText="A plataforma facilita a contratação de jardineiros da nossa rede com experiência específica no clima e na vegetação de Porto Seguro. Todos têm avaliações de clientes e passam por verificação de identidade, para que você contrate com confiança e sem depender de indicações de terceiros."
+      howText="A plataforma facilita a contratação de jardineiros da nossa rede com experiência específica no clima e na vegetação de Porto Seguro. Assim você contrata sem depender de indicações de terceiros."
       cta="Descreva seu jardim em Porto Seguro e receba contato de jardineiros da nossa rede e experientes na região."
       ctaButton="Contratar jardineiro em Porto Seguro"
       category="Jardinagem"

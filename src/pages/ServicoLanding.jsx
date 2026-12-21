@@ -77,7 +77,6 @@ const servicoConfig = {
     ogImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/e267f2bad_servico_landing.webp",
     faq: [
       { q: "Quanto custa uma diarista em Trancoso?", a: "O valor de uma diarista em Trancoso varia entre R$ 120 e R$ 300 por diária, dependendo do tamanho do imóvel e dos serviços inclusos. Consulte os perfis para ver os preços de cada profissional." },
-      { q: "Os profissionais são da nossa rede?", a: "Sim, todos os prestadores passam por verificação de identidade e consulta de disponibilidade antes de aparecerem na plataforma." },
       { q: "Posso contratar para limpeza de pousada ou villa?", a: "Sim. Muitos profissionais têm experiência em pousadas, villas e imóveis de temporada em Trancoso." },
     ],
     heroImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/e267f2bad_servico_landing.webp",
@@ -173,7 +172,7 @@ const servicoConfig = {
     keywords: "babá Trancoso, cuidadora criança Trancoso, babysitter Trancoso BA, babá Arraial d'Ajuda, cuidadora Porto Seguro, babysitter Caraíva",
     ogImage: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=80",
     faq: [
-      { q: "As babás em Trancoso têm confirmação de disponibilidade?", a: "Sim, todos os prestadores passam por consulta de disponibilidade e verificação de identidade antes de ser listados na plataforma." },
+      { q: "Como contrato uma babá em Trancoso?", a: "Você descreve o que precisa, recebe contato de profissionais da nossa rede e combina tudo direto com quem escolher." },
     ],
     heroImage: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80",
     color: "from-sand to-orange-500",

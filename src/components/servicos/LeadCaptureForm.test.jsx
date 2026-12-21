@@ -9,8 +9,8 @@ const mocks = vi.hoisted(() => ({
   trackLead: vi.fn(),
 }));
 
-vi.mock('@/api/base44Client', () => ({
-  base44: { functions: { invoke: mocks.invoke } },
+vi.mock('@/lib/pedidoPublico.js', () => ({
+  enviarPedidoPublico: mocks.invoke,
 }));
 
 vi.mock('@/utils/analytics.js', () => ({ trackLead: mocks.trackLead }));
@@ -34,7 +34,7 @@ describe('Envio de lead sem WhatsApp público', () => {
     vi.restoreAllMocks();
   });
 
-  it('envia o lead via createPublicLead e mostra confirmação, sem abrir WhatsApp', async () => {
+  it('envia o lead pelo Firestore e mostra confirmação, sem abrir WhatsApp', async () => {
     const openSpy = vi.spyOn(window, 'open');
     mocks.invoke.mockResolvedValue({ ok: true });
 
@@ -49,8 +49,7 @@ describe('Envio de lead sem WhatsApp público', () => {
     await screen.findByText('Recebemos seu contato! ✅');
 
     expect(mocks.invoke).toHaveBeenCalledTimes(1);
-    const [fnName, payload] = mocks.invoke.mock.calls[0];
-    expect(fnName).toBe('createPublicLead');
+    const [payload] = mocks.invoke.mock.calls[0];
     expect(payload).toMatchObject({ type: 'cliente', consent: true });
     expect(mocks.trackLead).toHaveBeenCalledTimes(1);
     expect(openSpy).not.toHaveBeenCalled();

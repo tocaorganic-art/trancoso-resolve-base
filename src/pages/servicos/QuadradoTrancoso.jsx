@@ -6,13 +6,13 @@ export default function QuadradoTrancoso() {
       title="Serviços no Quadrado de Trancoso, BA | Profissionais da nossa rede | Trancoso Resolve"
       metaDescription="Profissionais da nossa rede para serviços no Quadrado de Trancoso: diaristas, eletricistas, encanadores, jardineiros e mais. Para pousadas e residências."
       keywords="serviços Quadrado Trancoso, profissional Quadrado Trancoso BA, diarista Quadrado, eletricista Quadrado, manutenção pousada Quadrado de Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/quadrado-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/quadrado-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Serviços no Quadrado",
         "description": "Profissionais da nossa rede para pousadas, lojas e residências no Quadrado de Trancoso, BA.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "Place", "name": "Quadrado, Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}

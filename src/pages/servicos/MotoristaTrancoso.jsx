@@ -6,13 +6,13 @@ export default function MotoristaTrancoso() {
       title="Motorista Particular em Trancoso, BA | Transfer e Passeios | Trancoso Resolve"
       metaDescription="Contrate motorista da nossa rede em Trancoso, Bahia. Transfer para aeroporto, passeios locais e transporte para festas. Disponibilidade confirmada."
       keywords="motorista Trancoso, motorista Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, transfer Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/motorista-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/motorista-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Motorista Trancoso",
         "description": "Motoristas da nossa rede em Trancoso, BA. Transfer, passeios e transporte executivo.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}

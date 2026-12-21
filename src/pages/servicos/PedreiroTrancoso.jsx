@@ -6,13 +6,13 @@ export default function PedreiroTrancoso() {
       title="Pedreiro em Trancoso, BA | Obras e Reformas com Profissionais da nossa rede | Trancoso Resolve"
       metaDescription="Encontre pedreiro de confiança em Trancoso, Bahia. Obras, reformas e manutenção para villas e residências de alto padrão. Profissionais da nossa rede."
       keywords="pedreiro Trancoso, pedreiro Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, obra Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/pedreiro-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/pedreiro-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Pedreiro Trancoso",
         "description": "Pedreiros da nossa rede em Trancoso, BA. Obras e reformas para villas e residências de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}

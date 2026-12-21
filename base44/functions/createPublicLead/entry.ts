@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 import { quotaCheckAndBump } from './security.ts';
+import { avisarEquipe } from './notify.ts';
 
 const ALLOWED_TYPES = new Set(['cliente', 'prestador']);
 const PHONE_PATTERN = /^\d{10,11}$/;
@@ -121,6 +122,20 @@ Deno.serve(async (req: Request) => {
       consent: true,
       consent_at: new Date().toISOString(),
     });
+
+    // Aviso interno (e-mail suporte@ e WhatsApp da equipe). Best-effort:
+    // falha no aviso não desfaz nem esconde o lead gravado.
+    await avisarEquipe(base44, {
+      id: lead.id,
+      name,
+      phone: internationalPhone,
+      email: email || undefined,
+      type,
+      serviceInterest: serviceInterest || categoryInterest || undefined,
+      location: location || undefined,
+      source,
+      message: message || undefined,
+    }).catch(() => undefined);
 
     return Response.json({ success: true, lead_id: lead.id }, { status: 201 });
   } catch (error) {

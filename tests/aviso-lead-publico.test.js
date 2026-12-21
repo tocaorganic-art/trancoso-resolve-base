@@ -23,3 +23,15 @@ test('aviso vai para o suporte@ e para o WhatsApp interno configurado, nunca par
   assert.match(notify, /to: destino,/);
   assert.doesNotMatch(notify, /to: lead\.phone/);
 });
+
+test('e-mail de aviso usa o EmailJS quando configurado e só depois o e-mail do Base44', () => {
+  assert.match(notify, /api\.emailjs\.com\/api\/v1\.0\/email\/send/);
+  assert.match(notify, /EMAILJS_SERVICE_ID/);
+  assert.match(notify, /EMAILJS_TEMPLATE_ID/);
+  assert.match(notify, /EMAILJS_PUBLIC_KEY/);
+  assert.match(notify, /accessToken: privateKey/);
+  const emailjs = notify.indexOf('await enviarEmailJS(');
+  const base44 = notify.indexOf('Core.SendEmail(montarEmailEquipe');
+  assert.ok(emailjs > 0 && base44 > emailjs, 'EmailJS vem antes do e-mail do Base44');
+  assert.doesNotMatch(notify, /EMAILJS_PRIVATE_KEY.*console/);
+});

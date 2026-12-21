@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Send, Sparkles, RotateCcw, ArrowLeft } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { useQuery } from '@tanstack/react-query';
 import ReactMarkdown from 'react-markdown';
 import { Button } from '@/components/ui/button';
@@ -23,14 +23,14 @@ export default function RecomendadorChat() {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     staleTime: Infinity,
   });
 
   // Cria a conversa uma única vez
   const createConversation = useCallback(async () => {
     try {
-      const convo = await base44.agents.createConversation({
+      const convo = await api.agents.createConversation({
         agent_name: AGENT_NAME,
         metadata: { name: 'Recomendação de Prestador', description: 'Sugestões personalizadas' },
       });
@@ -47,7 +47,7 @@ export default function RecomendadorChat() {
   // Assina atualizações da conversa
   useEffect(() => {
     if (!conversation?.id) return;
-    const unsubscribe = base44.agents.subscribeToConversation(conversation.id, (data) => {
+    const unsubscribe = api.agents.subscribeToConversation(conversation.id, (data) => {
       setMessages(data.messages || []);
       // Para de mostrar "digitando" quando há resposta do assistente
       const last = (data.messages || []).slice(-1)[0];
@@ -68,7 +68,7 @@ export default function RecomendadorChat() {
     setInput('');
     setIsTyping(true);
     try {
-      await base44.agents.addMessage(conversation, { role: 'user', content: text });
+      await api.agents.addMessage(conversation, { role: 'user', content: text });
     } catch (err) {
       console.error('[Recomendador] erro ao enviar:', err);
       setIsTyping(false);

@@ -1,12 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent } from "@/components/ui/card";
 import { ExternalLink, CheckCircle2, Loader2 } from "lucide-react";
 
 export default function ConteudosPrioritarios() {
   const { data: assets = [], isLoading } = useQuery({
     queryKey: ["brandAssets"],
-    queryFn: () => base44.entities.BrandAsset.list("-created_date", 50),
+    queryFn: () => api.entities.BrandAsset.list("-created_date", 50),
   });
 
   const extractEditLink = (notes) => {

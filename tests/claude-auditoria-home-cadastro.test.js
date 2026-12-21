@@ -31,7 +31,7 @@ test('links quebrados têm prerender e rewrite', async () => {
     assert.match(pre, new RegExp(r.replaceAll('/','\\/')));
     assert.match(vercel, new RegExp(r.replaceAll('/','\\/')));
   }
-  assert.match(vercel, /frame-src https:\/\/trancosoeventos\.com\.br/);
+  assert.match(vercel, /frame-src [^;]*https:\/\/trancosoeventos\.com\.br/);
 });
 
 test('topo deslogado sem Meus Pedidos e perfil com capa e bio opcionais', async () => {

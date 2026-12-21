@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -62,7 +62,7 @@ function ReviewModal({ verificacao, isOpen, onClose, onAction }) {
     queryKey: ['providerForVerificacao', verificacao?.provider_id],
     queryFn: async () => {
       if (!verificacao?.provider_id) return null;
-      return base44.entities.ServiceProvider.get(verificacao.provider_id);
+      return api.entities.ServiceProvider.get(verificacao.provider_id);
     },
     enabled: !!verificacao?.provider_id && isOpen,
   });
@@ -71,7 +71,7 @@ function ReviewModal({ verificacao, isOpen, onClose, onAction }) {
     queryKey: ['providerPrivateForVerificacao', provider?.id],
     queryFn: async () => {
       if (!provider?.id) return null;
-      const results = await base44.entities.ServiceProviderPrivate.filter({ service_provider_id: provider.id });
+      const results = await api.entities.ServiceProviderPrivate.filter({ service_provider_id: provider.id });
       return results[0] || null;
     },
     enabled: !!provider?.id && isOpen,
@@ -296,12 +296,12 @@ export default function FilaVerificacaoPage() {
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: verificacoes, isLoading } = useQuery({
     queryKey: ["todasVerificacoes"],
-    queryFn: () => base44.entities.Verificacao.filter({}, "-created_date", 200),
+    queryFn: () => api.entities.Verificacao.filter({}, "-created_date", 200),
     enabled: !!user && user?.role === "admin",
     staleTime: 0,
   });
@@ -312,7 +312,7 @@ export default function FilaVerificacaoPage() {
       const verificacao = verificacoes.find(v => v.id === id);
       if (!verificacao) throw new Error('Verificação não encontrada');
 
-      const result = await base44.functions.invoke("adminVerificacao", {
+      const result = await api.functions.invoke("adminVerificacao", {
         verificacao_id: id,
         action,
         motivo,

@@ -17,7 +17,7 @@ import RoutePreloader from "./components/optimization/RoutePreloader";
 import PerformanceMonitor from "./components/optimization/PerformanceMonitor";
 import { Button } from "@/components/ui/button";
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -59,7 +59,7 @@ export default function Layout({ children, currentPageName }) {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     staleTime: Infinity
   });
 
@@ -79,7 +79,6 @@ export default function Layout({ children, currentPageName }) {
       '/Dashboard': 'Dashboard | Trancoso Resolve',
       '/Financeiro': 'Portal Financeiro | Trancoso Resolve',
       '/Assistentevirtual': 'TrIA | Assistente de IA da Trancoso Resolve',
-      '/GeradorDeImagem': 'Gerador de Imagens IA | Trancoso Resolve',
       '/PoliticaPrivacidade': 'Política de Privacidade | Trancoso Resolve',
       '/MinhaAgenda': 'Minha Agenda | Trancoso Resolve',
       '/MeuPerfilPrestador': 'Meu Perfil de Prestador | Trancoso Resolve',
@@ -249,7 +248,7 @@ export default function Layout({ children, currentPageName }) {
   ];
 
 
-  const publicPages = ['/', '/Home', '/ServicosCategoria', '/PrestadorPerfil', '/ServicoDetalhes', '/MeusPedidos', '/PoliticaPrivacidade', '/Manual', '/SejaPrestador', '/ComoFunciona', '/Seguranca', '/Assistentevirtual', '/GeradorDeImagem', '/Chat', '/About', '/Contact', '/ServicoLanding', '/SolicitacaoConfirmada', '/Planos', '/PrestadorFundador', '/AssinaturaConfirmada', '/costa-do-descobrimento', '/participar', '/ajuda', '/termos-de-uso', '/configuracoes', '/CadastroNovo', '/CadastroTipo', '/login', '/register', '/forgot-password', '/reveillon-trancoso-2027', '/PrestadorFundador', '/prestador-fundador', '/trancoso', '/arraial-dajuda', '/porto-seguro', '/caraiva'];
+  const publicPages = ['/', '/Home', '/ServicosCategoria', '/PrestadorPerfil', '/ServicoDetalhes', '/MeusPedidos', '/PoliticaPrivacidade', '/Manual', '/SejaPrestador', '/ComoFunciona', '/Seguranca', '/Assistentevirtual', '/Chat', '/About', '/Contact', '/ServicoLanding', '/SolicitacaoConfirmada', '/Planos', '/PrestadorFundador', '/AssinaturaConfirmada', '/costa-do-descobrimento', '/participar', '/ajuda', '/termos-de-uso', '/configuracoes', '/CadastroNovo', '/CadastroTipo', '/login', '/register', '/forgot-password', '/reveillon-trancoso-2027', '/PrestadorFundador', '/prestador-fundador', '/trancoso', '/arraial-dajuda', '/porto-seguro', '/caraiva'];
   const isPublicPage = publicPages.some((page) => {
     const pagePath = page === '/Home' ? '/' : page;
     const currentLocationPath = location.pathname === '/Home' ? '/' : location.pathname;
@@ -376,13 +375,13 @@ export default function Layout({ children, currentPageName }) {
                         </DropdownMenuItem>
                       </Link>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer" data-testid="user-menu-logout">
+                      <DropdownMenuItem onClick={() => api.auth.logout()} className="cursor-pointer" data-testid="user-menu-logout">
                         {t('nav.logout')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu> :
 
-                <Button onClick={() => {sessionStorage.setItem('loginTimestamp', Date.now().toString());base44.auth.redirectToLogin();}} className="bg-brand-primary text-white hover:bg-orange-600 transition-colors duration-200" size="sm" data-testid="login-button">
+                <Button onClick={() => {sessionStorage.setItem('loginTimestamp', Date.now().toString());api.auth.redirectToLogin();}} className="bg-brand-primary text-white hover:bg-orange-600 transition-colors duration-200" size="sm" data-testid="login-button">
                     {t('nav.login')}
                   </Button>
                 }
@@ -418,7 +417,7 @@ export default function Layout({ children, currentPageName }) {
                     <Link to={createPageUrl("ComoFunciona")} className="block text-base font-semibold text-foreground hover:text-orange-500 py-3 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}>{t('nav.howItWorks')}</Link>
                     <Link to={createPageUrl("SejaPrestador")} className="block text-base font-semibold text-foreground hover:text-orange-500 py-3 min-h-[44px]" onClick={() => setMobileMenuOpen(false)}>{t('nav.beProvider')}</Link>
                     <div className="pt-2 border-t border-border flex items-center gap-2">
-                      <Button onClick={() => {setMobileMenuOpen(false);sessionStorage.setItem('loginTimestamp', Date.now().toString());base44.auth.redirectToLogin();}} className="flex-1 bg-brand-primary text-white hover:bg-orange-600 transition-colors duration-200 min-h-[44px]" size="sm">
+                      <Button onClick={() => {setMobileMenuOpen(false);sessionStorage.setItem('loginTimestamp', Date.now().toString());api.auth.redirectToLogin();}} className="flex-1 bg-brand-primary text-white hover:bg-orange-600 transition-colors duration-200 min-h-[44px]" size="sm">
                         {t('nav.login')}
                       </Button>
                       {/* Language + theme in mobile menu */}

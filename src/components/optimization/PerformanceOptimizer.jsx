@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 export default function PerformanceOptimizer() {
   useEffect(() => {
@@ -20,7 +20,7 @@ export default function PerformanceOptimizer() {
         };
 
         // Send to backend for monitoring (non-blocking)
-        base44.functions.invoke('logPerformance', metrics).catch(() => {
+        api.functions.invoke('logPerformance', metrics).catch(() => {
           // Silent fail
         });
       } catch (e) {

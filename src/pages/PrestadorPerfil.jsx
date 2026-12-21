@@ -1,7 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -39,7 +39,7 @@ export default function PrestadorPerfilPage() {
 
   const { data: user, isSuccess: isUserLoaded } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const [showRequestForm, setShowRequestForm] = useState(false);
@@ -65,27 +65,27 @@ export default function PrestadorPerfilPage() {
 
   const { data: services } = useQuery({
     queryKey: ['providerServices', providerId],
-    queryFn: () => base44.entities.ServiceListing.filter({ provider_id: providerId }),
+    queryFn: () => api.entities.ServiceListing.filter({ provider_id: providerId }),
     initialData: [],
     enabled: !!providerId,
   });
 
   const { data: reviews } = useQuery({
     queryKey: ['providerReviews', providerId],
-    queryFn: () => base44.entities.ServiceReview.filter({ provider_id: providerId }, '-created_date'),
+    queryFn: () => api.entities.ServiceReview.filter({ provider_id: providerId }, '-created_date'),
     initialData: [],
     enabled: !!providerId,
   });
 
   const { data: founderStatus } = useQuery({
     queryKey: ['founderStatus', providerId],
-    queryFn: () => base44.functions.invoke('getProviderFounderStatus', { provider_id: providerId }),
+    queryFn: () => api.functions.invoke('getProviderFounderStatus', { provider_id: providerId }),
     enabled: !!providerId,
     staleTime: 5 * 60 * 1000, // 5 min — status de fundador não muda frequentemente
   });
 
   const createRequestMutation = useMutation({
-    mutationFn: (data) => base44.entities.ServiceRequest.create(data),
+    mutationFn: (data) => api.entities.ServiceRequest.create(data),
     onSuccess: () => {
       navigate('/SolicitacaoConfirmada');
     },
@@ -405,7 +405,7 @@ export default function PrestadorPerfilPage() {
                   className="w-full bg-linear-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white shadow-lg shadow-orange-500/20"
                   onClick={() => {
                     if (!user) {
-                      base44.auth.redirectToLogin(window.location.href);
+                      api.auth.redirectToLogin(window.location.href);
                     } else {
                       setShowRequestForm(true);
                       setStep(1);

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { format, getDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Loader2, Clock, CalendarOff } from 'lucide-react';
@@ -9,7 +9,7 @@ export default function SlotPicker({ providerId, selectedDate, selectedTime, onT
   const { data: schedule, isLoading: isLoadingSchedule } = useQuery({
     queryKey: ['providerSchedule', providerId],
     queryFn: async () => {
-      const records = await base44.entities.ProviderSchedule.filter({ provider_id: providerId });
+      const records = await api.entities.ProviderSchedule.filter({ provider_id: providerId });
       return records?.[0] || null;
     },
     enabled: !!providerId,
@@ -20,7 +20,7 @@ export default function SlotPicker({ providerId, selectedDate, selectedTime, onT
     queryKey: ['requestsForDate', providerId, selectedDate ? format(selectedDate, 'yyyy-MM-dd') : null],
     queryFn: async () => {
       const dateStr = format(selectedDate, 'yyyy-MM-dd');
-      return base44.entities.ServiceRequest.filter({
+      return api.entities.ServiceRequest.filter({
         provider_id: providerId,
         date: dateStr,
         status: 'Confirmado',

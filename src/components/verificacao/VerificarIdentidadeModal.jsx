@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Loader2, Upload, ShieldCheck, FileImage, CheckCircle2 } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
 export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSuccess }) {
@@ -31,7 +31,7 @@ export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSucc
     queryKey: ['myServiceProvider', user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
-      const results = await base44.entities.ServiceProvider.filter({ created_by: user.email });
+      const results = await api.entities.ServiceProvider.filter({ created_by: user.email });
       return results[0] || null;
     },
     enabled: !!user && isOpen,
@@ -86,12 +86,12 @@ export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSucc
       let document_url_verso = null;
 
       if (uploadMode === "inteiro") {
-        const result = await base44.integrations.Core.UploadFile({ file });
+        const result = await api.integrations.Core.UploadFile({ file });
         document_url = result.file_url;
       } else {
         const [resFrente, resVerso] = await Promise.all([
-          base44.integrations.Core.UploadFile({ file: fileFrente }),
-          base44.integrations.Core.UploadFile({ file: fileVerso }),
+          api.integrations.Core.UploadFile({ file: fileFrente }),
+          api.integrations.Core.UploadFile({ file: fileVerso }),
         ]);
         document_url = resFrente.file_url;
         document_url_verso = resVerso.file_url;
@@ -102,7 +102,7 @@ export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSucc
         throw new Error('Prestador não encontrado. Complete seu perfil primeiro.');
       }
 
-      const verificacaoCriada = await base44.entities.Verificacao.create({
+      const verificacaoCriada = await api.entities.Verificacao.create({
         provider_id: provider.id,
         verification_type: "identity",
         status: "pending",
@@ -118,13 +118,13 @@ export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSucc
       });
 
       // Atualizar status do ServiceProvider para "em_analise_manual"
-      await base44.entities.ServiceProvider.update(provider.id, {
+      await api.entities.ServiceProvider.update(provider.id, {
         status_verificacao: "em_analise_manual",
       });
 
       // Enviar email de notificacao para admin
       try {
-        await base44.functions.invoke('notificarVerificacaoDocumento', { verificacao_id: verificacaoCriada?.id });
+        await api.functions.invoke('notificarVerificacaoDocumento', { verificacao_id: verificacaoCriada?.id });
       } catch (emailError) {
         console.error("Erro ao enviar email de notificacao:", emailError);
       }

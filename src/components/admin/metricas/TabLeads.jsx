@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Download, CheckCircle } from "lucide-react";
 import { format, subDays } from "date-fns";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { toast } from "sonner";
 
 const PERIODOS = [
@@ -63,7 +63,7 @@ export default function TabLeads({ leads, onRefresh }) {
     try {
       const nota = `[contatado em ${format(new Date(), "dd/MM/yyyy HH:mm")}]`;
       const desc = lead.description ? `${lead.description} ${nota}` : nota;
-      await base44.entities.LeadPreLancamento.update(lead.id, { description: desc });
+      await api.entities.LeadPreLancamento.update(lead.id, { description: desc });
       toast.success("Lead marcado como contatado.");
       onRefresh?.();
     } catch { toast.error("Erro ao atualizar lead."); }

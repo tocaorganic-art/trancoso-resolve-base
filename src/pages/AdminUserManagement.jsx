@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -31,7 +31,7 @@ function AdminUserManagementContent() {
     queryKey: ['adminDashboardData'],
     queryFn: async () => {
       // O invoke retorna um envelope { data, status, ... } — o payload real está em .data
-      const res = await base44.functions.invoke('adminDashboardData', {});
+      const res = await api.functions.invoke('adminDashboardData', {});
       return res?.data ?? res;
     },
     initialData: { users: [], transactions: [] },
@@ -43,7 +43,7 @@ function AdminUserManagementContent() {
   const payments = dashboardData?.payments || [];
 
   const updateUserMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.User.update(id, data),
+    mutationFn: ({ id, data }) => api.entities.User.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['adminDashboardData'] });
       toast.success('Usuário atualizado!');
@@ -70,7 +70,7 @@ function AdminUserManagementContent() {
     try {
       await Promise.all(
         selectedUsers.map(id =>
-          base44.entities.User.update(id, { role: newRole })
+          api.entities.User.update(id, { role: newRole })
         )
       );
       
@@ -91,7 +91,7 @@ function AdminUserManagementContent() {
     try {
       await Promise.all(
         selectedUsers.map(id =>
-          base44.entities.User.update(id, { user_type: newUserType })
+          api.entities.User.update(id, { user_type: newUserType })
         )
       );
       

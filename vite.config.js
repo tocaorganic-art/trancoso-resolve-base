@@ -1,12 +1,19 @@
-import base44 from "@base44/vite-plugin"
+import path from "node:path"
+import { fileURLToPath } from "node:url"
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
+const rootDir = path.dirname(fileURLToPath(import.meta.url))
+
 export default defineConfig({
   plugins: [
-    base44(),
     react(),
   ],
+  resolve: {
+    alias: {
+      '@': path.resolve(rootDir, 'src'),
+    },
+  },
   optimizeDeps: {
     // Evita reotimização sob demanda (504) ao abrir páginas que usam locales do date-fns
     // Dica: Se usar date-fns v3+ e notar avisos no terminal, especifique o locale (ex: 'date-fns/locale/pt-BR')

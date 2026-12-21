@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,7 +15,6 @@ import ServiceLocationMap from '@/components/map/ServiceLocationMap';
 import { Progress } from '@/components/ui/progress';
 import PermissionChecker from "../components/auth/PermissionChecker";
 import AccountDeletionDialog from '@/components/account/AccountDeletionDialog';
-import SecurityBadge from '@/components/security/SecurityBadge';
 
 const occupations = ["Limpeza", "Garçom", "Pedreiro", "Jardinagem", "Babá", "Eletricista", "Encanador", "Pintor", "Cozinheiro", "Outro"];
 const priceRanges = ["$", "$$", "$$$"];
@@ -115,14 +114,14 @@ function MeuPerfilPrestadorContent() {
   const queryClient = useQueryClient();
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: provider, isLoading: isLoadingProvider } = useQuery({
     queryKey: ['myServiceProvider', user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
-      const results = await base44.entities.ServiceProvider.filter({ created_by: user.email });
+      const results = await api.entities.ServiceProvider.filter({ created_by: user.email });
       return results[0] || null;
     },
     enabled: !!user,
@@ -185,9 +184,9 @@ function MeuPerfilPrestadorContent() {
         if (!SENSITIVE_FIELDS.includes(k)) publicData[k] = v;
       }
       if (id) {
-        await base44.entities.ServiceProvider.update(id, publicData);
+        await api.entities.ServiceProvider.update(id, publicData);
       } else {
-        await base44.entities.ServiceProvider.create(publicData);
+        await api.entities.ServiceProvider.create(publicData);
       }
     },
     onMutate: async (newData) => {
@@ -263,7 +262,7 @@ function MeuPerfilPrestadorContent() {
     }
     setUploading(prev => ({...prev, [type]: true}));
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      const { file_url } = await api.integrations.Core.UploadFile({ file });
       if (type === 'profile') {
         handleInputChange('photo_url', file_url);
       } else if (type === 'cover') {
@@ -338,9 +337,6 @@ function MeuPerfilPrestadorContent() {
           <CardDescription>Mantenha suas informações atualizadas para atrair mais clientes.</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex items-center gap-3 mb-4">
-            <SecurityBadge twoFaEnabled={!!user?.two_fa_enabled} />
-          </div>
           <ProfileCompleteness formData={formData} />
 
           {!provider && (

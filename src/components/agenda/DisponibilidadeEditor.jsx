@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
@@ -35,7 +35,7 @@ export default function DisponibilidadeEditor({ providerId }) {
   const { data: schedule, isLoading } = useQuery({
     queryKey: ['providerSchedule', providerId],
     queryFn: async () => {
-      const records = await base44.entities.ProviderSchedule.filter({ provider_id: providerId });
+      const records = await api.entities.ProviderSchedule.filter({ provider_id: providerId });
       return records?.[0] || null;
     },
     enabled: !!providerId,
@@ -58,9 +58,9 @@ export default function DisponibilidadeEditor({ providerId }) {
   const saveMutation = useMutation({
     mutationFn: async (data) => {
       if (schedule?.id) {
-        return base44.entities.ProviderSchedule.update(schedule.id, data);
+        return api.entities.ProviderSchedule.update(schedule.id, data);
       } else {
-        return base44.entities.ProviderSchedule.create({ ...data, provider_id: providerId });
+        return api.entities.ProviderSchedule.create({ ...data, provider_id: providerId });
       }
     },
     onSuccess: () => {

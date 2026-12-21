@@ -30,7 +30,7 @@ export default function SystemHealthCheck() {
       'Home', 'ServicosCategoria', 'PrestadorPerfil', 'ServicoDetalhes',
       'Dashboard', 'MeusServicos', 'MinhaAgenda', 'Financeiro', 'Planos',
       'MeuPerfilPrestador', 'MeusPedidos', 'Manual', 'SejaPrestador',
-      'ComoFunciona', 'Seguranca', 'Assistentevirtual', 'GeradorDeImagem'
+      'ComoFunciona', 'Seguranca', 'Assistentevirtual'
     ];
 
     requiredRoutes.forEach(route => {

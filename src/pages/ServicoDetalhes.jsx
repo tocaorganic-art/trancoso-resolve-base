@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,13 +20,13 @@ export default function ServicoDetalhesPage() {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: service, isLoading, error } = useQuery({
     queryKey: ['serviceListing', serviceId],
     queryFn: async () => {
-      const services = await base44.entities.ServiceListing.filter({ id: serviceId });
+      const services = await api.entities.ServiceListing.filter({ id: serviceId });
       return services?.[0];
     },
     enabled: !!serviceId,
@@ -40,7 +40,7 @@ export default function ServicoDetalhesPage() {
 
   const { data: providerServices } = useQuery({
     queryKey: ['providerServices', service?.provider_id],
-    queryFn: () => base44.entities.ServiceListing.filter({ provider_id: service.provider_id, active: true }),
+    queryFn: () => api.entities.ServiceListing.filter({ provider_id: service.provider_id, active: true }),
     enabled: !!service?.provider_id,
     initialData: [],
   });
@@ -300,7 +300,7 @@ export default function ServicoDetalhesPage() {
                   {!user ? (
                     // Usuário não autenticado: única situação em que o CTA deve pedir login.
                     <motion.div className="w-full" whileHover={{ scale: 1.02 }}>
-                      <Button size="lg" className="w-full" onClick={() => base44.auth.redirectToLogin()}>
+                      <Button size="lg" className="w-full" onClick={() => api.auth.redirectToLogin()}>
                         Faça login para agendar
                       </Button>
                     </motion.div>

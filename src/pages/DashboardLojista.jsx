@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
@@ -23,18 +23,18 @@ function DashboardLojistaContent() {
 
   const { data: user, isLoading: isUserLoading } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: anuncios, isLoading: isAnunciosLoading } = useQuery({
     queryKey: ['myAnuncios', user?.id],
-    queryFn: () => base44.entities.Anuncio.filter({ lojista_id: user.id }),
+    queryFn: () => api.entities.Anuncio.filter({ lojista_id: user.id }),
     enabled: !!user,
     initialData: [],
   });
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.Anuncio.create({ ...data, lojista_id: user.id, ativo: true }),
+    mutationFn: (data) => api.entities.Anuncio.create({ ...data, lojista_id: user.id, ativo: true }),
     onSuccess: () => {
       queryClient.invalidateQueries(['myAnuncios']);
       toast.success('Anúncio criado com sucesso!');
@@ -46,7 +46,7 @@ function DashboardLojistaContent() {
   });
 
   const toggleAtivoMutation = useMutation({
-    mutationFn: ({ id, ativo }) => base44.entities.Anuncio.update(id, { ativo }),
+    mutationFn: ({ id, ativo }) => api.entities.Anuncio.update(id, { ativo }),
     onSuccess: () => {
       queryClient.invalidateQueries(['myAnuncios']);
       toast.success('Status atualizado!');

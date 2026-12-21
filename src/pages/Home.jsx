@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, lazy, Suspense } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import usePullToRefresh from "@/hooks/usePullToRefresh";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Card, CardContent } from "@/components/ui/card";
@@ -559,7 +559,7 @@ export default function HomePage() {
 
   const { data: user, isLoading: _isLoadingUser, isFetched: isUserFetched } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     retry: false,
   });
 
@@ -598,12 +598,12 @@ export default function HomePage() {
   
   const { data: services, isLoading: isLoadingServices } = useQuery({
     queryKey: ['serviceListings'],
-    queryFn: () => base44.entities.ServiceListing.filter({ active: true }, '-created_date', 6),
+    queryFn: () => api.entities.ServiceListing.filter({ active: true }, '-created_date', 6),
   });
 
   const { data: recommendedServices, isLoading: isLoadingRecommendations } = useQuery({
     queryKey: ['recommendedServices', user?.id],
-    queryFn: () => base44.functions.invoke('getRecommendations', { userId: user.id }),
+    queryFn: () => api.functions.invoke('getRecommendations', { userId: user.id }),
     enabled: !!user,
   });
 

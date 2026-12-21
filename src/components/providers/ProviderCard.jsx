@@ -6,7 +6,7 @@ import BadgeEmVerificacao from "@/components/verificacao/BadgeEmVerificacao";
 import FavoriteButton from "@/components/favorites/FavoriteButton";
 import { DEMO_PROFILE_WARNING } from "@/lib/mockProviderImages";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import FounderBadge from "@/components/prestador-fundador/FounderBadge";
 
 // Cores quentes da marca para o fundo das iniciais quando não há foto
@@ -29,7 +29,7 @@ function getAvatarColor(name) {
 export default function ProviderCard({ provider }) {
     const { data: founderStatus } = useQuery({
         queryKey: ['founderStatus', provider.id],
-        queryFn: () => base44.functions.invoke('getProviderFounderStatus', { provider_id: provider.id }),
+        queryFn: () => api.functions.invoke('getProviderFounderStatus', { provider_id: provider.id }),
         staleTime: 5 * 60 * 1000, // 5 min — status de fundador não muda com frequência
         enabled: !!provider?.id,
     });

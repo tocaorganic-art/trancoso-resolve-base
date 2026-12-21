@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
@@ -118,7 +118,7 @@ export default function WhatsAppCallButton({ provider, className = "", size = "d
 
   const { data: user, isSuccess: userLoaded } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     retry: false,
   });
 
@@ -130,7 +130,7 @@ export default function WhatsAppCallButton({ provider, className = "", size = "d
   const handleCall = useCallback(async () => {
     if (!user) {
       sessionStorage.setItem('loginTimestamp', Date.now().toString());
-      base44.auth.redirectToLogin(window.location.href);
+      api.auth.redirectToLogin(window.location.href);
       return;
     }
 
@@ -150,7 +150,7 @@ export default function WhatsAppCallButton({ provider, className = "", size = "d
     callingRef.current = true;
     setLoading(true);
     try {
-      const res = await base44.functions.invoke('chamarPrestador', { id_prestador: provider.id });
+      const res = await api.functions.invoke('chamarPrestador', { id_prestador: provider.id });
       const data = res.data;
 
       if (data.error) {
@@ -177,7 +177,7 @@ export default function WhatsAppCallButton({ provider, className = "", size = "d
     return (
       <p className="text-sm text-slate-600 text-center">
         <button
-          onClick={() => { sessionStorage.setItem('loginTimestamp', Date.now().toString()); base44.auth.redirectToLogin(window.location.href); }}
+          onClick={() => { sessionStorage.setItem('loginTimestamp', Date.now().toString()); api.auth.redirectToLogin(window.location.href); }}
           className="text-blue-600 underline hover:text-blue-800 font-medium"
         >
           Faça login

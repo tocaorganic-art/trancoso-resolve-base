@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckCircle, Loader2, Send } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import Section from './Section';
 import { useInvestorLang } from './InvestorLangContext';
 
@@ -31,7 +31,7 @@ export default function LeadFormSection() {
     if (!form.consent) return;
     setStatus('loading');
     try {
-      const lead = await base44.entities.InvestorLead.create({
+      const lead = await api.entities.InvestorLead.create({
         name: form.name,
         email: form.email,
         phone: form.phone || undefined,
@@ -44,7 +44,7 @@ export default function LeadFormSection() {
         consent: form.consent,
       });
       if (lead?.id) {
-        base44.functions.invoke('notifyInvestorLead', { leadId: lead.id }).catch(() => {});
+        api.functions.invoke('notifyInvestorLead', { leadId: lead.id }).catch(() => {});
       }
       setStatus('success');
       setForm(INITIAL);

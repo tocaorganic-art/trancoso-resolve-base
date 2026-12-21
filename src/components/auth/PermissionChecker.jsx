@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { AlertCircle, RefreshCw, LogOut } from 'lucide-react';
@@ -26,7 +26,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
 
   const { data: user, isLoading, error, refetch } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     retry: 1,
     retryDelay: 500,
     staleTime: 0,
@@ -188,7 +188,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
                 Ir para Cadastro
               </Button>
               <Button
-                onClick={() => base44.auth.logout()}
+                onClick={() => api.auth.logout()}
                 variant="destructive"
                 className="flex-1"
               >
@@ -219,7 +219,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
   }
 
   if (permissionStatus === 'unauthorized') {
-    base44.auth.redirectToLogin(window.location.pathname);
+    api.auth.redirectToLogin(window.location.pathname);
     return null;
   }
 
@@ -235,7 +235,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
               <Button variant="outline" onClick={() => window.location.href = '/'} className="flex-1">
                 Ir para Início
               </Button>
-              <Button onClick={() => base44.auth.logout()} variant="destructive" className="flex-1">
+              <Button onClick={() => api.auth.logout()} variant="destructive" className="flex-1">
                 <LogOut className="w-4 h-4 mr-2" />
                 Sair
               </Button>
@@ -247,7 +247,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
   }
 
   if (permissionStatus === 'error') {
-    base44.auth.redirectToLogin(window.location.pathname);
+    api.auth.redirectToLogin(window.location.pathname);
     return null;
   }
 

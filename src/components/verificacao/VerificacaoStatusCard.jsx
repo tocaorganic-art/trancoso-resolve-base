@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { BadgeCheck, ShieldCheck, Clock, XCircle, AlertTriangle, Upload, ShieldAlert } from "lucide-react";
 import VerificarIdentidadeModal from "./VerificarIdentidadeModal";
@@ -65,7 +65,7 @@ export default function VerificacaoStatusCard({ user }) {
 
   const { data: verificacoes, isLoading } = useQuery({
     queryKey: ["minhaVerificacao", user?.email],
-    queryFn: () => base44.entities.Verificacao.filter({ user_email: user.email }, "-submission_date", 1),
+    queryFn: () => api.entities.Verificacao.filter({ user_email: user.email }, "-submission_date", 1),
     enabled: !!user?.email,
   });
 

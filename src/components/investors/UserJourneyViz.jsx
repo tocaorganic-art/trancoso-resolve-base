@@ -33,7 +33,7 @@ const DEFAULT_STEPS = [
     id: 3,
     emoji: '📋',
     label: 'Avaliar e escolher',
-    desc: 'Vê perfil, avaliações, histórico e certificação do prestador antes de decidir.',
+    desc: 'Vê perfil, avaliações e histórico do prestador antes de decidir.',
     value: 'Confiança antes do contato, reduz friccção e abandono.',
   },
   {

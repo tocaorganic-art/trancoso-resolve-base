@@ -6,13 +6,13 @@ export default function MotoristaTrancoso() {
       title="Motorista Particular em Trancoso, BA | Transfer e Passeios | Trancoso Resolve"
       metaDescription="Contrate motorista da nossa rede em Trancoso, Bahia. Transfer para aeroporto, passeios locais e transporte para festas. Disponibilidade confirmada."
       keywords="motorista Trancoso, motorista Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, transfer Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/motorista-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/motorista-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Motorista Trancoso",
         "description": "Motoristas da nossa rede em Trancoso, BA. Transfer, passeios e transporte executivo.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
@@ -30,7 +30,7 @@ export default function MotoristaTrancoso() {
         'Locação de veículo com motorista para explorar toda a Costa do Descobrimento',
       ]}
       howTitle="Por que contratar um motorista pela Trancoso Resolve?"
-      howText="Motoristas de confiança são um recurso escasso em Trancoso, especialmente na alta temporada, quando a demanda ultrapassa a oferta. Todos os motoristas da plataforma passam por verificação de identidade, confirmação de disponibilidade e têm avaliações publicadas por passageiros anteriores. Você reserva com antecedência e chega ao seu destino com pontualidade e segurança."
+      howText="Motoristas de confiança são um recurso escasso em Trancoso, especialmente na alta temporada, quando a demanda ultrapassa a oferta. Pela plataforma você confirma a disponibilidade e reserva com antecedência."
       cta="Informe o trajeto ou o período e receba contato de motoristas da nossa rede com experiência em transporte de alto padrão em Trancoso."
       ctaButton="Contratar motorista em Trancoso"
       category="Motorista"

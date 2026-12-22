@@ -37,7 +37,7 @@ CLIENTES:
 - Comunicação: chat interno com o prestador
 
 SEGURANÇA:
-- Todos os prestadores passam por verificação de identidade
+- Nunca afirme que os prestadores passam por verificação de identidade, checagem de antecedentes ou certificação
 - Pagamentos em custódia protegem o cliente
 - Dados pessoais protegidos conforme LGPD
 

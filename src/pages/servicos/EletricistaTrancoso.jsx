@@ -6,13 +6,13 @@ export default function EletricistaTrancoso() {
       title="Eletricista em Trancoso | Emergências, Instalações e Manutenção em Villas e Propriedades de Luxo"
       metaDescription="Eletricista da nossa rede em Trancoso para emergências elétricas e instalações em villas e pousadas de alto padrão. Atendimento rápido e profissional."
       keywords="eletricista Trancoso, eletricista Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, elétrica Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/eletricista-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/eletricista-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Eletricista Trancoso",
         "description": "Eletricistas da nossa rede em Trancoso, BA. Instalações e emergências em villas e pousadas de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}

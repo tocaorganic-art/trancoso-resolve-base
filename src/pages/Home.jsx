@@ -472,8 +472,8 @@ export default function HomePage() {
           "name": "Trancoso Resolve",
           "description": "Marketplace de serviços locais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede para limpeza, elétrica, jardinagem, cozinha, encanamento e muito mais na Costa do Descobrimento.",
           "url": `${window.location.origin}`,
-          "logo": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
-          "image": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
+          "logo": "https://www.trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
+          "image": "https://www.trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Trancoso",
@@ -498,7 +498,7 @@ export default function HomePage() {
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cozinheiro em Trancoso" } }
             ]
           },
-          "sameAs": ["https://trancosoresolve.com.br"]
+          "sameAs": ["https://www.trancosoresolve.com.br"]
         },
         {
           "@type": "WebSite",

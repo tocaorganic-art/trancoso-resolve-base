@@ -11,11 +11,9 @@ import CategoryIcon from '@/lib/categoryIcons';
 const FAQS = {
   eletricista: [
     { q: 'O eletricista atende emergências?', r: 'Sim! Nossos eletricistas da nossa rede atendem emergências como curtos-circuitos e quedas de energia.' },
-    { q: 'Os profissionais têm certificação?', r: 'Todos passam por verificação de identidade e disponibilidade. Muitos possuem certificações NR10 e registro no CREA.' },
     { q: 'Como solicitar orçamento?', r: 'Preencha o formulário abaixo e receba o retorno em até 2 horas pela plataforma.' },
   ],
   diarista: [
-    { q: 'As diaristas são da nossa rede?', r: 'Sim. Todas têm identidade cadastrada e confirmação de disponibilidade criminais.' },
     { q: 'Posso agendar limpezas recorrentes?', r: 'Sim! Combine frequência semanal ou quinzenal direto com a diarista.' },
     { q: 'A diarista leva material?', r: 'Depende do combinado. Acerte diretamente com a profissional.' },
   ],

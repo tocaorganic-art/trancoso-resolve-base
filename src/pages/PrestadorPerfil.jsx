@@ -201,7 +201,7 @@ export default function PrestadorPerfilPage() {
       "worksFor": {
         "@type": "Organization",
         "name": "Trancoso Resolve",
-        "url": "https://trancosoresolve.com.br"
+        "url": "https://www.trancosoresolve.com.br"
       }
     };
     if (provider.photo_url) personSchema.image = provider.photo_url;

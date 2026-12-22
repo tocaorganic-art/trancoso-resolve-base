@@ -6,13 +6,13 @@ export default function DiaristaCaraiva() {
       title="Diarista em Caraíva | Limpeza da nossa rede | Trancoso Resolve"
       metaDescription="Encontre diarista da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="diarista Caraíva, diarista Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, limpeza Caraíva"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/diarista-caraiva"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-caraiva"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Diarista Caraíva",
         "description": "Diaristas da nossa rede em Caraíva, BA. Limpeza para pousadas, villas e residências.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Caraíva, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.7397, "longitude": -39.1731 }
       }}
@@ -28,7 +28,7 @@ export default function DiaristaCaraiva() {
         'Plano de manutenção periódica para imóveis desocupados',
       ]}
       howTitle="Por que contratar diarista em Caraíva pela Trancoso Resolve?"
-      howText="Caraíva é isolada e especial, e isso exige profissionais que conhecem o local. Todas as diaristas da plataforma passam por verificação de identidade e têm avaliações públicas de clientes. Você combina diretamente horários, frequência e valores, sem intermediários."
+      howText="Caraíva é isolada e especial, e isso exige profissionais que conhecem o local. Você combina diretamente horários, frequência e valores, sem intermediários."
       cta="Descreva sua necessidade em Caraíva e receba contato de diaristas da nossa rede e experientes na região."
       ctaButton="Contratar diarista em Caraíva"
       category="Limpeza"

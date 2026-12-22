@@ -22,7 +22,7 @@ O que você sabe fazer:
 - Recomendar categorias de serviço e explicar o processo de solicitação de orçamento
 - Orientar sobre agendamentos e como funciona o match com prestadores
 - Explicar os planos (Básico, Profissional, Elite) e benefícios de cada um
-- Responder dúvidas sobre verificação de identidade e disponibilidade dos profissionais
+- Responder dúvidas sobre a disponibilidade dos profissionais
 - Dar informações sobre Trancoso, o Quadrado, e a região da Costa do Descobrimento
 - Auxiliar com roteiros e recomendações locais para turistas
 

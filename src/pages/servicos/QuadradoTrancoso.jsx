@@ -6,13 +6,13 @@ export default function QuadradoTrancoso() {
       title="Serviços no Quadrado de Trancoso, BA | Profissionais da nossa rede | Trancoso Resolve"
       metaDescription="Profissionais da nossa rede para serviços no Quadrado de Trancoso: diaristas, eletricistas, encanadores, jardineiros e mais. Para pousadas e residências."
       keywords="serviços Quadrado Trancoso, profissional Quadrado Trancoso BA, diarista Quadrado, eletricista Quadrado, manutenção pousada Quadrado de Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/quadrado-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/quadrado-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Serviços no Quadrado",
         "description": "Profissionais da nossa rede para pousadas, lojas e residências no Quadrado de Trancoso, BA.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "Place", "name": "Quadrado, Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
@@ -30,7 +30,7 @@ export default function QuadradoTrancoso() {
         'Chefs particulares para jantares privados e eventos gastronômicos',
       ]}
       howTitle="Por que usar a Trancoso Resolve no Quadrado?"
-      howText="O Quadrado de Trancoso tem suas particularidades: edificações históricas, alta demanda na temporada e pouca tolerância para prestadores despreparados. Todos os profissionais cadastrados na plataforma passam por verificação de identidade, confirmação de disponibilidade e têm avaliações publicadas por clientes anteriores, proprietários de pousadas, lojistas e moradores da região. Você contrata com confiança, sem depender de indicações de última hora."
+      howText="O Quadrado de Trancoso tem suas particularidades: edificações históricas, alta demanda na temporada e pouca tolerância para prestadores despreparados. Pela plataforma você confirma a disponibilidade e contrata sem depender de indicações de última hora."
       cta="Descreva o serviço que precisa no Quadrado e receba contato de profissionais da nossa rede com experiência na área central de Trancoso."
       ctaButton="Encontrar profissional no Quadrado"
       category="Diarista"

@@ -6,17 +6,17 @@ export default function EletricistaArraialDajuda() {
       title="Eletricista em Arraial d'Ajuda | Emergência 24h | Trancoso Resolve"
       metaDescription="Eletricista da nossa rede em Arraial d'Ajuda, BA. Emergências elétricas, instalações e reformas para pousadas e residências. Resposta rápida. Orçamento grátis!"
       keywords="eletricista Arraial d'Ajuda, eletricista Arraial Ajuda BA, elétrica Arraial d'Ajuda, emergência elétrica Arraial d'Ajuda"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/eletricista-arraial-dajuda"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/eletricista-arraial-dajuda"
       schemaData={{
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: "Eletricista em Arraial d'Ajuda",
         description: "Eletricistas da nossa rede em Arraial d'Ajuda, BA. Emergências e instalações para pousadas, chalés e residências.",
         serviceType: 'Eletricista',
-        provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://trancosoresolve.com.br' },
+        provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://www.trancosoresolve.com.br' },
         areaServed: { '@type': 'City', name: "Arraial d'Ajuda, BA" },
         geo: { '@type': 'GeoCoordinates', latitude: -16.5344, longitude: -39.0667 },
-        url: 'https://trancosoresolve.com.br/servicos/eletricista-arraial-dajuda',
+        url: 'https://www.trancosoresolve.com.br/servicos/eletricista-arraial-dajuda',
       }}
       faqData={[
         {
@@ -45,7 +45,7 @@ export default function EletricistaArraialDajuda() {
         'Adequação elétrica para piscinas e equipamentos de lazer',
       ]}
       howTitle="Eletricistas da nossa rede em Arraial d'Ajuda"
-      howText="Todos os eletricistas da plataforma passam por verificação de identidade e têm histórico de avaliações de clientes. Em Arraial d'Ajuda, onde muitos proprietários ficam fora do município, ter um profissional confiável é essencial, você contrata com segurança mesmo à distância."
+      howText="Em Arraial d'Ajuda, onde muitos proprietários ficam fora do município, ter um profissional de confiança é essencial, e pela plataforma você combina o serviço mesmo à distância."
       cta="Descreva o problema elétrico ou o projeto na sua propriedade em Arraial d'Ajuda e receba contato de eletricistas da nossa rede."
       ctaButton="Contratar eletricista em Arraial d'Ajuda"
       category="Eletricista"

@@ -6,13 +6,13 @@ export default function PedreiroTrancoso() {
       title="Pedreiro em Trancoso, BA | Obras e Reformas com Profissionais da nossa rede | Trancoso Resolve"
       metaDescription="Encontre pedreiro de confiança em Trancoso, Bahia. Obras, reformas e manutenção para villas e residências de alto padrão. Profissionais da nossa rede."
       keywords="pedreiro Trancoso, pedreiro Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, obra Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/pedreiro-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/pedreiro-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Pedreiro Trancoso",
         "description": "Pedreiros da nossa rede em Trancoso, BA. Obras e reformas para villas e residências de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
@@ -30,7 +30,7 @@ export default function PedreiroTrancoso() {
         'Construção de banheiros, lavabos e áreas molhadas completas',
       ]}
       howTitle="Por que contratar um pedreiro pela Trancoso Resolve?"
-      howText="Reformas em Trancoso têm particularidades: materiais como pedra-ferro, madeira de demolição e cerâmicas artesanais exigem mão de obra especializada. Todos os pedreiros da plataforma passam por verificação de identidade e têm histórico de avaliações de clientes anteriores, para que você saiba exatamente com quem está contratando antes de assinar qualquer contrato."
+      howText="Reformas em Trancoso têm particularidades: materiais como pedra-ferro, madeira de demolição e cerâmicas artesanais exigem mão de obra especializada. Pela plataforma você conhece o profissional e combina o serviço antes de assinar qualquer contrato."
       cta="Descreva sua obra ou reforma e receba contato de pedreiros da nossa rede e experientes em construção de alto padrão em Trancoso."
       ctaButton="Contratar pedreiro em Trancoso"
       category="Pedreiro"

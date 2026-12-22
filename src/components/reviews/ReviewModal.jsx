@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -18,7 +18,7 @@ export default function ReviewModal({ request, provider, user, onClose }) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: (reviewData) => base44.entities.ServiceReview.create(reviewData),
+    mutationFn: (reviewData) => api.entities.ServiceReview.create(reviewData),
     onSuccess: () => {
       toast.success("Avaliação enviada com sucesso! Obrigado pelo seu feedback.");
       queryClient.invalidateQueries({ queryKey: ['myReviews', user.id] });

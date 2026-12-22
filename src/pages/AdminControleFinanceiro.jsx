@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,7 +34,7 @@ function AdminControleFinanceiroContent() {
     queryKey: ['adminDashboardData'],
     queryFn: async () => {
       // O invoke retorna um envelope { data, status, ... } — o payload real está em .data
-      const res = await base44.functions.invoke('adminDashboardData', {});
+      const res = await api.functions.invoke('adminDashboardData', {});
       return res?.data ?? res;
     },
     initialData: { users: [], transactions: [] },
@@ -62,7 +62,7 @@ function AdminControleFinanceiroContent() {
     try {
       await Promise.all(
         selectedTransactions.map(id =>
-          base44.entities.Transaction.update(id, { status: newStatus })
+          api.entities.Transaction.update(id, { status: newStatus })
         )
       );
       

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { withTimeout } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -9,7 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Briefcase, Building2, Loader2, Mail, User, UserPlus } from 'lucide-react';
 import LeadPrestadorForm from '@/components/leads/LeadPrestadorForm';
 import PortfolioGallery from '@/components/perfil/PortfolioGallery';
-import TwoFactorVerification from '@/components/auth/TwoFactorVerification';
+import GoogleIcon from '@/components/GoogleIcon';
 
 const OCUPACOES = [
   'Limpeza', 'Garçom', 'Pedreiro', 'Jardinagem', 'Babá',
@@ -29,17 +29,16 @@ function ErrorBox({ message }) {
 }
 
 export default function CadastroNovo() {
-  const [mode, setMode] = useState('criar'); // criar | entrar | codigo | perfil
+  const [mode, setMode] = useState('criar'); // criar | entrar | perfil
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [twoFAState, setTwoFAState] = useState(null);
+  const [aviso, setAviso] = useState('');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [otpCode, setOtpCode] = useState('');
 
   const [tipoConta, setTipoConta] = useState('prestador');
   const [nome, setNome] = useState('');
@@ -71,24 +70,11 @@ export default function CadastroNovo() {
     setMode('perfil');
   };
 
-  const maybeRequireTwoFactor = async (current) => {
-    if (
-      current?.user_type === 'prestador' &&
-      current.two_fa_enabled &&
-      sessionStorage.getItem('2fa_verified') !== 'true'
-    ) {
-      const res = await base44.functions.invoke('twoFactor', { action: 'send' });
-      setTwoFAState({ maskedEmail: res?.data?.maskedEmail || current.email, user: current });
-      return true;
-    }
-    return false;
-  };
-
   const checkCurrentUser = async () => {
     try {
-      const current = await base44.auth.me();
+      const current = await api.auth.me();
       if (current?.email) {
-        if (!(await maybeRequireTwoFactor(current))) applyUser(current);
+        applyUser(current);
       }
     } catch {
       // Sem sessão: mostra criar conta e entrar por e-mail.
@@ -106,37 +92,13 @@ export default function CadastroNovo() {
     }
     setLoading(true);
     try {
-      await withTimeout(base44.auth.register({ email: email.trim(), password }));
-      setMode('codigo');
+      const current = await withTimeout(api.auth.register({ email: email.trim(), password }));
+      setAviso(`Enviamos um link de confirmação para ${email.trim()}. Pode continuar o cadastro agora e confirmar o e-mail depois.`);
+      applyUser(current || { email: email.trim() });
     } catch (err) {
       setError(err?.message || 'Não foi possível criar a conta agora. Tente novamente.');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleVerifyOtp = async (event) => {
-    event.preventDefault();
-    setError('');
-    setLoading(true);
-    try {
-      const result = await withTimeout(base44.auth.verifyOtp({ email: email.trim(), otpCode }));
-      if (result?.access_token) base44.auth.setToken(result.access_token);
-      const current = await base44.auth.me();
-      applyUser(current || { email: email.trim() });
-    } catch (err) {
-      setError(err?.message || 'Código inválido. Confira o e-mail e tente novamente.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleResendOtp = async () => {
-    setError('');
-    try {
-      await base44.auth.resendOtp(email.trim());
-    } catch (err) {
-      setError(err?.message || 'Não foi possível reenviar o código agora.');
     }
   };
 
@@ -145,11 +107,24 @@ export default function CadastroNovo() {
     setError('');
     setLoading(true);
     try {
-      await withTimeout(base44.auth.loginViaEmailPassword(email.trim(), password));
-      const current = await base44.auth.me();
-      if (!(await maybeRequireTwoFactor(current))) applyUser(current);
+      await withTimeout(api.auth.loginViaEmailPassword(email.trim(), password));
+      const current = await api.auth.me();
+      applyUser(current);
     } catch (err) {
       setError(err?.message || 'E-mail ou senha incorretos. Tente novamente.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setError('');
+    setLoading(true);
+    try {
+      const current = await api.auth.loginWithProvider('google');
+      applyUser(current);
+    } catch (err) {
+      setError(err?.message || 'Não foi possível entrar com o Google agora.');
     } finally {
       setLoading(false);
     }
@@ -165,19 +140,11 @@ export default function CadastroNovo() {
       portfolio_images: fotos,
       location: { city: regiao },
     };
-    const providers = await withTimeout(base44.entities.ServiceProvider.filter({ created_by: currentEmail }));
+    const providers = await withTimeout(api.entities.ServiceProvider.filter({ created_by: currentEmail }));
     if (providers?.length) {
-      await withTimeout(base44.entities.ServiceProvider.update(providers[0].id, providerData));
+      await withTimeout(api.entities.ServiceProvider.update(providers[0].id, providerData));
     } else {
-      await withTimeout(base44.entities.ServiceProvider.create(providerData));
-    }
-    try {
-      await withTimeout(base44.functions.invoke('criarTrialPrestador', {
-        user_email: currentEmail,
-        user_name: providerData.full_name,
-      }));
-    } catch {
-      localStorage.setItem('trial_pendente', 'true');
+      await withTimeout(api.entities.ServiceProvider.create(providerData));
     }
   };
 
@@ -190,11 +157,11 @@ export default function CadastroNovo() {
       fotos_trabalho_empresa: fotos,
     };
     try {
-      const profiles = await withTimeout(base44.entities.ClientProfile.filter({ created_by: currentEmail }));
+      const profiles = await withTimeout(api.entities.ClientProfile.filter({ created_by: currentEmail }));
       if (profiles?.length) {
-        await withTimeout(base44.entities.ClientProfile.update(profiles[0].id, profileData));
+        await withTimeout(api.entities.ClientProfile.update(profiles[0].id, profileData));
       } else {
-        await withTimeout(base44.entities.ClientProfile.create(profileData));
+        await withTimeout(api.entities.ClientProfile.create(profileData));
       }
     } catch (err) {
       console.warn('[CadastroNovo] Perfil de empresa não salvo:', err);
@@ -214,11 +181,11 @@ export default function CadastroNovo() {
     }
     setLoading(true);
     try {
-      const current = user?.email ? user : await base44.auth.me();
+      const current = user?.email ? user : await api.auth.me();
       const currentEmail = current?.email || email.trim();
       if (tipoConta === 'prestador') await savePrestador(currentEmail, current?.full_name);
       if (tipoConta === 'cliente') await saveClienteEmpresa(currentEmail);
-      await withTimeout(base44.auth.updateMe({ user_type: tipoConta }));
+      await withTimeout(api.auth.updateMe({ user_type: tipoConta }));
       if (tipoConta === 'prestador') {
         localStorage.setItem('user_type_prestador_pendente', Date.now().toString());
         window.location.replace('/MeuPerfilPrestador');
@@ -233,20 +200,6 @@ export default function CadastroNovo() {
       setLoading(false);
     }
   };
-
-  if (twoFAState) {
-    return (
-      <TwoFactorVerification
-        maskedEmail={twoFAState.maskedEmail}
-        onSuccess={() => {
-          const current = twoFAState.user;
-          setTwoFAState(null);
-          applyUser(current);
-        }}
-        onCancel={() => base44.auth.logout('/CadastroNovo')}
-      />
-    );
-  }
 
   if (checking) {
     return (
@@ -269,7 +222,7 @@ export default function CadastroNovo() {
               </p>
             </div>
 
-            {mode !== 'perfil' && mode !== 'codigo' && (
+            {mode !== 'perfil' && (
               <div className="mb-6 grid grid-cols-2 gap-3">
                 <Button type="button" variant={mode === 'criar' ? 'default' : 'outline'} onClick={() => { setMode('criar'); setError(''); }}>
                   Criar conta
@@ -281,6 +234,11 @@ export default function CadastroNovo() {
             )}
 
             <ErrorBox message={error} />
+            {aviso && (
+              <div role="status" className="mt-3 rounded-lg border border-green-600/40 bg-green-600/10 p-3 text-sm font-medium text-green-700 dark:text-green-400">
+                {aviso}
+              </div>
+            )}
 
             {(mode === 'criar' || mode === 'entrar') && (
               <form onSubmit={mode === 'criar' ? handleRegister : handleLogin} className="mt-4 space-y-4">
@@ -300,7 +258,7 @@ export default function CadastroNovo() {
                 )}
                 <Button type="submit" disabled={loading} className="w-full bg-orange-600 text-white hover:bg-orange-700">
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Mail className="mr-2 h-4 w-4" />}
-                  {mode === 'criar' ? 'Criar conta e receber código' : 'Entrar com e-mail e senha'}
+                  {mode === 'criar' ? 'Criar conta' : 'Entrar com e-mail e senha'}
                 </Button>
                 {mode === 'entrar' && (
                   <Link to="/forgot-password" className="block text-center text-sm font-medium text-orange-600 hover:underline">
@@ -310,21 +268,16 @@ export default function CadastroNovo() {
               </form>
             )}
 
-            {mode === 'codigo' && (
-              <form onSubmit={handleVerifyOtp} className="mt-4 space-y-4">
-                <p className="text-center text-muted-foreground">Enviamos um código para {email}. Digite o código para continuar.</p>
-                <div>
-                  <Label htmlFor="cadastro-codigo">Código do e-mail</Label>
-                  <Input id="cadastro-codigo" inputMode="numeric" autoComplete="one-time-code" required maxLength={6} value={otpCode} onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))} placeholder="000000" className={`${inputClass} text-center text-xl tracking-widest`} />
+            {(mode === 'criar' || mode === 'entrar') && (
+              <div className="mt-4 space-y-3">
+                <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                  <span className="h-px flex-1 bg-border" />ou<span className="h-px flex-1 bg-border" />
                 </div>
-                <Button type="submit" disabled={loading || otpCode.length < 6} className="w-full bg-orange-600 text-white hover:bg-orange-700">
-                  {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
-                  Confirmar código
+                <Button type="button" variant="outline" disabled={loading} onClick={handleGoogle} className="w-full">
+                  <GoogleIcon className="mr-2 h-4 w-4" />
+                  Continuar com Google
                 </Button>
-                <button type="button" onClick={handleResendOtp} className="w-full text-sm font-medium text-orange-600 hover:underline">
-                  Reenviar código
-                </button>
-              </form>
+              </div>
             )}
 
             {mode === 'perfil' && (

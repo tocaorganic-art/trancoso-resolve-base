@@ -1,0 +1,160 @@
+    // ── Trancoso Resolve (app) ─────────────────────────────────────────────
+    // Bloco para colar DENTRO de "match /databases/{database}/documents { ... }"
+    // das regras do projeto toca-eventos, sem apagar as coleções que já existem
+    // (leads_resolve, orcamentos, leads_experience etc.). Publicar pelo console.
+
+    function rsLogado() {
+      return request.auth != null;
+    }
+    function rsAdmin() {
+      return rsLogado()
+        && exists(/databases/$(database)/documents/resolve_usuarios/$(request.auth.uid))
+        && get(/databases/$(database)/documents/resolve_usuarios/$(request.auth.uid)).data.role == 'admin';
+    }
+    function rsDonoAtual() {
+      return rsLogado() && resource.data.created_by_id == request.auth.uid;
+    }
+    function rsDonoNovo() {
+      return rsLogado() && request.resource.data.created_by_id == request.auth.uid;
+    }
+    function rsMantemDono() {
+      return request.resource.data.created_by_id == resource.data.created_by_id;
+    }
+    function rsNaoMexeEm(campos) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(campos);
+    }
+    function rsCamposPrestadorAdmin() {
+      return ['verified', 'rating', 'total_reviews', 'status_verificacao', 'relatorio_verificacao',
+              'data_verificacao', 'status_verificacao_empresa', 'relatorio_verificacao_empresa'];
+    }
+    function rsCamposSensiveis() {
+      return ['cpf', 'cnpj', 'data_nascimento', 'nome_mae', 'phone', 'email', 'created_by',
+              'verification_document_url', 'full_body_photo_url'];
+    }
+
+    // Perfil da pessoa: só ela (e admin). Ninguém se promove a admin.
+    match /resolve_usuarios/{uid} {
+      allow get: if (rsLogado() && request.auth.uid == uid) || rsAdmin();
+      allow list: if rsAdmin();
+      allow create: if rsLogado() && request.auth.uid == uid
+        && request.resource.data.get('role', 'user') == 'user';
+      allow update: if rsAdmin()
+        || (rsLogado() && request.auth.uid == uid && rsNaoMexeEm(['role']));
+      allow delete: if (rsLogado() && request.auth.uid == uid) || rsAdmin();
+    }
+
+    // Perfil público do prestador: aparece para todos só com o selo dado pelo admin.
+    // Telefone, e-mail, endereço e documentos ficam em resolve_prestadores_contato.
+    match /resolve_prestadores/{id} {
+      allow read: if resource.data.get('verified', false) == true || rsDonoAtual() || rsAdmin();
+      allow create: if rsAdmin()
+        || (rsDonoNovo()
+            && !request.resource.data.keys().hasAny(rsCamposPrestadorAdmin())
+            && !request.resource.data.keys().hasAny(rsCamposSensiveis()));
+      allow update: if rsAdmin()
+        || (rsDonoAtual() && rsMantemDono()
+            && rsNaoMexeEm(rsCamposPrestadorAdmin())
+            && !request.resource.data.keys().hasAny(rsCamposSensiveis()));
+      allow delete: if rsDonoAtual() || rsAdmin();
+    }
+    match /resolve_prestadores_contato/{id} {
+      allow read, delete: if rsDonoAtual() || rsAdmin();
+      allow create: if rsAdmin()
+        || (rsDonoNovo()
+            && get(/databases/$(database)/documents/resolve_prestadores/$(id)).data.created_by_id == request.auth.uid);
+      allow update: if rsAdmin() || (rsDonoAtual() && rsMantemDono());
+    }
+
+    // Leitura pública, escrita de quem criou.
+    match /resolve_servicos/{id} {
+      allow read: if true;
+      allow create: if rsDonoNovo() || rsAdmin();
+      allow update: if rsAdmin() || (rsDonoAtual() && rsMantemDono());
+      allow delete: if rsDonoAtual() || rsAdmin();
+    }
+    match /resolve_agenda/{id} {
+      allow read: if true;
+      allow create: if rsDonoNovo() || rsAdmin();
+      allow update: if rsAdmin() || (rsDonoAtual() && rsMantemDono());
+      allow delete: if rsDonoAtual() || rsAdmin();
+    }
+    match /resolve_avaliacoes/{id} {
+      allow read: if true;
+      allow create: if rsDonoNovo();
+      allow update: if rsAdmin();
+      allow delete: if rsDonoAtual() || rsAdmin();
+    }
+
+    // Pedido de serviço: o cliente que pediu e o prestador do pedido.
+    match /resolve_pedidos/{id} {
+      allow read: if rsDonoAtual() || rsAdmin()
+        || (rsLogado() && resource.data.provider_user_id == request.auth.uid);
+      allow create: if rsDonoNovo()
+        && request.resource.data.provider_user_id is string
+        && (request.resource.data.provider_user_id == ''
+            || get(/databases/$(database)/documents/resolve_prestadores/$(request.resource.data.provider_id)).data.created_by_id
+               == request.resource.data.provider_user_id);
+      allow update: if rsAdmin()
+        || ((rsDonoAtual() || (rsLogado() && resource.data.provider_user_id == request.auth.uid))
+            && rsMantemDono() && rsNaoMexeEm(['provider_user_id', 'provider_id']));
+      allow delete: if rsDonoAtual() || rsAdmin();
+    }
+
+    // Só de quem criou.
+    match /resolve_favoritos/{id} {
+      allow read, update, delete: if rsDonoAtual() || rsAdmin();
+      allow create: if rsDonoNovo();
+    }
+    match /resolve_clientes/{id} {
+      allow read, update, delete: if rsDonoAtual() || rsAdmin();
+      allow create: if rsDonoNovo();
+    }
+    match /resolve_financeiro/{id} {
+      allow read, update, delete: if rsDonoAtual() || rsAdmin();
+      allow create: if rsDonoNovo();
+    }
+    match /resolve_anuncios/{id} {
+      allow read, update, delete: if rsDonoAtual() || rsAdmin();
+      allow create: if rsDonoNovo();
+    }
+    match /resolve_prestadores_privado/{id} {
+      allow read, update, delete: if rsDonoAtual() || rsAdmin();
+      allow create: if rsDonoNovo();
+    }
+
+    // Assinatura: a pessoa lê a dela; só admin grava (sem cobrança por enquanto).
+    match /resolve_assinaturas/{id} {
+      allow read: if rsAdmin()
+        || (rsLogado() && request.auth.token.email != null
+            && resource.data.user_email == request.auth.token.email);
+      allow write: if rsAdmin();
+    }
+
+    // Fotos: qualquer um vê (servidas por /api/arquivo/<id>); quem está logado envia; ninguém edita.
+    match /resolve_arquivos/{id} {
+      allow read: if true;
+      allow create: if rsDonoNovo()
+        && request.resource.data.dados is string
+        && request.resource.data.dados.size() < 950000
+        && request.resource.data.tipo in ['image/webp', 'image/jpeg', 'image/png'];
+      allow update: if false;
+      allow delete: if rsDonoAtual() || rsAdmin();
+    }
+
+    // Painel de admin (métricas, campanha, SEO, leads antigos) e o que fica para a fase 2.
+    match /{colecao}/{id} {
+      allow read, write: if colecao.matches('resolve_adm_.*') && rsAdmin();
+    }
+    match /resolve_pagamentos/{id} {
+      allow read, write: if rsAdmin();
+    }
+    match /resolve_verificacoes/{id} {
+      allow read, write: if rsAdmin();
+    }
+    match /resolve_conversas/{id} {
+      allow read, write: if rsAdmin();
+    }
+    match /resolve_mensagens/{id} {
+      allow read, write: if rsAdmin();
+    }
+    // ── fim Trancoso Resolve (app) ─────────────────────────────────────────

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,6 +13,7 @@ import GettingStartedGuide from "../components/dashboard/GettingStartedGuide";
 import ClientMetrics from "../components/dashboard/ClientMetrics";
 import PermissionChecker from "../components/auth/PermissionChecker";
 import SubscriptionPaywall from "../components/dashboard/SubscriptionPaywall";
+import { PAGAMENTOS_ATIVOS } from "@/lib/feature-flags";
 import CheckoutSuccessBanner from "../components/dashboard/CheckoutSuccessBanner";
 import FounderBanner from "@/components/banners/FounderBanner";
 import { motion, useMotionValue, animate, useInView } from "framer-motion";
@@ -54,7 +55,7 @@ function DashboardContent() {
 
   const { data: user, isLoading: isUserLoading } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   // Verifica assinatura ativa (trial ou active)
@@ -63,7 +64,7 @@ function DashboardContent() {
     queryFn: async () => {
       if (!user?.email) return null;
       const today = new Date().toISOString().split('T')[0];
-      const subs = await base44.entities.Subscription.filter({ user_email: user.email });
+      const subs = await api.entities.Subscription.filter({ user_email: user.email });
       return subs?.find(sub => {
         if (sub.status === 'active') {
           if (sub.next_billing_date && today > sub.next_billing_date) return false;
@@ -80,20 +81,20 @@ function DashboardContent() {
 
   const { data: allSubs } = useQuery({
     queryKey: ['allMySubscriptions', user?.email],
-    queryFn: () => base44.entities.Subscription.filter({ user_email: user.email }),
+    queryFn: () => api.entities.Subscription.filter({ user_email: user.email }),
     enabled: !!user,
   });
 
   const { data: providerProfile } = useQuery({
     queryKey: ['myProviderProfile', user?.email],
-    queryFn: () => base44.entities.ServiceProvider.filter({ created_by: user.email }),
+    queryFn: () => api.entities.ServiceProvider.filter({ created_by: user.email }),
     enabled: !!user,
     select: (data) => data?.[0] || null,
   });
 
   const { data: serviceRequests, isLoading: isLoadingRequests } = useQuery({
     queryKey: ['serviceRequests', providerProfile?.id],
-    queryFn: () => base44.entities.ServiceRequest.filter({ provider_id: providerProfile?.id }, '-created_date'),
+    queryFn: () => api.entities.ServiceRequest.filter({ provider_id: providerProfile?.id }, '-created_date'),
     enabled: !!providerProfile?.id,
   });
 
@@ -104,7 +105,7 @@ function DashboardContent() {
   // lançamentos manuais/legados de outro negócio com a receita da plataforma.
   const { data: payments, isLoading: isLoadingPayments } = useQuery({
     queryKey: ['myPayments', providerProfile?.id],
-    queryFn: () => base44.entities.Payment.filter({ provider_id: providerProfile?.id }),
+    queryFn: () => api.entities.Payment.filter({ provider_id: providerProfile?.id }),
     enabled: !!providerProfile?.id,
     initialData: [],
   });
@@ -136,7 +137,7 @@ function DashboardContent() {
   }
 
   // Paywall: sem assinatura ativa e sem flags temporárias (exceto para admins)
-  if (!subscription && !checkoutSuccess && !hasTempFlag && user?.role !== 'admin') {
+  if (PAGAMENTOS_ATIVOS && !subscription && !checkoutSuccess && !hasTempFlag && user?.role !== 'admin') {
     const lastSub = allSubs?.[0];
     const isTrial = lastSub?.status === 'trial' || lastSub?.plan === 'trial';
     const hasAnySubscription = !!(allSubs && allSubs.length > 0);

@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { Search, Loader2 } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 export default function MultilingualAutocomplete({ 
   onSelect, 
@@ -27,7 +27,7 @@ export default function MultilingualAutocomplete({
 
     setIsLoading(true);
     try {
-      const result = await base44.functions.invoke('searchServices', {
+      const result = await api.functions.invoke('searchServices', {
         query,
         language,
         limit: 8

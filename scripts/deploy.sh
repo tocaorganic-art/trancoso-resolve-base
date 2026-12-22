@@ -3,8 +3,8 @@
 set -euo pipefail
 TARGET="${1:-build}"
 case "$TARGET" in
-  build|vercel|base44) ;;
-  *) echo "Uso: $0 [build|vercel|base44]"; exit 2 ;;
+  build|vercel) ;;
+  *) echo "Uso: $0 [build|vercel]"; exit 2 ;;
 esac
 
 echo ""
@@ -28,9 +28,5 @@ case "$TARGET" in
   vercel)
     npx vercel deploy --prod --yes
     echo "Deploy Vercel concluído."
-    ;;
-  base44)
-    npx base44 deploy --yes
-    echo "Deploy Base44 concluído."
     ;;
 esac

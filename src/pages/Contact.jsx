@@ -2,8 +2,8 @@ import { useEffect, useState, useRef } from 'react';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { Mail, MapPin, CheckCircle, Loader2, ArrowRight, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { base44 } from '@/api/base44Client';
 import { buildPublicLeadPayload, isValidBrazilianPhone } from '@/utils/leadValidation.js';
+import { enviarPedidoPublico } from '@/lib/pedidoPublico.js';
 
 const ASSUNTOS = ['Sou cliente', 'Sou prestador', 'Parceria', 'Imprensa', 'Outro'];
 
@@ -131,7 +131,7 @@ export default function ContactPage() {
         consent: form.consent,
         website: form.website,
       });
-      await base44.functions.invoke('createPublicLead', payload);
+      await enviarPedidoPublico(payload);
       setStatus('success');
     } catch {
       setStatus('error');

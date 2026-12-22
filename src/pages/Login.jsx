@@ -1,21 +1,22 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { LogIn } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
-import TwoFactorVerification from "@/components/auth/TwoFactorVerification";
+import GoogleIcon from "@/components/GoogleIcon";
+import { caminhoSeguro } from "@/api/regras";
 import { motion } from "framer-motion";
 
 export default function Login() {
-  const [twoFAState, setTwoFAState] = useState(null); // null | { maskedEmail }
   const [showEmailForm, setShowEmailForm] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const location = useLocation();
-  const fromPath = location.state?.from?.pathname || null;
+  const nextParam = new URLSearchParams(location.search).get("next");
+  const fromPath = location.state?.from?.pathname || (nextParam ? caminhoSeguro(nextParam) : null);
 
   useEffect(() => {
     document.title = 'Entrar | Trancoso Resolve';
@@ -23,27 +24,14 @@ export default function Login() {
     let m = document.querySelector('meta[name="description"]');
     if (m) m.content = desc;
 
-    // Check if we just returned from OAuth and user needs 2FA
+    // Quem já está logado segue direto para o painel.
     checkPostLoginUser();
   }, []);
 
   const checkPostLoginUser = async () => {
     try {
-      const user = await base44.auth.me();
+      const user = await api.auth.me();
       if (!user) return;
-
-      // Already verified this session
-      if (sessionStorage.getItem('2fa_verified') === 'true') {
-        redirectAfterLogin(user);
-        return;
-      }
-
-      // Only require 2FA for prestadores who have it enabled
-      if (user.user_type === 'prestador' && user.two_fa_enabled) {
-        const res = await base44.functions.invoke('twoFactor', { action: 'send' });
-        setTwoFAState({ maskedEmail: res?.data?.maskedEmail || user.email });
-        return;
-      }
 
       redirectAfterLogin(user);
     } catch {
@@ -75,13 +63,7 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email.trim(), password);
-      const user = await base44.auth.me();
-      if (user?.user_type === "prestador" && user.two_fa_enabled && sessionStorage.getItem("2fa_verified") !== "true") {
-        const res = await base44.functions.invoke("twoFactor", { action: "send" });
-        setTwoFAState({ maskedEmail: res?.data?.maskedEmail || user.email });
-        return;
-      }
+      const user = await api.auth.loginViaEmailPassword(email.trim(), password);
       redirectAfterLogin(user);
     } catch (err) {
       setError(err?.message || "E-mail ou senha incorretos. Tente novamente.");
@@ -91,20 +73,18 @@ export default function Login() {
   };
 
 
-  if (twoFAState) {
-    return (
-      <TwoFactorVerification
-        maskedEmail={twoFAState.maskedEmail}
-        onSuccess={async () => {
-          const user = await base44.auth.me();
-          redirectAfterLogin(user);
-        }}
-        onCancel={() => {
-          base44.auth.logout('/login');
-        }}
-      />
-    );
-  }
+  const handleGoogle = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      const user = await api.auth.loginWithProvider("google");
+      redirectAfterLogin(user);
+    } catch (err) {
+      setError(err?.message || "Não foi possível entrar com o Google agora.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <AuthLayout
@@ -161,6 +141,13 @@ export default function Login() {
             <a href="/forgot-password" className="block text-center text-sm text-orange-400 font-medium hover:underline">
               Esqueceu a senha?
             </a>
+            <div className="flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />ou<span className="h-px flex-1 bg-border" />
+            </div>
+            <Button type="button" variant="outline" disabled={loading} onClick={handleGoogle} className="w-full h-12 text-sm font-medium">
+              <GoogleIcon className="w-5 h-5 mr-2" />
+              Continuar com Google
+            </Button>
           </form>
         ) : (
           <motion.div

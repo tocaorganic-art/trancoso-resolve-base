@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -49,15 +49,15 @@ export default function DocumentVerificationFlow({ prestadorId, onVerificationCo
     setIsProcessing(true);
     try {
       // Upload documento
-      const docRes = await base44.integrations.Core.UploadFile({ file: documentFile });
+      const docRes = await api.integrations.Core.UploadFile({ file: documentFile });
       const docUrl = docRes.file_url;
 
       // Upload selfie
-      const selfieRes = await base44.integrations.Core.UploadFile({ file: selfieFile });
+      const selfieRes = await api.integrations.Core.UploadFile({ file: selfieFile });
       const selfieUrl = selfieRes.file_url;
 
       // Chamar backend para análise com IA
-      const result = await base44.functions.invoke('verificarDocumento', {
+      const result = await api.functions.invoke('verificarDocumento', {
         prestadorId,
         documentUrl: docUrl,
         selfieUrl: selfieUrl,

@@ -7,8 +7,8 @@ const mocks = vi.hoisted(() => ({
   me: vi.fn(),
 }));
 
-vi.mock('@/api/base44Client', () => ({
-  base44: {
+vi.mock('@/api/client', () => ({
+  api: {
     auth: { me: mocks.me, redirectToLogin: vi.fn() },
     functions: { invoke: mocks.invoke },
   },

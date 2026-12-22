@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
 import { trackLead } from '@/utils/analytics.js';
 import { buildPublicLeadPayload, isValidBrazilianPhone } from '@/utils/leadValidation.js';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, Loader2, ArrowRight } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
+import { enviarPedidoPublico } from '@/lib/pedidoPublico.js';
 
 function formatPhone(value) {
   const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -84,7 +84,7 @@ export default function LeadCaptureForm({ serviceInterest, serviceLabel, source 
         consent: form.consent,
         website: form.website,
       });
-      await base44.functions.invoke('createPublicLead', payload);
+      await enviarPedidoPublico(payload);
       trackLead({ service_interest: form.service || serviceInterest, source: source, city: form.location });
       setStatus('success');
       // Redireciona para a página de confirmação — URL rastreável como conversão (Google Ads/Meta)

@@ -12,7 +12,7 @@
  */
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import {
   sanitizeWebVitals,
   hasReportableMetric,
@@ -111,7 +111,7 @@ export default function WebVitalsCollector() {
 
       if (!hasReportableMetric(metrics)) return;
 
-      base44.functions.invoke('logPerformance', {
+      api.functions.invoke('logPerformance', {
         page,
         lcp: metrics.lcp,
         fid: metrics.fid,

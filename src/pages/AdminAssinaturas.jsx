@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -38,18 +38,18 @@ export default function AdminAssinaturasPage() {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: subscriptions, isLoading } = useQuery({
     queryKey: ['admin-subscriptions'],
-    queryFn: () => base44.entities.Subscription.list('-created_date'),
+    queryFn: () => api.entities.Subscription.list('-created_date'),
     initialData: [],
     enabled: user?.role === 'admin',
   });
 
   const updateSubscriptionMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.Subscription.update(id, data),
+    mutationFn: ({ id, data }) => api.entities.Subscription.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-subscriptions'] });
     },

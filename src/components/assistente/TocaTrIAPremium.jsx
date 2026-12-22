@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Menu } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import TrIASidebar from './TrIASidebar.jsx';
 import TrIAChatArea from './TrIAChatArea.jsx';
 import LanguageSelector from './LanguageSelector.jsx';
@@ -167,7 +167,7 @@ export default function TocaTrIAPremium() {
       // Traduzir para pt-BR se necessário
       if (language !== 'pt') {
         try {
-          const res = await base44.functions.invoke('tocaTriaTranslator', {
+          const res = await api.functions.invoke('tocaTriaTranslator', {
             text: textToSend,
             sourceLanguage: language,
             targetLanguage: 'pt'
@@ -188,7 +188,7 @@ export default function TocaTrIAPremium() {
         historyMsgs[historyMsgs.length - 1] = { role: 'user', content: textToSend };
       }
 
-      const result = await base44.functions.invoke('callPlatformAI', {
+      const result = await api.functions.invoke('callPlatformAI', {
         messages: historyMsgs,
         systemPrompt: SYSTEM_PROMPT
       });
@@ -200,7 +200,7 @@ export default function TocaTrIAPremium() {
       let displayText = responseText;
       if (language !== 'pt') {
         try {
-          const res = await base44.functions.invoke('tocaTriaTranslator', {
+          const res = await api.functions.invoke('tocaTriaTranslator', {
             text: responseText,
             sourceLanguage: 'pt',
             targetLanguage: language

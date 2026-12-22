@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { trackFirstRegistration } from '@/utils/analytics.js';
 import { validatePrestadorForm } from '@/utils/cadastroPrestador.js';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { withTimeout } from '@/lib/utils';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -77,7 +77,7 @@ export default function CadastroTipoPage() {
 
   const { data: user, isLoading } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   // Pixel e GA4 enviam por beacon/imagem; uma pausa curta antes do redirect
@@ -95,7 +95,7 @@ export default function CadastroTipoPage() {
     // As chamadas têm prazo total (comPrazo): em rede lenta o
     // fluxo segue para /MeuPerfilPrestador em vez de travar ou cair no /Dashboard.
     try {
-      await comPrazo(base44.functions.invoke('criarTrialPrestador', { user_email: email, user_name: name }));
+      await comPrazo(api.functions.invoke('criarTrialPrestador', { user_email: email, user_name: name }));
     } catch {
       localStorage.setItem('trial_pendente', 'true');
     }
@@ -113,24 +113,24 @@ export default function CadastroTipoPage() {
       autorizou_verificacao: autorizouVerificacao,
     };
     try {
-      const providers = await comPrazo(base44.entities.ServiceProvider.filter({ created_by: email }));
+      const providers = await comPrazo(api.entities.ServiceProvider.filter({ created_by: email }));
       let providerId;
       if (!providers || providers.length === 0) {
-        const created = await comPrazo(base44.entities.ServiceProvider.create(providerData));
+        const created = await comPrazo(api.entities.ServiceProvider.create(providerData));
         providerId = created.id;
       } else {
         providerId = providers[0].id;
-        await comPrazo(base44.entities.ServiceProvider.update(providerId, providerData));
+        await comPrazo(api.entities.ServiceProvider.update(providerId, providerData));
       }
       // PII em local seguro (LGPD): CPF e data de nascimento ficam só no
       // ServiceProviderPrivate (nome_mae é coletado depois, no perfil).
       try {
-        const privateRows = await comPrazo(base44.entities.ServiceProviderPrivate.filter({ service_provider_id: providerId }));
+        const privateRows = await comPrazo(api.entities.ServiceProviderPrivate.filter({ service_provider_id: providerId }));
         const privateData = { cpf: cpf.replace(/\D/g, ''), data_nascimento: dataNascimento };
         if (privateRows?.length) {
-          await comPrazo(base44.entities.ServiceProviderPrivate.update(privateRows[0].id, privateData));
+          await comPrazo(api.entities.ServiceProviderPrivate.update(privateRows[0].id, privateData));
         } else {
-          await comPrazo(base44.entities.ServiceProviderPrivate.create({ service_provider_id: providerId, ...privateData }));
+          await comPrazo(api.entities.ServiceProviderPrivate.create({ service_provider_id: providerId, ...privateData }));
         }
         dadosSensiveisSalvos = Boolean(privateData.cpf && privateData.data_nascimento && autorizouVerificacao);
       } catch (privateError) {
@@ -156,7 +156,7 @@ export default function CadastroTipoPage() {
 
   const updateUserMutation = useMutation({
     mutationFn: async (userType) => {
-      const updated = await withTimeout(base44.auth.updateMe({ user_type: userType }));
+      const updated = await withTimeout(api.auth.updateMe({ user_type: userType }));
       return { updated, userType };
     },
     onSuccess: async ({ updated, userType }) => {
@@ -210,7 +210,7 @@ export default function CadastroTipoPage() {
     setStep('processando');
     if (clienteTipoPessoa === 'pj') {
       try {
-        await base44.entities.ClientProfile.create({
+        await api.entities.ClientProfile.create({
           tipo_pessoa: 'pj',
           cnpj: clienteCnpj.replace(/\D/g, ''),
           razao_social: clienteRazaoSocial.trim(),

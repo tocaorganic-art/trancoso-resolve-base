@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Megaphone, RefreshCw } from "lucide-react";
@@ -18,38 +18,38 @@ export default function CampanhaRegional() {
 
   const { data: user, isLoading: loadingUser } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     staleTime: Infinity,
   });
 
   useEffect(() => {
     if (!loadingUser) {
-      if (!user) base44.auth.redirectToLogin("/admin/campanha-regional");
+      if (!user) api.auth.redirectToLogin("/admin/campanha-regional");
       else if (user.role !== "admin") navigate("/");
     }
   }, [user, loadingUser, navigate]);
 
   const { data: posts = [], isLoading: loadingPosts } = useQuery({
     queryKey: ["campaignPosts"],
-    queryFn: () => base44.entities.CampaignPost.list("campaign_day", 500),
+    queryFn: () => api.entities.CampaignPost.list("campaign_day", 500),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: leads = [], isLoading: loadingLeads } = useQuery({
     queryKey: ["campaignLeads"],
-    queryFn: () => base44.entities.Lead.filter({ origem: "costa-do-descobrimento" }, "-created_date", 500),
+    queryFn: () => api.entities.Lead.filter({ origem: "costa-do-descobrimento" }, "-created_date", 500),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: metrics = [] } = useQuery({
     queryKey: ["campaignMetrics"],
-    queryFn: () => base44.entities.CampaignMetric.list("-date", 500),
+    queryFn: () => api.entities.CampaignMetric.list("-date", 500),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: approvals = [] } = useQuery({
     queryKey: ["contentApprovals"],
-    queryFn: () => base44.entities.ContentApproval.list("-reviewed_at", 200),
+    queryFn: () => api.entities.ContentApproval.list("-reviewed_at", 200),
     enabled: !!user && user.role === "admin",
   });
 

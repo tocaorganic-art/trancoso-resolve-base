@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { withTimeout } from "@/lib/utils";
 import { Card, CardContent } from "@/components/ui/card";
 import MetaTags from "@/components/seo/MetaTags";
@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 import CancelSubscriptionButton from "@/components/dashboard/CancelSubscriptionButton";
 import PositionamentoEstrategico from "@/components/plans/PositionamentoEstrategico";
+import { PAGAMENTOS_ATIVOS } from "@/lib/feature-flags";
 
 // ─── Dados dos planos ────────────────────────────────────────────────────────
 
@@ -167,14 +168,14 @@ export default function PlanosPage() {
 
   const { data: user } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: mySubscription } = useQuery({
     queryKey: ["mySubscription", user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
-      const subs = await base44.entities.Subscription.filter({ user_email: user.email });
+      const subs = await api.entities.Subscription.filter({ user_email: user.email });
       return subs?.[0] || null;
     },
     enabled: !!user,
@@ -185,13 +186,21 @@ export default function PlanosPage() {
       toast.error("O checkout só funciona no app publicado. Acesse trancosoresolve.com.br");
       return;
     }
+    if (!PAGAMENTOS_ATIVOS) {
+      if (!user) {
+        window.location.href = "/CadastroNovo";
+        return;
+      }
+      toast.success("O plano Profissional está grátis até 12/01/2027. Não precisa pagar nada agora.");
+      return;
+    }
     if (!user) {
-      base44.auth.redirectToLogin(window.location.pathname);
+      api.auth.redirectToLogin(window.location.pathname);
       return;
     }
     setLoadingPlan(planKey);
     try {
-      const res = await withTimeout(base44.functions.invoke("createSubscriptionCheckout", {
+      const res = await withTimeout(api.functions.invoke("createSubscriptionCheckout", {
         plan: planKey,
         billing: "monthly",
         user_email: user.email,

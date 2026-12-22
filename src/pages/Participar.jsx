@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -72,7 +72,7 @@ export default function Participar() {
     }
     setSubmitting(true);
     try {
-      const result = await base44.functions.invoke("registrarInteresseRegional", {
+      const result = await api.functions.invoke("registrarInteresseRegional", {
         nome: form.nome.trim(),
         profile_type: form.profile_type,
         locality: form.locality,

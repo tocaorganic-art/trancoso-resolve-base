@@ -8,14 +8,14 @@ import {
   ArrowRight, CheckCircle, MapPin, Sparkles, Heart
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 // Conta prestadores da nossa rede via função pública sanitizada (sem ler ServiceProvider
 // diretamente). Pagina até esgotar ou atingir o teto de segurança.
 async function countVerifiedProviders() {
   let total = 0;
   for (let page = 1; page <= 10; page++) {
-    const res = await base44.functions.invoke('listPublicProviders', { page, limit: 50 });
+    const res = await api.functions.invoke('listPublicProviders', { page, limit: 50 });
     total += res?.data?.providers?.length || 0;
     if (!res?.data?.has_more) break;
   }

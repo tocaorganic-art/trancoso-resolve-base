@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +27,7 @@ export default function AcompanhamentoPrestadores() {
   const { data: providers = [], isLoading: isLoadingProviders } = useQuery({
     queryKey: ["prestadoresSemVerificacao"],
     queryFn: async () => {
-      const list = toList(await base44.entities.ServiceProvider.filter({}, "-created_date", 500));
+      const list = toList(await api.entities.ServiceProvider.filter({}, "-created_date", 500));
       return list.filter((p) => p.verified !== true && p.status_verificacao !== "aprovado");
     },
     staleTime: 0,
@@ -35,7 +35,7 @@ export default function AcompanhamentoPrestadores() {
 
   const { data: acompanhamentos = [], isLoading: isLoadingAcomp } = useQuery({
     queryKey: ["acompanhamentoVerificacao"],
-    queryFn: async () => toList(await base44.entities.AcompanhamentoVerificacao.filter({}, "-created_date", 500)),
+    queryFn: async () => toList(await api.entities.AcompanhamentoVerificacao.filter({}, "-created_date", 500)),
     staleTime: 0,
   });
 
@@ -54,9 +54,9 @@ export default function AcompanhamentoPrestadores() {
     setSavingId(provider.id);
     try {
       if (atual) {
-        await base44.entities.AcompanhamentoVerificacao.update(atual.id, dados);
+        await api.entities.AcompanhamentoVerificacao.update(atual.id, dados);
       } else {
-        await base44.entities.AcompanhamentoVerificacao.create({
+        await api.entities.AcompanhamentoVerificacao.create({
           provider_id: provider.id,
           provider_name: provider.full_name,
           provider_email: provider.email,

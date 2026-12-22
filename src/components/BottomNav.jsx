@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { useApp } from "@/contexts/AppContext";
 import { useAuth } from "@/lib/AuthContext";
 import { AI_CHAT_SUSPENDED } from "@/lib/feature-flags";
-import { Home, LayoutGrid, Sparkles, Bot } from "lucide-react";
+import { Home, LayoutGrid, Bot } from "lucide-react";
 
 const TAB_HISTORY_KEY = "tr-tab-history";
 
@@ -26,7 +26,6 @@ export default function BottomNav() {
   const navItems = [
     { key: 'home', path: "/", icon: Home },
     { key: 'categories', path: "/ServicosCategoria", icon: LayoutGrid },
-    { key: 'ai', path: "/GeradorDeImagem", icon: Sparkles },
     // Chat IA suspenso (Rodada 3) — tab de assistente some do rodapé para
     // usuários comuns, admin mantém acesso para testes internos.
     ...(!AI_CHAT_SUSPENDED || isAdmin ? [{ key: 'assistant', path: "/Assistentevirtual", icon: Bot }] : []),

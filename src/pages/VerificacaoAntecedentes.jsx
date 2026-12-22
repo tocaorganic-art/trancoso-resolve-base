@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import BackgroundCheckFlow from '@/components/verificacao/BackgroundCheckFlow';
 import { Card, CardContent } from '@/components/ui/card';
 import { AlertCircle, Loader2, CheckCircle } from 'lucide-react';
@@ -11,13 +11,13 @@ export default function VerificacaoAntecedentesPage() {
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: provider, isLoading: isLoadingProvider } = useQuery({
     queryKey: ['myProvider', user?.id],
     queryFn: async () => {
-      const providers = await base44.entities.ServiceProvider.filter({
+      const providers = await api.entities.ServiceProvider.filter({
         email: user.email,
       });
       return providers?.[0] || null;
@@ -29,7 +29,7 @@ export default function VerificacaoAntecedentesPage() {
     queryKey: ['verificacaoAntecedentes', provider?.id],
     queryFn: async () => {
       if (!provider?.id) return null;
-      const verifList = await base44.entities.Verificacao.filter({
+      const verifList = await api.entities.Verificacao.filter({
         provider_id: provider.id,
         verification_type: 'background_check',
       });

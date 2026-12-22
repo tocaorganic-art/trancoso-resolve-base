@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { ShieldCheck, AlertTriangle } from "lucide-react";
 
 // Contador real de vagas de Prestador Fundador — consome getFounderStats (server-side).
@@ -18,7 +18,7 @@ export default function FounderCounter({ variant = "hero" }) {
 
   useEffect(() => {
     let cancelled = false;
-    base44.functions
+    api.functions
       .invoke("getFounderStats", {})
       .then((res) => {
         if (cancelled) return;

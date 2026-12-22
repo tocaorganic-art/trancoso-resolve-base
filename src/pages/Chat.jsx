@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -113,7 +113,7 @@ function ChatWindow({ conversation, currentUser, onBack }) {
 
   const { data: messages } = useQuery({
     queryKey: ["chatMessages", conversation.id],
-    queryFn: () => base44.entities.ChatMessage.filter({ conversation_id: conversation.id }, "created_date", 100),
+    queryFn: () => api.entities.ChatMessage.filter({ conversation_id: conversation.id }, "created_date", 100),
     refetchInterval: 3000,
   });
 
@@ -139,12 +139,12 @@ function ChatWindow({ conversation, currentUser, onBack }) {
       // Papel e identidade do remetente são definidos server-side
       // (função createChatMessage) — payload não controla sender_role
       // nem sender_name (painel Base44 16/10: falsificação de mensagens).
-      const res = await base44.functions.invoke('createChatMessage', {
+      const res = await api.functions.invoke('createChatMessage', {
         conversation_id: conversation.id,
         content,
       });
       const msg = res?.message || res;
-      await base44.entities.ChatConversation.update(conversation.id, {
+      await api.entities.ChatConversation.update(conversation.id, {
         last_message: content,
         last_message_at: new Date().toISOString(),
         unread_client: isClient ? 0 : (conversation.unread_client || 0) + 1,
@@ -251,12 +251,12 @@ export default function ChatPage() {
 
   const { data: currentUser } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: conversations } = useQuery({
     queryKey: ["chatConversations"],
-    queryFn: () => base44.entities.ChatConversation.list("-last_message_at", 50),
+    queryFn: () => api.entities.ChatConversation.list("-last_message_at", 50),
     refetchInterval: 5000,
   });
 
@@ -281,7 +281,7 @@ export default function ChatPage() {
             <MessageCircle className="w-12 h-12 mx-auto text-brand-primary mb-4" />
             <h2 className="text-xl font-bold text-foreground mb-2">Faça login para usar o chat</h2>
             <p className="text-muted-foreground mb-6">Você precisa estar logado para conversar com prestadores.</p>
-            <Button onClick={() => base44.auth.redirectToLogin()} className="w-full bg-brand-primary hover:bg-orange-600">
+            <Button onClick={() => api.auth.redirectToLogin()} className="w-full bg-brand-primary hover:bg-orange-600">
               Entrar
             </Button>
           </CardContent>

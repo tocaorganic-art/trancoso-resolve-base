@@ -48,7 +48,7 @@ test('solicitação de serviço não é registrada como compra', async () => {
   assert.doesNotMatch(functionSource, /['"]purchase['"]/i);
 });
 
-test('frontend não grava leads diretamente na entidade pública', async () => {
+test('frontend manda os pedidos públicos só pelo caminho controlado (Firestore + EmailJS)', async () => {
   const files = [
     '../src/pages/Contact.jsx',
     '../src/components/servicos/LeadCaptureForm.jsx',
@@ -58,7 +58,7 @@ test('frontend não grava leads diretamente na entidade pública', async () => {
   for (const path of files) {
     const source = await readFile(new URL(path, import.meta.url), 'utf8');
     assert.doesNotMatch(source, /LeadPreLancamento\.create/);
-    assert.match(source, /createPublicLead/);
+    assert.match(source, /enviarPedidoPublico\(/);
   }
 });
 

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Crown, CreditCard, ArrowRight, Clock, Sparkles } from "lucide-react";
 import { trackPurchase } from '@/lib/facebook-pixel';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { CONSENT_CHANGED_EVENT, trackAnalyticsEvent } from '@/utils/consent.js';
 import { buildConversionParams, conversionKey, pickSubscription } from '@/utils/assinaturaConversao.js';
 
@@ -68,11 +68,11 @@ export default function AssinaturaConfirmada() {
       tentativas += 1;
       try {
         if (!email) {
-          const user = await base44.auth.me();
+          const user = await api.auth.me();
           email = user?.email || null;
         }
         if (cancelado || !email) return;
-        const subscriptions = await base44.entities.Subscription.filter({ user_email: email });
+        const subscriptions = await api.entities.Subscription.filter({ user_email: email });
         if (cancelado) return;
         const subscription = pickSubscription(subscriptions, asaasSubscriptionId);
         const conversionParams = buildConversionParams(subscription);

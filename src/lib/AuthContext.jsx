@@ -1,5 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 const AuthContext = createContext();
 
@@ -17,9 +17,9 @@ export const AuthProvider = ({ children }) => {
     try {
       // Timeout de segurança: sem isso, uma rede lenta/instável (comum em
       // celular) deixa o app inteiro preso no spinner para sempre, porque
-      // base44.auth.me() nunca resolve nem rejeita e o finally nunca roda.
+      // api.auth.me() nunca resolve nem rejeita e o finally nunca roda.
       const currentUser = await Promise.race([
-        base44.auth.me(),
+        api.auth.me(),
         new Promise((_, reject) => setTimeout(() => reject(new Error('auth_timeout')), 10000)),
       ]);
       setUser(currentUser);

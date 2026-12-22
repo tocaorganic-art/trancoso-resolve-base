@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 // Simple error tracking without external dependencies
 class ErrorTracker {
@@ -36,7 +36,7 @@ class ErrorTracker {
 
   async sendToBackend(errorData) {
     try {
-      await base44.functions.invoke('logError', errorData);
+      await api.functions.invoke('logError', errorData);
     } catch (e) {
       // Silent fail - don't create infinite loops
     }

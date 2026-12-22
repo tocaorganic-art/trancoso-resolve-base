@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { base44 } from '@/api/base44Client';
 import { trackLead } from '@/utils/analytics.js';
 import { trackAnalyticsEvent } from '@/utils/consent.js';
 import { buildPublicLeadPayload, isValidBrazilianPhone } from '@/utils/leadValidation.js';
 import { Button } from '@/components/ui/button';
 import { CheckCircle, Loader2, MessageCircle } from 'lucide-react';
+import { enviarPedidoPublico } from '@/lib/pedidoPublico.js';
 
 const OCUPACOES = [
   'Limpeza', 'Garçom', 'Pedreiro', 'Jardinagem', 'Babá',
@@ -23,7 +23,7 @@ export default function LeadPrestadorForm() {
     }
     setStatus('loading');
     try {
-      await base44.functions.invoke('createPublicLead', buildPublicLeadPayload({
+      await enviarPedidoPublico(buildPublicLeadPayload({
         name: form.name,
         phone: form.phone,
         serviceInterest: form.occupation,

@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Loader2 } from "lucide-react";
 import RequestDetailsModal from "@/components/agenda/RequestDetailsModal";
 import DisponibilidadeEditor from "@/components/agenda/DisponibilidadeEditor";
@@ -66,13 +66,13 @@ function MinhaAgendaContent() {
 
   const { data: user, isLoading: isUserLoading } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: myProvider, isLoading: isProviderLoading } = useQuery({
     queryKey: ['myProviderProfile', user?.email],
     queryFn: async () => {
-      const results = await base44.entities.ServiceProvider.filter({ created_by: user.email });
+      const results = await api.entities.ServiceProvider.filter({ created_by: user.email });
       return results[0] || null;
     },
     enabled: !!user?.email,
@@ -80,15 +80,11 @@ function MinhaAgendaContent() {
 
   const providerId = myProvider?.id;
 
-  // CORREÇÃO CRÍTICA: Filtrar por provider_email (não por provider_id)
-  // provider_id é o ID da entidade ServiceProvider, mas provider_email é o email do usuário logado
+  // Pedidos feitos para o meu perfil de prestador. O Firestore só devolve os pedidos
+  // em que eu sou o prestador (provider_user_id), gravado na hora do pedido.
   const { data: serviceRequests, isLoading: isLoadingRequests } = useQuery({
     queryKey: ['serviceRequests', user?.email],
-    queryFn: async () => {
-      // Buscar todas as solicitações onde o prestador é o usuário logado (por email)
-      const allRequests = await base44.entities.ServiceRequest.filter({}, '-created_date');
-      return allRequests.filter(req => req.provider_email === user.email);
-    },
+    queryFn: () => api.entities.ServiceRequest.filter({ provider_id: providerId }, '-created_date'),
     enabled: !!user?.email && !!providerId,
     refetchInterval: 5000, // Refresh a cada 5 segundos para atualizações em tempo real
   });
@@ -96,7 +92,7 @@ function MinhaAgendaContent() {
   const { data: services, isLoading: isLoadingServices } = useQuery({
     queryKey: ['allProviderServices', providerId],
     queryFn: async () => {
-      const providerServices = await base44.entities.ServiceListing.filter({ provider_id: providerId });
+      const providerServices = await api.entities.ServiceListing.filter({ provider_id: providerId });
       const serviceMap = {};
       providerServices.forEach(s => {
         serviceMap[s.id] = s;
@@ -107,7 +103,7 @@ function MinhaAgendaContent() {
   });
 
   const updateRequestMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.ServiceRequest.update(id, data),
+    mutationFn: ({ id, data }) => api.entities.ServiceRequest.update(id, data),
     onMutate: async ({ id, data }) => {
       await queryClient.cancelQueries({ queryKey: ['serviceRequests', user?.email] });
       const previous = queryClient.getQueryData(['serviceRequests', user?.email]);

@@ -15,7 +15,7 @@ const BENEFICIOS = [
   { icon: Search, title: "Mais visibilidade regional", desc: "Destaque nas buscas de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro." },
   { icon: CalendarCheck, title: "Até 10 serviços ativos", desc: "Cadastre até 10 serviços simultaneamente no seu perfil." },
   { icon: MessageSquare, title: "Contato direto com clientes", desc: "Receba pedidos e converse diretamente pelo chat da plataforma." },
-  { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com profissionais da nossa rede% do valor do serviço." },
+  { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com 100% do valor do serviço." },
   { icon: Calendar, title: "Agenda integrada", desc: "Gerencie seus atendimentos pela agenda integrada." },
   { icon: Crown, title: "Selo Fundador", desc: "O Selo Prestador Fundador para os profissionais da nossa rede." },
   { icon: HelpCircle, title: "Suporte por WhatsApp", desc: "Atendimento direto pela nossa equipe." },
@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: "Como funciona o período grátis?",
-    r: "Na oferta de Natal, o plano Profissional é grátis até 12/01/2027, sem cartão e sem nenhuma cobrança. Se quiser continuar depois, você escolhe; se cancelar antes do fim do período, não paga nada.",
+    r: "Na oferta de Natal, o plano Profissional é grátis até 12/01/2027, sem cartão e sem nenhuma cobrança. Se quiser continuar depois, você escolhe e assina; nada é cobrado sozinho, porque não há cartão nem renovação automática.",
   },
   {
     q: "Quando ocorre a primeira cobrança?",
@@ -49,7 +49,7 @@ const FAQ = [
   },
   {
     q: "Existe comissão sobre os serviços?",
-    r: "Não. Você negocia diretamente com o cliente e fica com profissionais da nossa rede% do valor do serviço. Cobramos apenas a assinatura mensal da plataforma.",
+    r: "Não. Você negocia diretamente com o cliente e fica com 100% do valor do serviço. Cobramos apenas a assinatura mensal da plataforma.",
   },
   {
     q: "Posso cancelar?",
@@ -69,10 +69,10 @@ const FAQ = [
   },
   {
     q: "O cadastro garante uma vaga?",
-    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis entre profissionais da nossa rede. A concessão é por ordem de aprovação.",
+    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis. A concessão é por ordem de aprovação.",
   },
   {
-    q: "O que acontece quando profissionais da nossa rede vagas acabarem?",
+    q: "O que acontece quando as vagas acabarem?",
     r: "O plano Profissional continua disponível pelo preço vigente, sem renovação automática.",
   },
   {
@@ -209,9 +209,9 @@ export default function PrestadorFundador() {
         <div className="bg-orange-900/10 border border-orange-700/40 rounded-2xl p-6 text-center">
           <Lock className="w-6 h-6 text-orange-600 mx-auto mb-2" />
           <p className="text-sm text-foreground leading-relaxed">
-            <strong>Transparência total:</strong> Oferta exclusiva para prestadores aprovados no processo de verificação.
-            Oferta de Natal válida para cadastros até 12/01/2027. A cobrança começa somente após essa data;
-            cancele antes do término do período gratuito para não ser cobrado. O cancelamento posterior remove
+            <strong>Transparência total:</strong> Oferta exclusiva para prestadores aprovados no cadastro.
+            Oferta de Natal: grátis até 12/01/2027, sem cartão e sem renovação automática. Depois dessa data,
+            o plano Profissional custa R$ 59,99 por mês somente se você optar por assinar. Cancelar a assinatura remove
             definitivamente o Selo Prestador Fundador. Ao retornar, serão aplicados o preço e as condições vigentes.
           </p>
         </div>

@@ -13,6 +13,11 @@
           "key": "entrar"
         }
       ]
+    },
+    {
+      "source": "/TocaConcierge",
+      "destination": "/Concierge",
+      "permanent": true
     }
   ],
   "headers": [
@@ -161,6 +166,10 @@
     {
       "source": "/About",
       "destination": "/About.html"
+    },
+    {
+      "source": "/Concierge",
+      "destination": "/Concierge.html"
     },
     {
       "source": "/Contact",

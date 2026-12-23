@@ -464,12 +464,11 @@ export default function ServicosCategoriaPage() {
               montagem de móveis, limpeza de piscina e apoio a casas de temporada, que é a demanda mais forte entre
               outubro e março.
             </p>
-            <h3 className="text-lg font-bold text-foreground pt-2">Como funciona a verificação</h3>
+            <h3 className="text-lg font-bold text-foreground pt-2">Como funciona a entrada na rede</h3>
             <p>
-              Cada prestador envia documento de identificação e, quando a função exige, comprovante da atividade.
-              O time confere os dados antes de liberar o selo de da nossa rede no perfil. Verificação é conferência de
-              documento, não é avaliação técnica do serviço, e o contato entre cliente e prestador continua sendo
-              direto.
+              Cada prestador completa o perfil com serviços, fotos e regiões atendidas. O time confere as informações
+              do perfil e a disponibilidade por data antes de mostrar o perfil na busca, e o contato entre cliente e
+              prestador continua sendo direto.
             </p>
             <h3 className="text-lg font-bold text-foreground pt-2">Onde atendemos</h3>
             <p>

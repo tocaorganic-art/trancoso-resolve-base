@@ -8,7 +8,8 @@ import { CheckCircle, Loader2, MessageCircle } from 'lucide-react';
 
 const OCUPACOES = [
   'Limpeza', 'Garçom', 'Pedreiro', 'Jardinagem', 'Babá',
-  'Eletricista', 'Encanador', 'Pintor', 'Cozinheiro', 'Outro'
+  'Eletricista', 'Encanador', 'Pintor', 'Cozinheiro', 'Piscineiro',
+  'DJ', 'Motorista', 'Segurança', 'Outro'
 ];
 
 export default function LeadPrestadorForm() {
@@ -17,8 +18,12 @@ export default function LeadPrestadorForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!isValidBrazilianPhone(form.phone) || !form.consent) {
-      setStatus('error');
+    if (!isValidBrazilianPhone(form.phone)) {
+      setStatus('telefone');
+      return;
+    }
+    if (!form.consent) {
+      setStatus('consentimento');
       return;
     }
     setStatus('loading');
@@ -114,8 +119,14 @@ export default function LeadPrestadorForm() {
           <input id="prestador_consent" type="checkbox" required checked={form.consent} onChange={e => setForm(f => ({ ...f, consent: e.target.checked }))} className="mt-0.5 h-4 w-4 accent-amber-600" />
           <span>Autorizo o contato e o armazenamento dos meus dados conforme a <a href="/politica-privacidade" className="text-amber-700 underline">Política de Privacidade</a>.</span>
         </label>
+        {status === 'telefone' && (
+          <p className="text-red-600 text-sm" role="alert">Confira o WhatsApp: use o DDD e o número, por exemplo (73) 9 0000-0000.</p>
+        )}
+        {status === 'consentimento' && (
+          <p className="text-red-600 text-sm" role="alert">Marque a autorização de contato para enviar.</p>
+        )}
         {status === 'error' && (
-          <p className="text-red-600 text-sm">Erro ao enviar. Tente novamente.</p>
+          <p className="text-red-600 text-sm" role="alert">Não conseguimos enviar agora. Tente de novo em instantes.</p>
         )}
         <Button
           type="submit"

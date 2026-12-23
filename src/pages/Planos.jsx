@@ -38,6 +38,9 @@ const PLANO = {
   ctaLabel: "Cadastre-se grátis até 12/01/2027",
 };
 
+// Fim do período grátis (12/01/2027 23:59, horário da Bahia).
+const GRATIS_ATE = Date.parse('2027-01-13T02:59:59Z');
+
 const FAQ_ITEMS = [
   {
     q: "Posso cancelar a qualquer momento?",
@@ -181,6 +184,11 @@ export default function PlanosPage() {
   });
 
   const handleCheckout = async (planKey) => {
+    // Período grátis até 12/01/2027: o botão leva ao cadastro, sem login nem checkout.
+    if (Date.now() < GRATIS_ATE) {
+      window.location.assign('/CadastroNovo');
+      return;
+    }
     if (window.self !== window.top) {
       toast.error("O checkout só funciona no app publicado. Acesse trancosoresolve.com.br");
       return;

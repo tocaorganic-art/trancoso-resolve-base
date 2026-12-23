@@ -443,6 +443,11 @@ if (!fs.existsSync(indexPath)) {
 
 const baseHtml = fs.readFileSync(indexPath, 'utf-8');
 
+// Casca do app para as rotas sem HTML próprio (regra geral do vercel.json).
+// Com cleanUrls ligado, o Vercel não serve /index.html como destino de rewrite
+// e essas rotas caíam no 404.html; uma cópia com outro nome resolve.
+fs.writeFileSync(path.join(DIST_DIR, 'app.html'), baseHtml, 'utf-8');
+
 let ok = 0;
 let fail = 0;
 

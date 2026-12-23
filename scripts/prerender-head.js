@@ -59,6 +59,11 @@ const ROUTES = [
     description: 'Escolha o plano ideal para seu negócio na Costa do Descobrimento e receba mais clientes com a vitrine da Trancoso Resolve.',
   },
   {
+    path: '/Concierge',
+    title: 'Concierge de Alto Padrão | Presencial em Todo o Brasil | Trancoso Resolve',
+    description: 'Concierge 100% presencial de alto padrão em qualquer destino do Brasil: mansões e vilas exclusivas, aviação executiva e helicóptero, receptivo de aeroporto, chef particular, equipe de casa e eventos privados. Matriz em Trancoso, equipes presenciais em São Paulo, Rio de Janeiro e sob demanda. Atendimento em português, espanhol e inglês.',
+  },
+  {
     path: '/About',
     title: 'Sobre a Trancoso Resolve | Nossa rede na Costa do Descobrimento',
     description: 'Conheça a Trancoso Resolve, vitrine que conecta moradores, turistas e prestadores em Trancoso, Arraial, Porto Seguro e Caraíva.',

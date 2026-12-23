@@ -29,3 +29,20 @@ describe('aviso do formulário /participar', () => {
     await expect(enviarInteresse(form, {}, { fetchFn: vi.fn(), config: {} })).rejects.toThrow('não configurado');
   });
 });
+
+import { parametrosNovoCadastro, avisarNovoCadastro } from './avisoInteresse';
+
+describe('aviso de novo cadastro', () => {
+  it('monta o aviso para a equipe com ocupação e link do WhatsApp', () => {
+    const p = parametrosNovoCadastro({ nome: 'TESTE', whatsapp: '(73) 99999-0000', ocupacao: 'Piscineiro', regiao: 'Trancoso' });
+    expect(p.nome).toBe('[Resolve novo prestador] TESTE');
+    expect(p.servicos).toBe('Piscineiro | Trancoso');
+    expect(p.detalhes).toContain('https://wa.me/5573999990000');
+  });
+  it('não envia sem configuração', async () => {
+    const fetchFn = vi.fn();
+    const r = await avisarNovoCadastro({ nome: 'X' }, { fetchFn, config: {} });
+    expect(r.ok).toBe(false);
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+});

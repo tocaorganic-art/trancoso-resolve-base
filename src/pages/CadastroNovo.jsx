@@ -8,12 +8,14 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Briefcase, Building2, Loader2, Mail, User, UserPlus } from 'lucide-react';
 import LeadPrestadorForm from '@/components/leads/LeadPrestadorForm';
+import { avisarNovoCadastro } from '@/lib/avisoInteresse';
 import PortfolioGallery from '@/components/perfil/PortfolioGallery';
 import TwoFactorVerification from '@/components/auth/TwoFactorVerification';
 
 const OCUPACOES = [
   'Limpeza', 'Garçom', 'Pedreiro', 'Jardinagem', 'Babá',
-  'Eletricista', 'Encanador', 'Pintor', 'Cozinheiro', 'Outro',
+  'Eletricista', 'Encanador', 'Pintor', 'Cozinheiro', 'Piscineiro',
+  'DJ', 'Motorista', 'Segurança', 'Outro',
 ];
 
 const REGIOES = ['Trancoso', 'Caraíva', "Arraial d'Ajuda", 'Porto Seguro', 'Outra região'];
@@ -171,6 +173,15 @@ export default function CadastroNovo() {
     } else {
       await withTimeout(base44.entities.ServiceProvider.create(providerData));
     }
+    // Aviso à equipe (adm@) do novo cadastro; falha aqui não bloqueia o prestador.
+    avisarNovoCadastro({
+      nome: providerData.full_name,
+      whatsapp: providerData.phone,
+      email: currentEmail,
+      ocupacao: providerData.occupation,
+      regiao,
+      especialidades,
+    }).catch(() => {});
     try {
       await withTimeout(base44.functions.invoke('criarTrialPrestador', {
         user_email: currentEmail,

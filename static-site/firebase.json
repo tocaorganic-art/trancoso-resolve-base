@@ -5,6 +5,16 @@
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "cleanUrls": true,
     "trailingSlash": false,
+    "redirects": [
+      { "source": "/guides/morar-em-trancoso", "destination": "/", "type": 302 },
+      { "source": "/SejaPrestador", "destination": "/", "type": 302 },
+      { "source": "/trancoso/chef", "destination": "/servicos/chef-trancoso", "type": 302 },
+      { "source": "/servicos-seguranca-trancoso", "destination": "/", "type": 302 },
+      { "source": "/CadastroTipo", "destination": "/", "type": 302 },
+      { "source": "/ComoFunciona", "destination": "/", "type": 302 },
+      { "source": "/trancoso", "destination": "/", "type": 302 },
+      { "source": "/destinos/reveillon-trancoso", "destination": "https://trancosoeventos.com.br/reveillon-trancoso", "type": 302 }
+    ],
     "headers": [
       { "source": "**/*.@(woff2|svg|png|jpg|webp)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }] },
       { "source": "**", "headers": [

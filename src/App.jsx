@@ -79,6 +79,9 @@ const TocaTrIAPage = lazy(() => import('@/pages/Assistentevirtual'));
 const DestinoHub = lazy(() => import('@/pages/DestinoHub'));
 const ServicoDestino = lazy(() => import('@/pages/ServicoDestino'));
 const DJTrancoso = lazy(() => import('@/pages/servicos/DJTrancoso'));
+const DJCaraiva = lazy(() => import('@/pages/servicos/DJCaraiva'));
+const DJArraialDajuda = lazy(() => import('@/pages/servicos/DJArraialDajuda'));
+const DJPortoSeguro = lazy(() => import('@/pages/servicos/DJPortoSeguro'));
 const CasamentoTrancoso = lazy(() => import('@/pages/destinos/CasamentoTrancoso'));
 const RevelionTrancoso = lazy(() => import('@/pages/destinos/RevelionTrancoso'));
 const DiaristaArraialDajuda = lazy(() => import('@/pages/servicos/DiaristaArraialDajuda'));
@@ -588,6 +591,21 @@ const AuthenticatedApp = () => {
           <Route path="/servicos/dj-trancoso" element={
             <LayoutWrapper currentPageName="DJTrancoso">
               <AnimatedPage><DJTrancoso /></AnimatedPage>
+            </LayoutWrapper>
+          } />
+          <Route path="/servicos/dj-caraiva" element={
+            <LayoutWrapper currentPageName="DJCaraiva">
+              <AnimatedPage><DJCaraiva /></AnimatedPage>
+            </LayoutWrapper>
+          } />
+          <Route path="/servicos/dj-arraial-dajuda" element={
+            <LayoutWrapper currentPageName="DJArraialDajuda">
+              <AnimatedPage><DJArraialDajuda /></AnimatedPage>
+            </LayoutWrapper>
+          } />
+          <Route path="/servicos/dj-porto-seguro" element={
+            <LayoutWrapper currentPageName="DJPortoSeguro">
+              <AnimatedPage><DJPortoSeguro /></AnimatedPage>
             </LayoutWrapper>
           } />
           <Route path="/destinos/casamento-trancoso" element={

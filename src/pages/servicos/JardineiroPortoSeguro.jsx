@@ -4,20 +4,20 @@ export default function JardineiroPortoSeguro() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Porto Seguro | Trancoso Resolve"
-      metaDescription="Encontre jardineiro da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre jardineiro em Porto Seguro, BA. Solicite agora pela Trancoso Resolve."
       keywords="jardineiro Porto Seguro, jardineiro Porto Seguro BA, profissional Porto Seguro Bahia, paisagismo Porto Seguro"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/jardineiro-porto-seguro"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Jardineiro Porto Seguro",
-        "description": "Jardineiros da nossa rede em Porto Seguro, BA. Manutenção e paisagismo para pousadas, hotéis e residências.",
+        "description": "Jardineiros em Porto Seguro, BA. Manutenção e paisagismo para pousadas, hotéis e residências.",
         "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Porto Seguro, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.4497, "longitude": -39.0647 }
       }}
       h1="Jardineiro em Porto Seguro"
-      intro="Os jardins de Porto Seguro precisam suportar o calor intenso, a brisa marinha e a alternância entre a estação seca e as chuvas do verão. Um jardineiro experiente na região conhece quais espécies prosperam nessas condições e como manter o paisagismo bonito e saudável durante todo o ano. A Trancoso Resolve conecta você a profissionais da nossa rede com expertise local."
+      intro="Os jardins de Porto Seguro precisam suportar o calor intenso, a brisa marinha e a alternância entre a estação seca e as chuvas do verão. Um jardineiro experiente na região conhece quais espécies prosperam nessas condições e como manter o paisagismo bonito e saudável durante todo o ano."
       servicesTitle="Serviços de jardineiro em Porto Seguro"
       services={[
         'Manutenção periódica de jardins em residências, pousadas e hotéis',
@@ -29,8 +29,7 @@ export default function JardineiroPortoSeguro() {
         'Controle fitossanitário e manejo de pragas tropicais',
       ]}
       howTitle="Por que contratar jardineiro pela Trancoso Resolve?"
-      howText="A plataforma facilita a contratação de jardineiros da nossa rede com experiência específica no clima e na vegetação de Porto Seguro. Assim você contrata sem depender de indicações de terceiros."
-      cta="Descreva seu jardim em Porto Seguro e receba contato de jardineiros da nossa rede e experientes na região."
+      howText="Assim você contrata sem depender de indicações de terceiros."
       ctaButton="Contratar jardineiro em Porto Seguro"
       category="Jardinagem"
       heroEmoji="🌿"

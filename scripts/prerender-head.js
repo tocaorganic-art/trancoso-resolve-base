@@ -16,6 +16,7 @@
 import fs   from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { metaServico, OFERTA_PRESTADOR } from '../src/data/servicosMeta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
@@ -28,23 +29,23 @@ const ROUTES = [
   // ── Destinos principais ────────────────────────────────────────────────
   {
     path: '/trancoso',
-    title: 'Serviços em Trancoso, BA | Profissionais da nossa rede | Trancoso Resolve',
-    description: 'Encontre diaristas, eletricistas, piscineiros e jardineiros em Trancoso, Bahia, para villas, pousadas e residências da nossa rede.',
+    title: 'Serviços em Trancoso, BA | Trancoso Resolve',
+    description: 'Peça orçamento grátis de diarista, eletricista, piscineiro, chef e DJ em Trancoso, Bahia. Prestador? Cadastre-se: grátis até 12/01/2027, sem comissão.',
   },
   {
     path: '/arraial-dajuda',
-    title: "Serviços em Arraial d'Ajuda | Nossa rede | Trancoso Resolve",
-    description: "Diaristas, eletricistas, piscineiros e profissionais da nossa rede em Arraial d'Ajuda, Bahia. Contrate com segurança, resposta em até 2 horas.",
+    title: "Serviços em Arraial d'Ajuda, BA | Trancoso Resolve",
+    description: "Peça orçamento grátis de diarista, eletricista, piscineiro, chef e DJ em Arraial d'Ajuda. Prestador? Cadastre-se: grátis até 12/01/2027, sem comissão.",
   },
   {
     path: '/porto-seguro',
-    title: 'Serviços em Porto Seguro | Profissionais da nossa rede | Trancoso Resolve',
-    description: 'Profissionais da nossa rede em Porto Seguro, Bahia: diaristas, eletricistas, jardineiros, piscineiros. Atendimento para residências, pousadas e empresas.',
+    title: 'Serviços em Porto Seguro, BA | Trancoso Resolve',
+    description: 'Peça orçamento grátis de diarista, eletricista, piscineiro, chef e DJ em Porto Seguro. Prestador? Cadastre-se: grátis até 12/01/2027, sem comissão.',
   },
   {
     path: '/caraiva',
-    title: 'Serviços em Caraíva, BA | Diaristas, Piscineiros e Mais | Trancoso Resolve',
-    description: 'Precisa de serviço em Caraíva? Encontre diaristas, piscineiros, jardineiros e pedreiros da nossa rede. Preço sob consulta.',
+    title: 'Serviços em Caraíva, BA | Trancoso Resolve',
+    description: 'Peça orçamento grátis de diarista, eletricista, piscineiro, chef e DJ em Caraíva. Prestador? Cadastre-se: grátis até 12/01/2027, sem comissão.',
   },
 
   // ── Páginas institucionais ─────────────────────────────────────────────
@@ -190,19 +191,34 @@ const ROUTES = [
     description: 'Contrate DJs para festas, casamentos e eventos em Trancoso, Bahia. Profissionais com equipamentos completos e experiência no Quadrado de Trancoso.',
   },
   {
+    path: '/servicos/dj-caraiva',
+    title: 'x',
+    description: 'x',
+  },
+  {
+    path: '/servicos/dj-arraial-dajuda',
+    title: 'x',
+    description: 'x',
+  },
+  {
+    path: '/servicos/dj-porto-seguro',
+    title: 'x',
+    description: 'x',
+  },
+  {
     path: '/servicos/quadrado-trancoso',
-    title: 'Serviços no Quadrado de Trancoso | Profissionais Locais | Trancoso Resolve',
-    description: 'Serviços especializados na área do Quadrado de Trancoso. Diaristas, eletricistas e profissionais que conhecem o centro histórico de Trancoso.',
+    title: 'Serviços no Quadrado de Trancoso | Trancoso Resolve',
+    description: 'Peça orçamento grátis de serviços no Quadrado de Trancoso. Prestador do centro histórico? Cadastre-se: grátis até 12/01/2027, sem comissão.',
   },
   {
     path: '/servicos/rio-verde-trancoso',
-    title: 'Serviços em Rio Verde, Trancoso | Profissionais da nossa rede | Trancoso Resolve',
-    description: 'Profissionais da nossa rede para casas e villas no bairro Rio Verde, Trancoso, Bahia. Diaristas, eletricistas e mais.',
+    title: 'Serviços em Rio Verde, Trancoso | Trancoso Resolve',
+    description: 'Peça orçamento grátis de serviços para casas e villas no Rio Verde, Trancoso. Prestador? Cadastre-se: grátis até 12/01/2027, sem comissão.',
   },
   {
     path: '/servicos/pitinga-trancoso',
-    title: 'Serviços na Pitinga, Trancoso | Profissionais da nossa rede | Trancoso Resolve',
-    description: 'Profissionais da nossa rede para a Praia da Pitinga, Trancoso. Diaristas, jardineiros e manutenção de residências de praia.',
+    title: 'Serviços na Pitinga, Trancoso | Trancoso Resolve',
+    description: 'Peça orçamento grátis de serviços na Praia da Pitinga, Trancoso. Prestador? Cadastre-se: grátis até 12/01/2027, sem comissão.',
   },
 
   // ── Serviços Arraial d'Ajuda ───────────────────────────────────────────
@@ -354,6 +370,8 @@ function escapeForAttr(str) {
 }
 
 function injectHead(html, route) {
+  const padrao = route.path.startsWith('/servicos/') ? metaServico(route.path.replace('/servicos/', '')) : null;
+  if (padrao) route = { ...route, title: padrao.title, description: padrao.description };
   const canonical = `${BASE_URL}${route.path}`;
   const title     = escapeForAttr(route.title);
   const desc      = escapeForAttr(route.description);
@@ -375,7 +393,9 @@ function injectHead(html, route) {
   // Conteúdo estático por rota: H1, main, texto e links internos no HTML bruto.
   // O React substitui este bloco ao montar, sem mudar cadastro nem backend.
   const h1 = escapeForAttr(route.title.split('|')[0].trim());
-  const staticMain = `<div id="root"><a href="#conteudo">Pular para o conteúdo</a><main id="conteudo"><h1>${h1}</h1><p>${desc}</p><p>A Trancoso Resolve conecta você a profissionais da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva, com disponibilidade confirmada para a data pedida antes da proposta. O preço é informado sob consulta pelo WhatsApp, sem valor publicado no site.</p><nav aria-label="Páginas principais"><a href="/ServicosCategoria">Todos os serviços</a> <a href="/ComoFunciona">Como funciona</a> <a href="/SejaPrestador">Seja prestador</a> <a href="/trancoso">Serviços em Trancoso</a> <a href="/PoliticaPrivacidade">Política de Privacidade</a> <a href="/TermosDeServico">Termos de Serviço</a></nav></main></div>`;
+  const ehServico = route.path.startsWith('/servicos/');
+  const corpoServico = `<p>${desc}</p><p>Pedir orçamento é grátis para o cliente. Estamos montando a rede de prestadores desta região: se você presta este serviço, cadastre-se em <a href="/SejaPrestador">Seja prestador</a>. ${escapeForAttr(OFERTA_PRESTADOR)}</p>`;
+  const staticMain = `<div id="root"><a href="#conteudo">Pular para o conteúdo</a><main id="conteudo"><h1>${h1}</h1>${ehServico ? corpoServico : `<p>${desc}</p><p>A Trancoso Resolve conecta você a profissionais da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva, com disponibilidade confirmada para a data pedida antes da proposta. O preço é informado sob consulta pelo WhatsApp, sem valor publicado no site.</p>`}<nav aria-label="Páginas principais"><a href="/ServicosCategoria">Todos os serviços</a> <a href="/ComoFunciona">Como funciona</a> <a href="/SejaPrestador">Seja prestador</a> <a href="/trancoso">Serviços em Trancoso</a> <a href="/PoliticaPrivacidade">Política de Privacidade</a> <a href="/TermosDeServico">Termos de Serviço</a></nav></main></div>`;
   out = out.replace(/<div id=\"root\">[\s\S]*?<\/main>\s*<\/div>/, staticMain);
 
   // LocalBusiness e FAQ só na home: nas internas eles repetiam schema rico

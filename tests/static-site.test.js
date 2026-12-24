@@ -11,7 +11,7 @@ const dist = join(raiz, 'static-site/dist');
 const ler = (p) => readFileSync(join(dist, p), 'utf8');
 
 test('gera home e uma página por serviço', () => {
-  assert.equal(r.paginas, 33);
+  assert.equal(r.paginas, 36);
   assert.ok(existsSync(join(dist, 'index.html')));
   assert.ok(existsSync(join(dist, 'servicos/diarista-trancoso/index.html')));
   assert.match(ler('sitemap.xml'), /trancosoresolve\.com\.br\/servicos\/diarista-trancoso/);

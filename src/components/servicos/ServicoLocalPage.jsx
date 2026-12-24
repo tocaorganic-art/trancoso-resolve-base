@@ -5,6 +5,7 @@ import { createPageUrl } from '@/utils';
 import { CheckCircle, ArrowRight, MapPin } from 'lucide-react';
 import CategoryIcon from '@/lib/categoryIcons';
 import { Button } from '@/components/ui/button';
+import { metaServico, OFERTA_PRESTADOR } from '@/data/servicosMeta';
 import LeadCaptureForm from '@/components/servicos/LeadCaptureForm';
 import WhatsAppStickyBar from '@/components/servicos/WhatsAppStickyBar';
 
@@ -14,7 +15,6 @@ export default function ServicoLocalPage({
   keywords,
   canonicalUrl,
   schemaData,
-  faqData,
   h1,
   intro,
   servicesTitle,
@@ -22,19 +22,22 @@ export default function ServicoLocalPage({
   howTitle,
   howText,
   seoText,
-  cta,
   ctaButton,
   category,
   serviceLabel,
   locationLabel = 'Trancoso, Bahia',
 }) {
+  const padraoMeta = metaServico((canonicalUrl || '').split('/servicos/')[1] || '');
+  const rotulo = padraoMeta ? padraoMeta.profissao.frase : 'profissional';
+
   useEffect(() => {
     trackViewServico({ title: h1 || title, category, city: locationLabel });
   }, []);
 
   useEffect(() => {
     // Título ideal: até ~60 caracteres. Usa só o trecho antes do primeiro "|".
-    const baseTitle = title.replace(/\s*\|\s*Trancoso Resolve\s*$/, '').split('|')[0].trim();
+    const padrao = padraoMeta;
+    const baseTitle = (padrao ? padrao.title : title).replace(/\s*\|\s*Trancoso Resolve\s*$/, '').split('|')[0].trim();
     const suffix = ' | Trancoso Resolve';
     let seoTitle = `${baseTitle}${suffix}`;
     if (seoTitle.length > 60) {
@@ -49,10 +52,9 @@ export default function ServicoLocalPage({
       const cut = text.slice(0, 157);
       return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
     };
-    let seoDesc = metaDescription || `Encontre ${serviceLabel || category} da nossa rede em ${locationLabel}. Profissionais avaliados, atendimento rápido e seguro.`;
-    if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento grátis pela Trancoso Resolve.`;
+    let seoDesc = (padrao && padrao.description) || metaDescription || `Peça orçamento de ${rotulo} em ${locationLabel}, grátis para o cliente. Você presta esse serviço? Cadastre-se como prestador e receba pedidos.`;
     seoDesc = clampDesc(seoDesc);
-    const label = serviceLabel || category || 'profissional';
+    const label = rotulo;
 
     document.title = seoTitle;
 
@@ -104,18 +106,18 @@ export default function ServicoLocalPage({
       document.head.appendChild(script);
     }
 
-    const faqs = faqData || [
+    const faqs = [
       {
-        question: `Quanto custa ${label} em ${locationLabel}?`,
-        answer: `O preço varia conforme o tamanho do projeto e a experiência do profissional. Via Trancoso Resolve, você recebe orçamentos de profissionais da nossa rede em até 5 minutos.`,
+        question: `Quanto custa pedir orçamento de ${label} em ${locationLabel}?`,
+        answer: `Pedir orçamento na Trancoso Resolve é grátis para o cliente. O valor do serviço é combinado direto com o profissional, sem comissão da plataforma.`,
       },
       {
-        question: `Como contratar ${label} da nossa rede em ${locationLabel}?`,
-        answer: `Acesse a Trancoso Resolve, descreva sua necessidade e nossa plataforma conecta você a profissionais qualificados com disponibilidade confirmada e avaliações de clientes.`,
+        question: `Como pedir ${label} em ${locationLabel}?`,
+        answer: `Preencha o formulário desta página com o que você precisa e a data. Estamos montando a rede de ${label} em ${locationLabel}, e o pedido fica registrado para a nossa equipe retornar.`,
       },
       {
-        question: `É seguro contratar via Trancoso Resolve?`,
-        answer: `Sim. Todos os profissionais passam por confirmação de disponibilidade, têm perfil avaliado e histórico visível. Atendimento rápido e sem compromisso.`,
+        question: `Sou ${label}. Posso me cadastrar?`,
+        answer: `Pode. ${OFERTA_PRESTADOR} Cadastre-se em Seja prestador e receba pedidos de clientes da região.`,
       },
     ];
     const faqSchema = {
@@ -163,7 +165,7 @@ export default function ServicoLocalPage({
       document.getElementById('page-faq-ld')?.remove();
       document.getElementById('page-breadcrumb-ld')?.remove();
     };
-  }, [title, metaDescription, serviceLabel, category, keywords, canonicalUrl, schemaData, faqData, locationLabel, h1]);
+  }, [title, metaDescription, serviceLabel, category, keywords, canonicalUrl, schemaData, locationLabel, h1, padraoMeta, rotulo]);
 
   const searchUrl = createPageUrl('ServicosCategoria', `?cat=${encodeURIComponent(category)}`);
 
@@ -211,10 +213,22 @@ export default function ServicoLocalPage({
         </section>
 
         <section className="bg-linear-to-r from-orange-600 to-orange-800 rounded-3xl p-8 md:p-12 text-center shadow-xl">
-          <p className="text-white text-lg font-medium mb-6 max-w-xl mx-auto">{cta}</p>
+          <p className="text-white text-lg font-medium mb-6 max-w-xl mx-auto">{`Conte o que você precisa em ${locationLabel} e peça orçamento grátis.`}</p>
           <Link to={searchUrl} className="block sm:inline-block w-full sm:w-auto">
             <Button className="w-full sm:w-auto bg-white text-orange-800 hover:bg-orange-50 font-bold text-base px-8 min-h-[44px] transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg">
               {ctaButton} <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </Link>
+        </section>
+
+        <section className="bg-card rounded-2xl p-8 border border-border" aria-labelledby="convite-prestador">
+          <h2 id="convite-prestador" className="text-2xl font-bold text-foreground mb-3">{`Você é ${rotulo} em ${locationLabel}?`}</h2>
+          <p className="text-muted-foreground text-base leading-relaxed mb-5">
+            {`Estamos montando a rede de ${rotulo} em ${locationLabel}. Cadastre-se e receba pedidos de clientes da região. O cliente contrata de graça. ${OFERTA_PRESTADOR}`}
+          </p>
+          <Link to={createPageUrl('SejaPrestador')} className="block sm:inline-block w-full sm:w-auto">
+            <Button className="w-full sm:w-auto bg-linear-to-r from-orange-600 to-orange-700 text-white font-bold px-8 min-h-[44px]">
+              Quero me cadastrar como prestador <ArrowRight className="w-5 h-5 ml-2" />
             </Button>
           </Link>
         </section>

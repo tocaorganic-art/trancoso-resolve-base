@@ -224,6 +224,18 @@
       "destination": "/servicos/dj-trancoso.html"
     },
     {
+      "source": "/servicos/dj-caraiva",
+      "destination": "/servicos/dj-caraiva.html"
+    },
+    {
+      "source": "/servicos/dj-arraial-dajuda",
+      "destination": "/servicos/dj-arraial-dajuda.html"
+    },
+    {
+      "source": "/servicos/dj-porto-seguro",
+      "destination": "/servicos/dj-porto-seguro.html"
+    },
+    {
       "source": "/servicos/quadrado-trancoso",
       "destination": "/servicos/quadrado-trancoso.html"
     },

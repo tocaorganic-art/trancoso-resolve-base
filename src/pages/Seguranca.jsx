@@ -74,7 +74,7 @@ function TwoFAPanel({ user }) {
     <Card>
       <CardHeader className="pb-3">
         <CardTitle className="text-lg flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-amber-600" />
+          <ShieldCheck className="w-5 h-5 text-amber-800" />
           Autenticação em dois fatores (2FA)
         </CardTitle>
       </CardHeader>
@@ -163,7 +163,7 @@ function DangerZonePanel({ user }) {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-slate-600 font-medium">Excluir minha conta</p>
-              <p className="text-xs text-slate-400">Esta ação é irreversível. Todos os seus dados serão removidos.</p>
+              <p className="text-xs text-slate-700">Esta ação é irreversível. Todos os seus dados serão removidos.</p>
             </div>
             <Button variant="destructive" onClick={() => setStep(1)}>Excluir conta</Button>
           </div>
@@ -222,7 +222,7 @@ const SecurityFeature = ({ icon, title, description, index = 0 }) => (
         whileInView={{ scale: 1 }}
         viewport={{ once: true }}
         transition={{ type: 'spring', stiffness: 200, damping: 14, delay: index * 0.07 + 0.1 }}
-        className="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4"
+        className="w-16 h-16 bg-amber-100 text-amber-800 rounded-full flex items-center justify-center mx-auto mb-4"
       >
         {icon}
       </motion.div>
@@ -244,10 +244,10 @@ export default function SegurancaPage() {
   const isPrestador = user?.user_type === 'prestador';
 
   useEffect(() => {
-    document.title = "Segurança em Trancoso Resolve | Prestadores Verificados e Proteção de Dados";
+    document.title = "Segurança em Trancoso Resolve | Prestadores da nossa rede e Proteção de Dados";
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = "Todos os prestadores do Trancoso Resolve passam por verificação de identidade e consulta de antecedentes criminais. Sua segurança é nossa prioridade.";
+    meta.content = "Profissionais da nossa rede, com disponibilidade confirmada por data e proteção de dados conforme a LGPD.";
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -263,7 +263,7 @@ export default function SegurancaPage() {
       "@context": "https://schema.org",
       "@type": "WebPage",
       "name": "Segurança: Trancoso Resolve",
-      "description": "Saiba como garantimos a segurança de clientes e prestadores em Trancoso.",
+      "description": "Saiba como cuidamos da segurança de clientes e prestadores em Trancoso.",
       "url": `${window.location.origin}/Seguranca`,
     });
     document.head.appendChild(schema);
@@ -278,7 +278,7 @@ export default function SegurancaPage() {
         {isPrestador && (
           <div className="max-w-2xl mx-auto mb-16 space-y-6">
             <div className="flex items-center gap-3 mb-2">
-              <KeyRound className="w-6 h-6 text-amber-700" />
+              <KeyRound className="w-6 h-6 text-amber-900" />
               <h2 className="text-2xl font-bold text-slate-900">Configurações de segurança da conta</h2>
             </div>
 
@@ -298,32 +298,32 @@ export default function SegurancaPage() {
             animate={{ scale: 1 }}
             transition={{ type: 'spring', stiffness: 200, damping: 14 }}
           >
-            <ShieldCheck className="w-16 h-16 mx-auto text-amber-600 mb-4" />
+            <ShieldCheck className="w-16 h-16 mx-auto text-amber-800 mb-4" />
           </motion.div>
           <h1 className="text-4xl font-extrabold text-slate-900 mb-4">Sua Segurança é Nossa Prioridade</h1>
           <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-            Construímos uma comunidade de confiança em Trancoso. Veja as medidas que tomamos para garantir uma experiência segura para todos.
+            Construímos uma comunidade de confiança em Trancoso. Veja as medidas que tomamos para uma experiência mais segura para todos.
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <SecurityFeature index={0} icon={<UserCheck className="w-8 h-8" />} title="Identidade Verificada"
-            description="Todos os prestadores passam por análise de documentos e verificação de identidade antes de aparecerem na plataforma." />
-          <SecurityFeature index={1} icon={<ShieldCheck className="w-8 h-8" />} title="Antecedentes Criminais"
-            description="Consultamos antecedentes criminais de cada prestador com autorização expressa (LGPD), garantindo uma comunidade mais segura." />
-          <SecurityFeature index={2} icon={<Star className="w-8 h-8" />} title="Avaliações Reais"
-            description="Após cada serviço, clientes avaliam os prestadores. Feedbacks reais para você escolher com confiança." />
+          <SecurityFeature index={0} icon={<UserCheck className="w-8 h-8" />} title="Perfil na nossa rede"
+            description="Prestadores apresentam serviços, fotos, região de atendimento e avaliações no perfil." />
+          <SecurityFeature index={1} icon={<ShieldCheck className="w-8 h-8" />} title="Disponibilidade por data"
+            description="A disponibilidade do profissional é confirmada para a data do pedido antes da proposta." />
+          <SecurityFeature index={2} icon={<Star className="w-8 h-8" />} title="Avaliações de clientes"
+            description="Após cada serviço, clientes avaliam os prestadores. Avaliações registradas após serviços, quando houver." />
           <SecurityFeature index={3} icon={<Lock className="w-8 h-8" />} title="Proteção de Dados"
-            description="Seus dados são protegidos conforme a LGPD. Nunca vendemos ou compartilhamos seus dados com terceiros." />
+            description="Seus dados são protegidos conforme a LGPD. Não vendemos dados pessoais. Compartilhamentos ocorrem somente quando necessários para operar a conta, o pedido ou cumprir obrigação legal, conforme a Política de Privacidade." />
         </div>
 
         <div className="mt-12 bg-linear-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-8">
-          <h2 className="text-xl font-bold text-center text-green-900 mb-6">O que significa o Selo Verificado?</h2>
+          <h2 className="text-xl font-bold text-center text-green-900 mb-6">Como funciona a nossa rede?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { title: "Documento Confirmado", desc: "RG ou CPF conferido e autêntico." },
-              { title: "Sem Antecedentes", desc: "Consulta de antecedentes limpa." },
-              { title: "Aprovado pela Equipe", desc: "Análise manual pela equipe Trancoso Resolve." },
+              { title: "Perfil apresentado", desc: "Serviços, fotos e região informados pelo prestador." },
+              { title: "Data confirmada", desc: "Disponibilidade confirmada para a data pedida." },
+              { title: "Pagamento combinado", desc: "Valor e forma de pagamento combinados antes do serviço." },
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -354,27 +354,27 @@ export default function SegurancaPage() {
             </div>
             <div>
               <h4 className="font-semibold text-lg text-slate-800">Resolução de Disputas</h4>
-              <p>Incentivamos a comunicação aberta para resolver qualquer problema. Nossa equipe de suporte está disponível para mediar a situação.</p>
+              <p>Incentivamos a comunicação aberta para resolver qualquer problema. O suporte pode registrar a ocorrência e orientar os canais de contato, sem prometer mediação ou resultado.</p>
             </div>
             <div>
               <h4 className="font-semibold text-lg text-slate-800">Dicas para uma Boa Experiência</h4>
               <p><strong>Para Clientes:</strong> Seja claro sobre suas necessidades ao solicitar um serviço.<br />
-                <strong>Para Prestadores:</strong> Mantenha seu perfil e agenda atualizados. Seja pontual e profissional para garantir boas avaliações.</p>
+                <strong>Para Prestadores:</strong> Mantenha seu perfil e agenda atualizados. Seja pontual e profissional para construir boas avaliações.</p>
             </div>
           </CardContent>
         </Card>
 
         <div className="container mx-auto px-4 mt-12">
           <div className="bg-white rounded-2xl p-6 shadow-xs border">
-            <h2 className="text-lg font-bold text-slate-900 mb-3">Profissionais Verificados por Categoria</h2>
-            <p className="text-sm text-slate-600 mb-4">Todos os prestadores abaixo passaram pela nossa verificação de antecedentes:</p>
+            <h2 className="text-lg font-bold text-slate-900 mb-3">Profissionais da nossa rede por Categoria</h2>
+            <p className="text-sm text-slate-600 mb-4">Categorias atendidas por profissionais da nossa rede, conforme disponibilidade por data:</p>
             <div className="flex flex-wrap gap-2 mb-4">
               {[
-                { slug: 'limpeza-trancoso', label: 'Diarista verificada' },
-                { slug: 'eletricista-trancoso', label: 'Eletricista verificado' },
-                { slug: 'encanador-trancoso', label: 'Encanador verificado' },
-                { slug: 'jardinagem-trancoso', label: 'Jardineiro verificado' },
-                { slug: 'cozinheiro-trancoso', label: 'Cozinheiro verificado' },
+                { slug: 'limpeza-trancoso', label: 'Diarista da nossa rede' },
+                { slug: 'eletricista-trancoso', label: 'Eletricista da nossa rede' },
+                { slug: 'encanador-trancoso', label: 'Encanador da nossa rede' },
+                { slug: 'jardinagem-trancoso', label: 'Jardineiro da nossa rede' },
+                { slug: 'cozinheiro-trancoso', label: 'Cozinheiro da nossa rede' },
               ].map((item, i) => (
                 <motion.div
                   key={item.slug}
@@ -391,23 +391,23 @@ export default function SegurancaPage() {
                 </motion.div>
               ))}
             </div>
-            <Link to={createPageUrl("ServicosCategoria")} className="text-sm text-amber-700 hover:underline font-medium">
-              Ver todos os profissionais verificados →
+            <Link to={createPageUrl("ServicosCategoria")} className="text-sm text-amber-900 hover:underline font-medium">
+              Ver todos os profissionais da nossa rede →
             </Link>
           </div>
         </div>
 
         <div className="container mx-auto px-4 mt-16 mb-8 text-center">
           <h2 className="text-2xl font-bold text-slate-900 mb-3">Contrate com Confiança em Trancoso</h2>
-          <p className="text-slate-600 mb-6 max-w-lg mx-auto">Todos os profissionais listados passaram por verificação. Você tem a segurança que merece.</p>
+          <p className="text-slate-600 mb-6 max-w-lg mx-auto">Profissionais da nossa rede, com disponibilidade confirmada por data.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to={createPageUrl("ServicosCategoria")}>
               <Button size="lg" className="bg-linear-to-r from-amber-600 to-amber-500 hover:from-amber-700 hover:to-amber-600 font-bold w-full sm:w-auto">
-                Ver Profissionais Verificados
+                Ver Profissionais da nossa rede
               </Button>
             </Link>
             <Link to={createPageUrl("SejaPrestador")}>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto border-amber-300 text-amber-700 hover:bg-amber-50">
+              <Button size="lg" variant="outline" className="w-full sm:w-auto border-amber-700 text-amber-900 hover:bg-amber-50">
                 Seja um Prestador
               </Button>
             </Link>

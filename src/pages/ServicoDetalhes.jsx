@@ -55,7 +55,7 @@ export default function ServicoDetalhesPage() {
     // Meta description
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = `${service.title} com ${provider?.full_name || 'profissional verificado'}. R$ ${service.price.toFixed(2)} por ${service.price_unit}. Avaliações reais, agendamento seguro em Trancoso.`;
+    meta.content = `${service.title} com ${provider?.full_name || 'profissional da nossa rede'}. R$ ${service.price.toFixed(2)} por ${service.price_unit}. Avaliações de clientes, agendamento seguro em Trancoso.`;
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -73,11 +73,11 @@ export default function ServicoDetalhesPage() {
 
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
-    ogDesc.content = `${service.title} com ${provider?.full_name || 'profissional verificado'} em Trancoso.`;
+    ogDesc.content = `${service.title} com ${provider?.full_name || 'profissional da nossa rede'} em Trancoso.`;
 
     let ogImage = document.querySelector('meta[property="og:image"]');
     if (!ogImage) { ogImage = document.createElement('meta'); ogImage.setAttribute('property', 'og:image'); document.head.appendChild(ogImage); }
-    ogImage.content = service.images?.[0] || 'https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png';
+    ogImage.content = service.images?.[0] || 'https://www.trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png';
 
     // Schema markup
     const schemaId = `schema-servico-${serviceId}`;
@@ -86,6 +86,26 @@ export default function ServicoDetalhesPage() {
     const schema = document.createElement('script');
     schema.id = schemaId;
     schema.type = 'application/ld+json';
+    const providerSchema = {
+      "@type": "Person",
+      "name": provider?.full_name || "Profissional"
+    };
+    if (provider?.photo_url) providerSchema.image = provider.photo_url;
+    const ratingValue = Number(provider?.rating);
+    const reviewCount = Number(provider?.total_reviews);
+    if (Number.isFinite(ratingValue) && ratingValue >= 1 && ratingValue <= 5 && Number.isFinite(reviewCount) && reviewCount > 0) {
+      // O Google não aceita avaliação em "Person": com nota real, o prestador é um negócio local.
+      providerSchema["@type"] = "LocalBusiness";
+      providerSchema.address = { "@type": "PostalAddress", "addressLocality": provider?.location?.city || "Trancoso", "addressRegion": "BA", "addressCountry": "BR" };
+      providerSchema.aggregateRating = {
+        "@type": "AggregateRating",
+        "itemReviewed": { "@type": "LocalBusiness", "name": providerSchema.name },
+        "ratingValue": ratingValue,
+        "reviewCount": reviewCount,
+        "bestRating": 5,
+        "worstRating": 1
+      };
+    }
     schema.text = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -94,22 +114,11 @@ export default function ServicoDetalhesPage() {
           "name": service.title,
           "description": service.description,
           "serviceType": service.category,
-          "provider": {
-            "@type": "Person",
-            "name": provider?.full_name || "Profissional",
-            "image": provider?.photo_url,
-            "rating": {
-              "@type": "AggregateRating",
-              "ratingValue": provider?.rating || 0,
-              "reviewCount": provider?.total_reviews || 0,
-              "bestRating": 5
-            }
-          },
+          "provider": providerSchema,
           "areaServed": {
             "@type": "Place",
             "name": "Trancoso, BA"
           },
-          "priceRange": "$",
           "offers": {
             "@type": "Offer",
             "price": service.price,
@@ -179,7 +188,13 @@ export default function ServicoDetalhesPage() {
           src={imageSrc}
           alt={`Imagem de capa do serviço: ${service.title}`}
           className="absolute inset-0 w-full h-full object-cover opacity-30"
-          onError={e => { e.target.style.display = 'none'; }}
+          onError={e => {
+            if (!e.currentTarget.src.endsWith('/brand/tr-og-link-1200x630.png')) {
+              e.currentTarget.src = '/brand/tr-og-link-1200x630.png';
+            } else {
+              e.currentTarget.style.display = 'none';
+            }
+          }}
         />
         <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
       </motion.div>

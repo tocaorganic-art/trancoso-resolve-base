@@ -4,24 +4,24 @@ export default function PiscineiroArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Piscineiro em Arraial d'Ajuda | Tratamento e Manutenção | Trancoso Resolve"
-      metaDescription="Piscineiro verificado em Arraial d'Ajuda, BA. Tratamento, limpeza e manutenção de piscinas para pousadas e residências. Orçamento grátis!"
+      metaDescription="Piscineiro da nossa rede em Arraial d'Ajuda, BA. Tratamento, limpeza e manutenção de piscinas para pousadas e residências. Orçamento grátis!"
       keywords="piscineiro Arraial d'Ajuda, limpeza piscina Arraial d'Ajuda, manutenção piscina Arraial Ajuda BA, tratamento piscina Arraial d'Ajuda"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/piscineiro-arraial-dajuda"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-arraial-dajuda"
       schemaData={{
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: "Piscineiro em Arraial d'Ajuda",
-        description: "Piscineiros verificados em Arraial d'Ajuda, BA. Tratamento, limpeza e manutenção de piscinas para pousadas e residências de temporada.",
+        description: "Piscineiros da nossa rede em Arraial d'Ajuda, BA. Tratamento, limpeza e manutenção de piscinas para pousadas e residências de temporada.",
         serviceType: 'Piscineiro',
-        provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://trancosoresolve.com.br' },
+        provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://www.trancosoresolve.com.br' },
         areaServed: { '@type': 'City', name: "Arraial d'Ajuda, BA" },
         geo: { '@type': 'GeoCoordinates', latitude: -16.5344, longitude: -39.0667 },
-        url: 'https://trancosoresolve.com.br/servicos/piscineiro-arraial-dajuda',
+        url: 'https://www.trancosoresolve.com.br/servicos/piscineiro-arraial-dajuda',
       }}
       faqData={[
         {
           question: "Quanto custa manutenção de piscina em Arraial d'Ajuda?",
-          answer: "O valor típico para manutenção semanal de piscina em Arraial d'Ajuda fica entre R$ 150 e R$ 350 por visita, dependendo do tamanho e condição da piscina. Via Trancoso Resolve você recebe orçamentos de piscineiros verificados.",
+          answer: "O valor típico para manutenção semanal de piscina em Arraial d'Ajuda fica entre R$ 150 e R$ 350 por visita, dependendo do tamanho e condição da piscina. Via Trancoso Resolve você recebe orçamentos de piscineiros da nossa rede.",
         },
         {
           question: "Piscineiro em Arraial d'Ajuda atende imóveis de temporada?",
@@ -32,8 +32,8 @@ export default function PiscineiroArraialDajuda() {
           answer: "No clima úmido e quente de Arraial d'Ajuda, recomenda-se manutenção semanal. Em períodos de baixa ocupação ou menor uso, uma visita quinzenal pode ser suficiente.",
         },
       ]}
-      h1="Piscineiro em Arraial d'Ajuda: Manutenção e Tratamento Verificado"
-      intro="O clima quente e úmido de Arraial d'Ajuda exige atenção constante com a qualidade da água da piscina. Na Trancoso Resolve você encontra piscineiros verificados que conhecem as especificidades do tratamento em região litorânea, algicidas, equilíbrio de pH e produtos adequados para o clima baiano."
+      h1="Piscineiro em Arraial d'Ajuda: Manutenção e Tratamento da nossa rede"
+      intro="O clima quente e úmido de Arraial d'Ajuda exige atenção constante com a qualidade da água da piscina. Na Trancoso Resolve você encontra piscineiros da nossa rede que conhecem as especificidades do tratamento em região litorânea, algicidas, equilíbrio de pH e produtos adequados para o clima baiano."
       servicesTitle="Serviços de piscineiro em Arraial d'Ajuda"
       services={[
         'Limpeza e tratamento semanal ou quinzenal de piscinas',
@@ -46,7 +46,7 @@ export default function PiscineiroArraialDajuda() {
       ]}
       howTitle="Por que contratar piscineiro pela Trancoso Resolve em Arraial d'Ajuda?"
       howText="Em Arraial d'Ajuda, onde muitos proprietários moram fora e alugam por temporada, um piscineiro confiável é essencial para manter a piscina em boas condições o ano todo. Todos os profissionais da plataforma passam por verificação e têm avaliações públicas, você acompanha o serviço mesmo à distância."
-      cta="Descreva sua piscina e frequência desejada em Arraial d'Ajuda e receba contato de piscineiros verificados."
+      cta="Descreva sua piscina e frequência desejada em Arraial d'Ajuda e receba contato de piscineiros da nossa rede."
       ctaButton="Contratar piscineiro em Arraial d'Ajuda"
       category="Piscineiro"
       serviceLabel="piscineiros"

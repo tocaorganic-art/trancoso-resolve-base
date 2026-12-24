@@ -6,13 +6,13 @@ export default function PiscineiroTrancoso() {
       title="Piscineiro em Trancoso | Manutenção e Tratamento de Piscinas em Villas e Pousadas de Luxo"
       metaDescription="Piscineiro especializado em Trancoso para manutenção, limpeza e tratamento de piscinas em villas e pousadas de alto padrão. Contrate pela Trancoso Resolve."
       keywords="piscineiro Trancoso, piscineiro Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, piscina Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/piscineiro-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Piscineiro Trancoso",
-        "description": "Piscineiros verificados em Trancoso, BA. Manutenção e tratamento de piscinas em villas e pousadas de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "description": "Piscineiros da nossa rede em Trancoso, BA. Manutenção e tratamento de piscinas em villas e pousadas de alto padrão.",
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
@@ -30,7 +30,7 @@ export default function PiscineiroTrancoso() {
       ]}
       howTitle="Piscineiros que entendem o ritmo de Trancoso"
       howText="Manter uma piscina em Trancoso não é como em qualquer outra cidade. A maresia, o calor intenso, a sazonalidade e a demanda de temporada criam desafios únicos. Os piscineiros da plataforma têm experiência acumulada em villas e pousadas da região, atendem com pontualidade e relatam o estado da piscina após cada visita, para que você tenha controle total mesmo quando não está presente."
-      cta="Descreva sua piscina e a frequência de manutenção necessária. Receba contato de piscineiros verificados e experientes em Trancoso."
+      cta="Descreva sua piscina e a frequência de manutenção necessária. Receba contato de piscineiros da nossa rede e experientes em Trancoso."
       ctaButton="Contratar piscineiro em Trancoso"
       category="Outro"
       serviceLabel="piscineiros"

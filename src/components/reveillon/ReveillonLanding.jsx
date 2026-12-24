@@ -34,11 +34,13 @@ export default function ReveillonLanding({ siteName, utmSource, theme }) {
   const ativo = reveillonAtivo();
   const naRota = pathname === REVEILLON_PATH;
   const ehRobo = typeof navigator !== "undefined" && ROBO.test(navigator.userAgent || "");
-  const mostrar = ativo && (naRota || (pathname === "/" && !fechado && !ehRobo));
+  const mostrar = ativo && naRota && !ehRobo; // nunca tapa a home: só na rota do Réveillon
 
   // Depois do Réveillon, o endereço da categoria volta para a home
+  // O parametro entrar=resolve evita loop com o redirect temporario de "/"
+  // para "https://trancosoeventos.com.br/" no vercel.json. Remover junto na reversao.
   useEffect(() => {
-    if (naRota && !ativo) navigate("/", { replace: true });
+    if (naRota && !ativo) navigate("/?entrar=resolve", { replace: true });
   }, [naRota, ativo, navigate]);
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function ReveillonLanding({ siteName, utmSource, theme }) {
       // modo privado: a landing volta a aparecer na próxima visita à home
     }
     setFechado(true);
-    if (naRota) navigate("/");
+    if (naRota) navigate("/?entrar=resolve");
   };
 
   const src = `${LANDING_URL}?utm_source=${encodeURIComponent(utmSource)}&utm_medium=site&utm_campaign=reveillon-trancoso-2027`;

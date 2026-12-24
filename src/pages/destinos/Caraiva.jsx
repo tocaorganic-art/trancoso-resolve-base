@@ -21,16 +21,16 @@ const servicos = [
 
 export default function DestinoCaraiva() {
   useDestinationSeo({
-    title: "Caraíva Bahia | Serviços e Profissionais Verificados | Trancoso Resolve",
-    description: "Encontre profissionais verificados em Caraíva, BA: diaristas, eletricistas, piscineiros, cozinheiros e jardineiros. Atendimento na vila sem carros mais charmosa da Bahia.",
-    canonical: "https://trancosoresolve.com.br/caraiva",
+    title: "Caraíva Bahia | Serviços e Profissionais da nossa rede | Trancoso Resolve",
+    description: "Encontre profissionais da nossa rede em Caraíva, BA: diaristas, eletricistas, piscineiros, cozinheiros e jardineiros. Atendimento na vila sem carros mais charmosa da Bahia.",
+    canonical: "https://www.trancosoresolve.com.br/caraiva",
     schemaId: "schema-destino-caraiva",
     schema: {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Trancoso Resolve: Serviços em Caraíva",
-      "description": "Marketplace de serviços locais em Caraíva, Bahia. Profissionais verificados para a vila sem carros mais charmosa do Brasil.",
-      "url": "https://trancosoresolve.com.br/caraiva",
+      "description": "Marketplace de serviços locais em Caraíva, Bahia. Profissionais da nossa rede para a vila sem carros mais charmosa do Brasil.",
+      "url": "https://www.trancosoresolve.com.br/caraiva",
       "address": { "@type": "PostalAddress", "addressLocality": "Caraíva", "addressRegion": "BA", "addressCountry": "BR" },
       "geo": { "@type": "GeoCoordinates", "latitude": -16.7667, "longitude": -39.2167 },
       "areaServed": { "@type": "Place", "name": "Caraíva, Bahia, Brasil" }
@@ -46,7 +46,7 @@ export default function DestinoCaraiva() {
             <MapPin className="w-4 h-4" /> Caraíva, Bahia
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-            Serviços Verificados<br />em <span className="text-orange-400">Caraíva</span>
+            Serviços da nossa rede<br />em <span className="text-orange-400">Caraíva</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
             A autenticidade e o sossego de uma vila sem carros, com praias paradisíacas, e profissionais de confiança para cuidar do seu espaço.
@@ -79,7 +79,7 @@ export default function DestinoCaraiva() {
               </p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { icon: Star, label: 'Profissionais verificados' },
+                  { icon: Star, label: 'Profissionais da nossa rede' },
                   { icon: Leaf, label: 'Respeito ao ambiente' },
                   { icon: Heart, label: 'Especialistas locais' },
                 ].map(({ icon: Icon, label }) => (

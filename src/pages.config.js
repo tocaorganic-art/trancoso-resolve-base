@@ -10,7 +10,7 @@ const Planos = lazy(() => import('./pages/Planos'));
 const AdminAssinaturas = lazy(() => import('./pages/AdminAssinaturas'));
 const ServicosCategoria = lazy(() => import('./pages/ServicosCategoria'));
 const PrestadorPerfil = lazy(() => import('./pages/PrestadorPerfil'));
-const CadastroTipo = lazy(() => import('./pages/CadastroTipo'));
+const CadastroNovo = lazy(() => import('./pages/CadastroNovo'));
 const MeuPerfilPrestador = lazy(() => import('./pages/MeuPerfilPrestador'));
 const MinhaAgenda = lazy(() => import('./pages/MinhaAgenda'));
 const MeusPedidos = lazy(() => import('./pages/MeusPedidos'));
@@ -44,7 +44,7 @@ export const PAGES = {
     "AdminAssinaturas": AdminAssinaturas,
     "ServicosCategoria": ServicosCategoria,
     "PrestadorPerfil": PrestadorPerfil,
-    "CadastroTipo": CadastroTipo,
+    "CadastroNovo": CadastroNovo,
     "MeuPerfilPrestador": MeuPerfilPrestador,
     "MinhaAgenda": MinhaAgenda,
     "MeusPedidos": MeusPedidos,

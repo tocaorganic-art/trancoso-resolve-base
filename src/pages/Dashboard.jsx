@@ -192,7 +192,7 @@ function DashboardContent() {
         </div>
       )}
 
-      {/* Bloco de status de verificação de antecedentes */}
+      {/* Bloco de status de confirmação de disponibilidade */}
       {providerProfile && (
         <div className="mb-6">
           <VerificacaoStatusBlock status={providerProfile.status_verificacao || 'pendente'} />

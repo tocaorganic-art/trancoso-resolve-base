@@ -38,14 +38,13 @@ export default function ProviderCard({ provider }) {
     <div className="rounded-2xl overflow-hidden bg-[#1a1a2e] shadow-lg flex flex-col h-full border border-white/5">
         {/* 1) IMAGEM DE CAPA no topo - altura fixa, sem sobreposição */}
         <div className="h-28 w-full bg-linear-to-br from-[#c2410c] to-[#9a3412] relative shrink-0">
-            {provider.cover_photo_url && provider.cover_photo_url.trim() ? (
-                <LazyImage
-                    src={provider.cover_photo_url}
-                    alt={`Foto de capa de ${provider.full_name}`}
-                    className="w-full h-full object-cover"
-                    hideErrorIcon={true}
-                />
-            ) : null}
+            <LazyImage
+                src={provider.cover_photo_url?.trim() || undefined}
+                fallbackSrc="/brand/tr-og-link-1200x630.png"
+                alt={provider.cover_photo_url?.trim() ? `Foto de capa de ${provider.full_name}` : "Trancoso Resolve"}
+                className="w-full h-full object-cover"
+                hideErrorIcon={true}
+            />
         </div>
 
         {/* 2-7) CORPO DO CARD - todo conteúdo ABAIXO da capa, com padding adequado */}
@@ -78,7 +77,7 @@ export default function ProviderCard({ provider }) {
                             {provider.full_name}
                         </span>
                         {provider.verified && (
-                            <span className="text-orange-500 text-sm" title="Verificado" aria-label="Profissional verificado">✔</span>
+                            <span className="text-orange-500 text-sm" title="da nossa rede" aria-label="Profissional da nossa rede">✔</span>
                         )}
                     </div>
                     {/* Selo Fundador — exibido apenas quando confirmado pelo servidor */}

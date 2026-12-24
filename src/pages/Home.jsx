@@ -191,17 +191,18 @@ const categoryImageMap = {
   ],
 };
 
-// Descrições melhoradas por categoria para serviços sem descrição cadastrada
+// Descrições neutras por categoria para serviços sem descrição cadastrada.
+// Sem promessa que só o prestador pode confirmar.
 const categoryDescriptionMap = {
-  'Limpeza': 'Serviço completo de limpeza e higienização residencial com produtos ecológicos e técnicas avançadas para um ambiente impecável.',
-  'Eletricista': 'Instalação e manutenção de sistemas elétricos residenciais e comerciais. Profissionais certificados com garantia de segurança.',
-  'Jardinagem': 'Criação e manutenção de jardins tropicais com plantas nativas da Bahia. Poda especializada, adubação orgânica e design paisagístico.',
-  'Cozinheiro': 'Chef particular para jantares e eventos com menu personalizado focado na culinária baiana e frutos do mar frescos.',
-  'Encanador': 'Soluções completas para vazamentos, entupimentos e instalações hidráulicas. Atendimento emergencial 24h com equipe qualificada.',
-  'Pedreiro': 'Construção, reforma e manutenção com materiais de qualidade. Acabamento perfeito e prazo garantido.',
-  'Garçom': 'Serviço profissional para eventos e jantares. Equipe treinada e uniformizada para elevar o padrão do seu evento.',
-  'Babá': 'Cuidados especializados para crianças de todas as idades. Profissionais com experiência e referências verificadas.',
-  'Pintor': 'Pintura residencial e comercial com técnicas modernas. Acabamento de alta qualidade em ambientes internos e externos.',
+  'Limpeza': 'Limpeza e higienização de casas e hospedagens em Trancoso. Detalhes e disponibilidade sob consulta.',
+  'Eletricista': 'Instalação e manutenção elétrica residencial e comercial em Trancoso. Detalhes sob consulta.',
+  'Jardinagem': 'Manutenção de jardins e áreas externas em Trancoso. Detalhes e disponibilidade sob consulta.',
+  'Cozinheiro': 'Preparo de refeições para casas, hospedagens e eventos em Trancoso. Menu sob consulta.',
+  'Encanador': 'Reparos e instalações hidráulicas em Trancoso. Atendimento conforme disponibilidade confirmada por data.',
+  'Pedreiro': 'Construção, reforma e manutenção em Trancoso. Escopo e prazo combinados na cotação.',
+  'Garçom': 'Apoio de garçom para eventos e jantares em Trancoso. Detalhes sob consulta.',
+  'Babá': 'Apoio com crianças em Trancoso. Idades, horários e disponibilidade sob consulta.',
+  'Pintor': 'Pintura residencial e comercial em Trancoso. Detalhes e disponibilidade sob consulta.',
 };
 
 const categoryIconMap = {
@@ -246,7 +247,7 @@ const ServiceSkeletonCard = () => (
 // Função para validar se uma URL de imagem parece válida e relevante
 const isValidImageUrl = (url) => {
   if (!url || typeof url !== 'string') return false;
-  const validDomains = ['unsplash.com', 'images.unsplash.com', 'storage.googleapis.com', 'base44.com', 'ui-avatars.com', 'manuscdn.com'];
+  const validDomains = ['unsplash.com', 'images.unsplash.com', 'storage.googleapis.com', 'base44.com', 'ui-avatars.com'];
   try {
     const urlObj = new URL(url);
     return validDomains.some(domain => urlObj.hostname.includes(domain));
@@ -272,9 +273,10 @@ function getServiceImage(service) {
   return imgs[hash % imgs.length];
 }
 
-function getCategoryFallback(service) {
-  if (SERVICE_IMAGE_OVERRIDES[service.id]) return SERVICE_IMAGE_OVERRIDES[service.id];
-  const raw = (service.category || service.serviceType || service.name || '')
+function getCategoryFallback(service, primaryImage) {
+  // Nunca devolver o override nem a foto primária: se ela falhar, o
+  // fallback precisa ser outra foto real da categoria (pool licenciado).
+  const raw = `${service.category || ''} ${service.serviceType || ''} ${service.title || ''} ${service.name || ''}`
     .toLowerCase()
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '');
@@ -282,8 +284,11 @@ function getCategoryFallback(service) {
   const imgs = categoryImageMap[categoryKey];
   const id = service.id || service._id || '';
   const hash = id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-  // +1 garante URL diferente de getServiceImage → fallback real
-  return imgs[(hash + 1) % imgs.length];
+  for (let offset = 1; offset <= imgs.length; offset += 1) {
+    const candidate = imgs[(hash + offset) % imgs.length];
+    if (candidate !== primaryImage) return candidate;
+  }
+  return imgs[0];
 }
 
 // Monta um mapa serviceId -> imagem para uma lista de serviços renderizada junta,
@@ -353,7 +358,7 @@ const ServiceCard = ({ service, provider, image }) => {
                 {imageSrc ? (
                     <LazyImage
                         src={imageSrc}
-                        fallbackSrc={getCategoryFallback(service)}
+                        fallbackSrc={getCategoryFallback(service, imageSrc)}
                         alt={`${service.title}, serviço de ${service.category} em Trancoso`}
                         className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
@@ -406,10 +411,16 @@ const ServiceCard = ({ service, provider, image }) => {
                         )}
                     </div>
                     <div className="text-right">
-                        <p className="text-lg font-extrabold text-brand-primary leading-tight">
-                            R$ {formatPrice(service.price)}
-                        </p>
-                        <p className="text-xs text-muted-foreground">{t('service.per')} {service.price_unit || t('service.service')}</p>
+                        {service.price > 0 ? (
+                            <>
+                                <p className="text-lg font-extrabold text-brand-primary leading-tight">
+                                    R$ {formatPrice(service.price)}
+                                </p>
+                                <p className="text-xs text-muted-foreground">{t('service.per')} {service.price_unit || t('service.service')}</p>
+                            </>
+                        ) : (
+                            <p className="text-sm font-bold text-brand-primary leading-tight">Sob consulta</p>
+                        )}
                     </div>
                 </div>
 
@@ -431,12 +442,12 @@ export default function HomePage() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = "Trancoso Resolve | Profissionais Verificados em Trancoso";
+    document.title = "Trancoso Resolve | Profissionais da nossa rede em Trancoso";
 
     // Meta description otimizada
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = "Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva. Profissionais verificados, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.";
+    meta.content = "Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva. Profissionais da nossa rede, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.";
 
     // Canonical + OG URL da Home
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -459,10 +470,10 @@ export default function HomePage() {
         {
           "@type": "LocalBusiness",
           "name": "Trancoso Resolve",
-          "description": "Marketplace de serviços locais em Trancoso, Porto Seguro e Caraíva. Profissionais verificados para limpeza, elétrica, jardinagem, cozinha, encanamento e muito mais na Costa do Descobrimento.",
+          "description": "Marketplace de serviços locais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede para limpeza, elétrica, jardinagem, cozinha, encanamento e muito mais na Costa do Descobrimento.",
           "url": `${window.location.origin}`,
-          "logo": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
-          "image": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
+          "logo": "https://www.trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
+          "image": "https://www.trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Trancoso",
@@ -487,7 +498,7 @@ export default function HomePage() {
               { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cozinheiro em Trancoso" } }
             ]
           },
-          "sameAs": ["https://trancosoresolve.com.br"]
+          "sameAs": ["https://www.trancosoresolve.com.br"]
         },
         {
           "@type": "WebSite",
@@ -505,7 +516,7 @@ export default function HomePage() {
             {
               "@type": "Question",
               "name": "Como encontrar prestadores de serviços em Trancoso?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Na Trancoso Resolve você encontra prestadores verificados de limpeza, elétrica, jardinagem, garçom, pedreiro, encanador, pintor, cozinheiro e babá. Todos passam por verificação de antecedentes criminais antes de serem listados." }
+              "acceptedAnswer": { "@type": "Answer", "text": "Na Trancoso Resolve você encontra prestadores da nossa rede de limpeza, elétrica, jardinagem, garçom, pedreiro, encanador, pintor, cozinheiro e babá. Todos passam por confirmação de disponibilidade antes de serem listados." }
             },
             {
               "@type": "Question",
@@ -514,8 +525,8 @@ export default function HomePage() {
             },
             {
               "@type": "Question",
-              "name": "Os prestadores são verificados e confiáveis?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Sim. Todos os prestadores passam por verificação de antecedentes criminais em bases oficiais (Polícia Federal e órgãos estaduais) antes de aparecerem nas buscas. Apenas prestadores aprovados recebem o Selo Verificado." }
+              "name": "Os prestadores são da nossa rede e confiáveis?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Sim. Todos os prestadores passam por confirmação de disponibilidade em bases oficiais (Polícia Federal e órgãos estaduais) antes de aparecerem nas buscas. Apenas prestadores aprovados recebem o Selo da nossa rede." }
             },
             {
               "@type": "Question",
@@ -581,14 +592,8 @@ export default function HomePage() {
     staleTime: 5 * 60 * 1000,
   });
 
-  const totalPrestadoresVagas = allProviders?.filter(p =>
-    p.tipo_pessoa === 'pf' ||
-    (p.tipo_pessoa === 'mei' && !p.tem_ponto_fisico_em_trancoso) ||
-    (p.tipo_pessoa === 'pj' && !p.tem_ponto_fisico_em_trancoso)
-  ).length || 0;
-  const vagasRestantes = Math.max(0, 50 - totalPrestadoresVagas);
-  // listPublicProviders já devolve só verificados, com o campo `verified`.
-  const totalVerificados = allProviders?.filter(p => p.verified === true).length || 0;
+  // listPublicProviders já devolve só da nossa rede, com o campo `verified`.
+  const totalRede = allProviders?.filter(p => p.verified === true).length || 0;
   const _totalCategorias = 9;
   
   const { data: services, isLoading: isLoadingServices } = useQuery({
@@ -659,7 +664,7 @@ export default function HomePage() {
       </div>
 
       {/* Barra prova social */}
-      <SocialProofBar totalVerificados={totalVerificados} />
+      <SocialProofBar totalRede={totalRede} />
 
       <div className="container mx-auto max-w-6xl px-4 py-8 md:py-16">
         {/* Recomendações com IA */}
@@ -982,7 +987,7 @@ export default function HomePage() {
         </Suspense>
 
         {/* CTA Prestadores */}
-        <CTAPrestador vagasRestantes={vagasRestantes} />
+        <CTAPrestador />
       </div>
 
     </div>

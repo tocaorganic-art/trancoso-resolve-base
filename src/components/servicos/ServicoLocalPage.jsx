@@ -49,7 +49,7 @@ export default function ServicoLocalPage({
       const cut = text.slice(0, 157);
       return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
     };
-    let seoDesc = metaDescription || `Encontre ${serviceLabel || category} verificado em ${locationLabel}. Profissionais avaliados, atendimento rápido e seguro.`;
+    let seoDesc = metaDescription || `Encontre ${serviceLabel || category} da nossa rede em ${locationLabel}. Profissionais avaliados, atendimento rápido e seguro.`;
     if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento grátis pela Trancoso Resolve.`;
     seoDesc = clampDesc(seoDesc);
     const label = serviceLabel || category || 'profissional';
@@ -107,15 +107,15 @@ export default function ServicoLocalPage({
     const faqs = faqData || [
       {
         question: `Quanto custa ${label} em ${locationLabel}?`,
-        answer: `O preço varia conforme o tamanho do projeto e a experiência do profissional. Via Trancoso Resolve, você recebe orçamentos de profissionais verificados em até 5 minutos.`,
+        answer: `O preço varia conforme o tamanho do projeto e a experiência do profissional. Via Trancoso Resolve, você recebe orçamentos de profissionais da nossa rede em até 5 minutos.`,
       },
       {
-        question: `Como contratar ${label} verificado em ${locationLabel}?`,
-        answer: `Acesse a Trancoso Resolve, descreva sua necessidade e nossa plataforma conecta você a profissionais qualificados com antecedentes checados e avaliações reais.`,
+        question: `Como contratar ${label} da nossa rede em ${locationLabel}?`,
+        answer: `Acesse a Trancoso Resolve, descreva sua necessidade e nossa plataforma conecta você a profissionais qualificados com disponibilidade confirmada e avaliações de clientes.`,
       },
       {
         question: `É seguro contratar via Trancoso Resolve?`,
-        answer: `Sim. Todos os profissionais passam por verificação de antecedentes, têm perfil avaliado e histórico visível. Atendimento rápido e sem compromisso.`,
+        answer: `Sim. Todos os profissionais passam por confirmação de disponibilidade, têm perfil avaliado e histórico visível. Atendimento rápido e sem compromisso.`,
       },
     ];
     const faqSchema = {
@@ -136,9 +136,9 @@ export default function ServicoLocalPage({
     document.head.appendChild(faqScript);
 
     const breadcrumbItems = [
-      { position: 1, name: 'Trancoso Resolve', item: 'https://trancosoresolve.com.br' },
-      { position: 2, name: 'Serviços', item: 'https://trancosoresolve.com.br/ServicosCategoria' },
-      { position: 3, name: h1 || title, item: canonicalUrl || 'https://trancosoresolve.com.br' },
+      { position: 1, name: 'Trancoso Resolve', item: 'https://www.trancosoresolve.com.br' },
+      { position: 2, name: 'Serviços', item: 'https://www.trancosoresolve.com.br/ServicosCategoria' },
+      { position: 3, name: h1 || title, item: canonicalUrl || 'https://www.trancosoresolve.com.br' },
     ];
     const breadcrumbSchema = {
       '@context': 'https://schema.org/',

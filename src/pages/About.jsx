@@ -10,7 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { base44 } from '@/api/base44Client';
 
-// Conta prestadores verificados via função pública sanitizada (sem ler ServiceProvider
+// Conta prestadores da nossa rede via função pública sanitizada (sem ler ServiceProvider
 // diretamente). Pagina até esgotar ou atingir o teto de segurança.
 async function countVerifiedProviders() {
   let total = 0;
@@ -107,8 +107,8 @@ function AudienceCard({ icon, title, desc, delay = 0 }) {
 }
 
 const pillars = [
-  { icon: <Shield className="w-6 h-6 text-orange-400" />, title: "Profissionais Verificados", desc: "Análise de antecedentes criminais, verificação de identidade e validação de dados: cada prestador aprovado passa por rigoroso processo antes de aparecer na plataforma." },
-  { icon: <Star className="w-6 h-6 text-amber-400" />, title: "Avaliações Transparentes", desc: "Clientes reais, avaliações reais. Nada de notas infladas: todo feedback é auditado para que você confie em quem contrata." },
+  { icon: <Shield className="w-6 h-6 text-orange-400" />, title: "Profissionais da nossa rede", desc: "Profissionais da nossa rede, com disponibilidade confirmada por data antes de cada proposta." },
+  { icon: <Star className="w-6 h-6 text-amber-400" />, title: "Avaliações Transparentes", desc: "Clientes reais, avaliações de clientes. Nada de notas infladas: o feedback ajuda você a escolher quem contratar." },
   { icon: <Bot className="w-6 h-6 text-blue-400" />, title: "TrIA | IA 24 horas", desc: "Nosso agente de inteligência artificial está disponível a qualquer momento para sugerir o profissional certo, responder dúvidas e agilizar seu pedido, tudo em português (e espanhol)." },
   { icon: <Camera className="w-6 h-6 text-violet-400" />, title: "Toca Vision | Criação Visual com IA", desc: "Prestadores têm acesso a um gerador de imagens exclusivo: crie posts, cardápios e materiais visuais de alto padrão em segundos, sem custo adicional." },
   { icon: <BarChart2 className="w-6 h-6 text-green-400" />, title: "Dashboard Financeiro Integrado", desc: "Controle de receitas, despesas, previsão de ganhos e relatórios: tudo dentro da plataforma. Sem planilhas, sem complicação." },
@@ -116,14 +116,14 @@ const pillars = [
 ];
 
 const audience = [
-  { icon: <MapPin className="w-7 h-7 text-white" />, title: "Moradores & Proprietários", desc: "Mantenha sua casa, pousada ou villa com os melhores profissionais locais, verificados, avaliados e sempre disponíveis quando você precisa." },
+  { icon: <MapPin className="w-7 h-7 text-white" />, title: "Moradores & Proprietários", desc: "Mantenha sua casa, pousada ou villa com os melhores profissionais locais, avaliados e com disponibilidade confirmada por data quando você precisa." },
   { icon: <Sparkles className="w-7 h-7 text-white" />, title: "Turistas & Visitantes", desc: "Chegou a Trancoso e precisa de um eletricista, diarista ou cozinheiro? Contrate com segurança em minutos, sem precisar de indicação." },
   { icon: <Heart className="w-7 h-7 text-white" />, title: "Prestadores de Serviço", desc: "Acesse uma audiência VIP, receba mais pedidos, organize seu negócio com IA e construa uma reputação digital sólida em Trancoso." },
 ];
 
 const checklist = [
-  'Verificação de antecedentes criminais em todos os prestadores',
-  'Avaliações auditadas e transparentes',
+  'Disponibilidade confirmada por data antes da proposta',
+  'Avaliações de clientes e portfólio de trabalhos',
   'Suporte em português, inglês e espanhol (argentino)',
   'Pagamentos seguros via Asaas',
   'IA integrada: TrIA e Toca Vision',
@@ -139,7 +139,7 @@ export default function AboutPage() {
 
   useEffect(() => {
     document.title = "Sobre Nós | Trancoso Resolve | Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva";
-    const desc = "Conheça a Trancoso Resolve, a plataforma que conecta quem precisa de serviço a profissionais verificados em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva, na Bahia.";
+    const desc = "Conheça a Trancoso Resolve, a plataforma que conecta quem precisa de serviço a profissionais da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva, na Bahia.";
     const setMeta = (sel, attr, key, val) => { let el = document.querySelector(sel); if (!el) { el = document.createElement('meta'); if (attr) el.setAttribute(attr, key); else el.name = key; document.head.appendChild(el); } el.content = val; };
     setMeta('meta[name="description"]', null, 'description', desc);
     setMeta('meta[property="og:title"]', 'property', 'og:title', "Sobre Nós | Trancoso Resolve");
@@ -229,7 +229,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
             {[
               { value: 8, suffix: ' anos', label: 'de experiência em Trancoso' },
-              { value: providerCount ?? 0, suffix: '+', label: 'prestadores verificados' },
+              { value: providerCount ?? 0, suffix: '+', label: 'prestadores da nossa rede' },
               { value: 4, suffix: ' cidades', label: 'na Costa do Descobrimento' },
             ].map((s, i) => (
               <Reveal key={i} delay={i * 0.08}>
@@ -255,7 +255,7 @@ export default function AboutPage() {
                 Curadoria de experiências.<br />Conexão de confiança.
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                Trancoso atrai um público exigente, e esse público merece serviços à altura. Por isso desenvolvemos um processo rigoroso de verificação que vai além do básico: análise de antecedentes criminais, validação de identidade e acompanhamento contínuo de desempenho.
+                Trancoso atrai um público exigente, e esse público merece serviços à altura. Por isso organizamos profissionais da nossa rede e confirmamos a disponibilidade por data antes de cada proposta, com acompanhamento do atendimento.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 Mais que uma plataforma de contratação, somos o elo entre quem vive e trabalha em Trancoso e os visitantes que desejam viver a experiência com tranquilidade absoluta.

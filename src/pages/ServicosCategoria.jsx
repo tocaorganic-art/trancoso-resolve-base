@@ -207,15 +207,15 @@ export default function ServicosCategoriaPage() {
   useEffect(() => {
     const cat = selectedCategory !== 'Todos' ? selectedCategory : null;
     const title = cat
-      ? `${cat} em Trancoso, BA | Profissionais Verificados | Trancoso Resolve`
+      ? `${cat} em Trancoso, BA | Profissionais da nossa rede | Trancoso Resolve`
       : 'Todos os Serviços em Trancoso, BA | Trancoso Resolve';
     document.title = title;
 
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
     meta.content = cat
-      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. Verificados, avaliados pela comunidade. Solicite orçamento grátis.`
-      : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais verificados para limpeza, elétrica, encanamento, jardinagem e muito mais.';
+      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento grátis.`
+      : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais da nossa rede para limpeza, elétrica, encanamento, jardinagem e muito mais.';
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -228,14 +228,14 @@ export default function ServicosCategoriaPage() {
     let ogTitle = document.querySelector('meta[property="og:title"]');
     if (!ogTitle) { ogTitle = document.createElement('meta'); ogTitle.setAttribute('property', 'og:title'); document.head.appendChild(ogTitle); }
     ogTitle.content = cat
-      ? `${cat} em Trancoso, BA | Profissionais Verificados | Trancoso Resolve`
+      ? `${cat} em Trancoso, BA | Profissionais da nossa rede | Trancoso Resolve`
       : 'Todos os Serviços em Trancoso, BA | Trancoso Resolve';
 
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
     ogDesc.content = cat
-      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. Verificados, avaliados pela comunidade. Solicite orçamento grátis.`
-      : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais verificados para limpeza, elétrica, encanamento, jardinagem e muito mais.';
+      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento grátis.`
+      : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais da nossa rede para limpeza, elétrica, encanamento, jardinagem e muito mais.';
 
     const pageUrl = `${window.location.origin}/ServicosCategoria${cat ? `?cat=${encodeURIComponent(cat)}` : ''}`;
     const schemaId = 'schema-categoria';
@@ -252,7 +252,7 @@ export default function ServicosCategoriaPage() {
           "@type": "ItemList",
           "name": cat ? `${cat} em Trancoso` : "Profissionais de Serviços em Trancoso",
           "description": cat
-            ? `Lista de profissionais de ${cat} verificados em Trancoso, Bahia`
+            ? `Lista de profissionais de ${cat} da nossa rede em Trancoso, Bahia`
             : "Todos os profissionais de serviços disponíveis em Trancoso, Bahia",
           "url": pageUrl,
           "numberOfItems": filteredProviders?.length || 0,
@@ -464,12 +464,11 @@ export default function ServicosCategoriaPage() {
               montagem de móveis, limpeza de piscina e apoio a casas de temporada, que é a demanda mais forte entre
               outubro e março.
             </p>
-            <h3 className="text-lg font-bold text-foreground pt-2">Como funciona a verificação</h3>
+            <h3 className="text-lg font-bold text-foreground pt-2">Como funciona a entrada na rede</h3>
             <p>
-              Cada prestador envia documento de identificação e, quando a função exige, comprovante da atividade.
-              O time confere os dados antes de liberar o selo de verificado no perfil. Verificação é conferência de
-              documento, não é avaliação técnica do serviço, e o contato entre cliente e prestador continua sendo
-              direto.
+              Cada prestador completa o perfil com serviços, fotos e regiões atendidas. O time confere as informações
+              do perfil e a disponibilidade por data antes de mostrar o perfil na busca, e o contato entre cliente e
+              prestador continua sendo direto.
             </p>
             <h3 className="text-lg font-bold text-foreground pt-2">Onde atendemos</h3>
             <p>
@@ -480,7 +479,7 @@ export default function ServicosCategoriaPage() {
             <h3 className="text-lg font-bold text-foreground pt-2">Quanto custa usar a plataforma</h3>
             <p>
               Para quem contrata, buscar e falar com prestadores é gratuito. Para quem oferece serviço, o cadastro
-              começa com dois meses grátis, sem cartão de crédito, e os cem primeiros prestadores recebem o Selo
+              é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal, e os primeiros prestadores recebem o Selo
               Fundador. Depois do período gratuito, só continua quem quiser.
             </p>
             <p>

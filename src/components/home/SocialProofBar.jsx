@@ -1,11 +1,11 @@
 import { ShieldCheck, CreditCard, Users, MapPin } from "lucide-react";
 import { useApp } from "@/contexts/AppContext";
 
-export default function SocialProofBar({ totalVerificados = 0 }) {
+export default function SocialProofBar({ totalRede = 0 }) {
   const { t } = useApp();
   // Só mostra a contagem quando ela vem real do banco. Sem número fixo de
   // fallback: com contagem zerada (ou ainda carregando), o item não aparece.
-  const total = Number.isFinite(totalVerificados) ? totalVerificados : 0;
+  const total = Number.isFinite(totalRede) ? totalRede : 0;
 
   const metrics = [
     ...(total > 0

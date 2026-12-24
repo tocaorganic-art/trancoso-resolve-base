@@ -71,22 +71,21 @@ const servicoConfig = {
   "limpeza-trancoso": {
     title: "Diaristas e Faxineiras em Trancoso, BA",
     h1: "Diaristas e Limpeza Doméstica em Trancoso",
-    description: "Contrate diaristas e faxineiras verificadas em Trancoso, Bahia. Serviço de limpeza residencial e de pousadas com profissionais avaliados pela comunidade.",
+    description: "Contrate diaristas e faxineiras da nossa rede em Trancoso, Bahia. Serviço de limpeza residencial e de pousadas com profissionais avaliados pela comunidade.",
     occupation: "Limpeza",
     keywords: "diarista Trancoso, faxineira Trancoso, limpeza doméstica Trancoso, serviço limpeza Trancoso BA, diarista Arraial d'Ajuda, faxineira Porto Seguro, limpeza doméstica Caraíva",
     ogImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/e267f2bad_servico_landing.webp",
     faq: [
       { q: "Quanto custa uma diarista em Trancoso?", a: "O valor de uma diarista em Trancoso varia entre R$ 120 e R$ 300 por diária, dependendo do tamanho do imóvel e dos serviços inclusos. Consulte os perfis para ver os preços de cada profissional." },
-      { q: "Os profissionais são verificados?", a: "Sim, todos os prestadores passam por verificação de identidade e consulta de antecedentes antes de aparecerem na plataforma." },
       { q: "Posso contratar para limpeza de pousada ou villa?", a: "Sim. Muitos profissionais têm experiência em pousadas, villas e imóveis de temporada em Trancoso." },
     ],
     heroImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/e267f2bad_servico_landing.webp",
     color: "from-sand-deep to-terracotta",
   },
   "eletricista-trancoso": {
-    title: "Eletricista em Trancoso, BA | Profissionais Verificados",
+    title: "Eletricista em Trancoso, BA | Profissionais da nossa rede",
     h1: "Eletricista em Trancoso, Bahia",
-    description: "Eletricistas qualificados em Trancoso para instalações, manutenção e emergências. Profissionais verificados com avaliações de clientes reais.",
+    description: "Eletricistas qualificados em Trancoso para instalações, manutenção e emergências. Profissionais da nossa rede com avaliações de clientes.",
     occupation: "Eletricista",
     keywords: "eletricista Trancoso, serviço elétrico Trancoso, instalação elétrica Trancoso BA, eletricista Arraial d'Ajuda, eletricista Porto Seguro, eletricista Caraíva",
     ogImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/4a27966ba_sl_loNdoqfPbYrpiZUY.webp",
@@ -100,7 +99,7 @@ const servicoConfig = {
   "encanador-trancoso": {
     title: "Encanador em Trancoso, BA | Serviços Hidráulicos",
     h1: "Encanador em Trancoso, Bahia",
-    description: "Encanadores especializados em Trancoso para reparos, entupimentos e instalações hidráulicas. Atendimento rápido com profissionais verificados.",
+    description: "Encanadores especializados em Trancoso para reparos, entupimentos e instalações hidráulicas. Atendimento rápido com profissionais da nossa rede.",
     occupation: "Encanador",
     keywords: "encanador Trancoso, hidráulico Trancoso, conserto vazamento Trancoso BA, encanador Arraial d'Ajuda, encanador Porto Seguro, encanador Caraíva",
     ogImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/ccc9e52a3_sl_SzIYzgzmeNbfcRvv.webp",
@@ -142,7 +141,7 @@ const servicoConfig = {
   "pedreiro-trancoso": {
     title: "Pedreiro e Construção em Trancoso, BA",
     h1: "Pedreiro e Serviços de Construção em Trancoso, Bahia",
-    description: "Pedreiros experientes em Trancoso para reformas, construção e manutenção. Profissionais verificados para obras residenciais e comerciais na Bahia.",
+    description: "Pedreiros experientes em Trancoso para reformas, construção e manutenção. Profissionais da nossa rede para obras residenciais e comerciais na Bahia.",
     occupation: "Pedreiro",
     keywords: "pedreiro Trancoso, reforma Trancoso, construção Trancoso BA, manutenção Trancoso, pedreiro Arraial d'Ajuda, construção Porto Seguro, reforma Caraíva",
     ogImage: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80",
@@ -168,12 +167,12 @@ const servicoConfig = {
   "baba-trancoso": {
     title: "Babá e Cuidadora em Trancoso, BA",
     h1: "Babá e Cuidadora de Crianças em Trancoso, Bahia",
-    description: "Babás verificadas em Trancoso para cuidados de crianças durante viagens, hospedagem ou eventos. Profissionais com referências e experiência comprovada.",
+    description: "Babás da nossa rede em Trancoso para cuidados de crianças durante viagens, hospedagem ou eventos. Profissionais com referências e experiência comprovada.",
     occupation: "Babá",
     keywords: "babá Trancoso, cuidadora criança Trancoso, babysitter Trancoso BA, babá Arraial d'Ajuda, cuidadora Porto Seguro, babysitter Caraíva",
     ogImage: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=80",
     faq: [
-      { q: "As babás em Trancoso têm verificação de antecedentes?", a: "Sim, todos os prestadores passam por consulta de antecedentes criminais e verificação de identidade antes de ser listados na plataforma." },
+      { q: "Como contrato uma babá em Trancoso?", a: "Você descreve o que precisa, recebe contato de profissionais da nossa rede e combina tudo direto com quem escolher." },
     ],
     heroImage: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=80",
     color: "from-sand to-orange-500",
@@ -263,12 +262,12 @@ export default function ServicoLandingPage() {
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
-    canonical.href = `https://trancosoresolve.com.br/ServicoLanding?slug=${slug}`;
+    canonical.href = `https://www.trancosoresolve.com.br/ServicoLanding?slug=${slug}`;
 
     // OG:URL dinâmico
     let ogUrl = document.querySelector('meta[property="og:url"]');
     if (!ogUrl) { ogUrl = document.createElement('meta'); ogUrl.setAttribute('property', 'og:url'); document.head.appendChild(ogUrl); }
-    ogUrl.content = `https://trancosoresolve.com.br/ServicoLanding?slug=${slug}`;
+    ogUrl.content = `https://www.trancosoresolve.com.br/ServicoLanding?slug=${slug}`;
 
     // OG:Title dinâmico
     let ogTitle = document.querySelector('meta[property="og:title"]');
@@ -301,11 +300,11 @@ export default function ServicoLandingPage() {
           "@type": "Service",
           "name": config.h1,
           "description": config.description,
-          "url": `https://trancosoresolve.com.br/ServicoLanding?slug=${slug}`,
+          "url": `https://www.trancosoresolve.com.br/ServicoLanding?slug=${slug}`,
           "provider": {
             "@type": "LocalBusiness",
             "name": "Trancoso Resolve",
-            "url": "https://trancosoresolve.com.br",
+            "url": "https://www.trancosoresolve.com.br",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Trancoso",
@@ -331,9 +330,9 @@ export default function ServicoLandingPage() {
         {
           "@type": "BreadcrumbList",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://trancosoresolve.com.br" },
-            { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://trancosoresolve.com.br/ServicosCategoria" },
-            { "@type": "ListItem", "position": 3, "name": config.occupation, "item": `https://trancosoresolve.com.br/ServicoLanding?slug=${slug}` }
+            { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://www.trancosoresolve.com.br" },
+            { "@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://www.trancosoresolve.com.br/ServicosCategoria" },
+            { "@type": "ListItem", "position": 3, "name": config.occupation, "item": `https://www.trancosoresolve.com.br/ServicoLanding?slug=${slug}` }
           ]
         }
       ]
@@ -384,7 +383,7 @@ export default function ServicoLandingPage() {
               {verifiedCount > 0 && (
                 <div className="flex items-center gap-2 bg-white/20 rounded-full px-3 py-1.5 text-sm">
                   <Shield className="w-4 h-4" />
-                  <span><Counter target={verifiedCount} /> verificado{verifiedCount > 1 ? 's' : ''}</span>
+                  <span><Counter target={verifiedCount} /> da nossa rede{verifiedCount > 1 ? 's' : ''}</span>
                 </div>
               )}
             </div>
@@ -411,7 +410,7 @@ export default function ServicoLandingPage() {
       <section className="bg-card border-b border-border">
         <div className="container mx-auto max-w-6xl px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           {[
-            { icon: <Shield className="w-6 h-6 text-[#3E8E5A] mx-auto mb-1" />, label: "Verificados", sub: "Antecedentes consultados" },
+            { icon: <Shield className="w-6 h-6 text-[#3E8E5A] mx-auto mb-1" />, label: "da nossa rede", sub: "disponibilidade consultados" },
             { icon: <Star className="w-6 h-6 text-amber-400 mx-auto mb-1" />, label: "Avaliados", sub: "Feedbacks reais de clientes" },
             { icon: <Clock className="w-6 h-6 text-orange-600 mx-auto mb-1" />, label: "Ágeis", sub: "Resposta rápida via WhatsApp" },
             { icon: <MapPin className="w-6 h-6 text-red-500 mx-auto mb-1" />, label: "Locais", sub: "Profissionais de Trancoso" },
@@ -497,7 +496,7 @@ export default function ServicoLandingPage() {
           className="container mx-auto max-w-2xl px-4 text-center text-white relative z-10"
         >
           <h2 className="text-2xl font-bold mb-3">Precisa de {config.occupation} em Trancoso?</h2>
-          <p className="text-white/90 mb-6">Profissionais verificados prontos para atender você.</p>
+          <p className="text-white/90 mb-6">Profissionais da nossa rede prontos para atender você.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link to={createPageUrl("ServicosCategoria", `?cat=${config.occupation}`)}>
               <Button size="lg" className="bg-white text-foreground hover:bg-orange-50 font-bold w-full sm:w-auto">

@@ -21,16 +21,16 @@ const servicos = [
 
 export default function DestinoPortoSeguro() {
   useDestinationSeo({
-    title: "Porto Seguro Bahia | Serviços e Profissionais Verificados | Trancoso Resolve",
-    description: "Encontre profissionais verificados em Porto Seguro, BA: diaristas, eletricistas, piscineiros, cozinheiros e jardineiros para hotéis, resorts e residências de alto padrão.",
-    canonical: "https://trancosoresolve.com.br/porto-seguro",
+    title: "Porto Seguro Bahia | Serviços e Profissionais da nossa rede | Trancoso Resolve",
+    description: "Encontre profissionais da nossa rede em Porto Seguro, BA: diaristas, eletricistas, piscineiros, cozinheiros e jardineiros para hotéis, resorts e residências de alto padrão.",
+    canonical: "https://www.trancosoresolve.com.br/porto-seguro",
     schemaId: "schema-destino-porto-seguro",
     schema: {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Trancoso Resolve: Serviços em Porto Seguro",
-      "description": "Marketplace de serviços locais em Porto Seguro, Bahia. Profissionais verificados para hotéis, resorts e residências.",
-      "url": "https://trancosoresolve.com.br/porto-seguro",
+      "description": "Marketplace de serviços locais em Porto Seguro, Bahia. Profissionais da nossa rede para hotéis, resorts e residências.",
+      "url": "https://www.trancosoresolve.com.br/porto-seguro",
       "address": { "@type": "PostalAddress", "addressLocality": "Porto Seguro", "addressRegion": "BA", "addressCountry": "BR" },
       "geo": { "@type": "GeoCoordinates", "latitude": -16.4497, "longitude": -39.0648 },
       "areaServed": { "@type": "Place", "name": "Porto Seguro, Bahia, Brasil" }
@@ -46,7 +46,7 @@ export default function DestinoPortoSeguro() {
             <MapPin className="w-4 h-4" /> Porto Seguro, Bahia
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-            Serviços Verificados em<br /><span className="text-orange-400">Porto Seguro</span>
+            Serviços da nossa rede em<br /><span className="text-orange-400">Porto Seguro</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
             A maior cidade da Costa do Descobrimento, hotéis, resorts e residências de alto padrão, com profissionais de confiança da Trancoso Resolve.
@@ -79,7 +79,7 @@ export default function DestinoPortoSeguro() {
               </p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { icon: Star, label: 'Profissionais verificados' },
+                  { icon: Star, label: 'Profissionais da nossa rede' },
                   { icon: Heart, label: 'Avaliados pela comunidade' },
                   { icon: Anchor, label: 'Especialistas locais' },
                 ].map(({ icon: Icon, label }) => (
@@ -109,7 +109,7 @@ export default function DestinoPortoSeguro() {
         <section className="mb-16">
           <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Serviços Disponíveis em Porto Seguro</h2>
-            <p className="text-muted-foreground">Profissionais verificados para cada necessidade do seu hotel, resort ou residência</p>
+            <p className="text-muted-foreground">Profissionais da nossa rede para cada necessidade do seu hotel, resort ou residência</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
             {servicos.map((s) => (

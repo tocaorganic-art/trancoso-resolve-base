@@ -68,7 +68,7 @@ export default function SubscriptionPaywall({ subscriptionStatus, isTrial, hasAn
               ) : (
                 <Gift className="w-5 h-5 mr-2" />
               )}
-              Ativar teste grátis de 14 dias
+              Ativar cadastro grátis até 12/01/2027
             </Button>
           )}
 

@@ -2,7 +2,34 @@
   "version": 2,
   "cleanUrls": true,
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://trancosoeventos.com.br/?entrar=resolve&utm_source=trancosoresolve&utm_medium=site&utm_campaign=reveillon-trancoso-2027",
+      "permanent": false,
+      "missing": [
+        {
+          "type": "query",
+          "key": "entrar"
+        }
+      ]
+    },
+    {
+      "source": "/TocaConcierge",
+      "destination": "/Concierge",
+      "permanent": true
+    }
+  ],
   "headers": [
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "has": [
@@ -61,7 +88,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://*.base44.com https://connect.facebook.net https://www.googletagmanager.com https://www.google-analytics.com https://sdk.mercadopago.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://*.base44.com https://base44.app https://api.mercadopago.com https://*.mercadopago.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://vitals.vercel-insights.com; frame-src https://www.googletagmanager.com https://*.mercadopago.com; worker-src 'self';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://*.base44.com https://connect.facebook.net https://www.googletagmanager.com https://www.google-analytics.com https://sdk.mercadopago.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://maps.googleapis.com https://*.base44.com https://base44.app https://api.mercadopago.com https://*.mercadopago.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://vitals.vercel-insights.com https://www.google.com https://googleads.g.doubleclick.net https://api.emailjs.com; frame-src https://trancosoeventos.com.br https://td.doubleclick.net https://www.googletagmanager.com https://*.mercadopago.com; worker-src 'self';"
         }
       ]
     },
@@ -76,6 +103,38 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/Home",
+      "destination": "/Home.html"
+    },
+    {
+      "source": "/reveillon-trancoso-2027",
+      "destination": "/reveillon-trancoso-2027.html"
+    },
+    {
+      "source": "/destinos/trancoso",
+      "destination": "/destinos/trancoso.html"
+    },
+    {
+      "source": "/destinos/arraial-dajuda",
+      "destination": "/destinos/arraial-dajuda.html"
+    },
+    {
+      "source": "/destinos/porto-seguro",
+      "destination": "/destinos/porto-seguro.html"
+    },
+    {
+      "source": "/destinos/caraiva",
+      "destination": "/destinos/caraiva.html"
+    },
+    {
+      "source": "/PrestadorFundador",
+      "destination": "/PrestadorFundador.html"
+    },
+    {
+      "source": "/prestador-fundador",
+      "destination": "/prestador-fundador.html"
+    },
     {
       "source": "/api/(.*)",
       "destination": "https://base44.app/api/$1"
@@ -107,6 +166,10 @@
     {
       "source": "/About",
       "destination": "/About.html"
+    },
+    {
+      "source": "/Concierge",
+      "destination": "/Concierge.html"
     },
     {
       "source": "/Contact",
@@ -269,8 +332,92 @@
       "destination": "/costa-do-descobrimento.html"
     },
     {
-      "source": "/((?!sitemap\\.xml$|robots\\.txt$).*)",
-      "destination": "/index.html"
+      "source": "/CadastroNovo",
+      "destination": "/CadastroNovo.html"
+    },
+    {
+      "source": "/MeuPerfilPrestador",
+      "destination": "/MeuPerfilPrestador.html"
+    },
+    {
+      "source": "/CadastroTipo",
+      "destination": "/CadastroTipo.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/register",
+      "destination": "/register.html"
+    },
+    {
+      "source": "/Ajuda",
+      "destination": "/Ajuda.html"
+    },
+    {
+      "source": "/AjudaFaq",
+      "destination": "/AjudaFaq.html"
+    },
+    {
+      "source": "/ajuda",
+      "destination": "/ajuda.html"
+    },
+    {
+      "source": "/FAQ",
+      "destination": "/FAQ.html"
+    },
+    {
+      "source": "/faq",
+      "destination": "/faq.html"
+    },
+    {
+      "source": "/ComoFunciona",
+      "destination": "/ComoFunciona.html"
+    },
+    {
+      "source": "/como-funciona",
+      "destination": "/como-funciona.html"
+    },
+    {
+      "source": "/Seguranca",
+      "destination": "/Seguranca.html"
+    },
+    {
+      "source": "/Termos",
+      "destination": "/Termos.html"
+    },
+    {
+      "source": "/TermosDeServico",
+      "destination": "/TermosDeServico.html"
+    },
+    {
+      "source": "/TermosDeUso",
+      "destination": "/TermosDeUso.html"
+    },
+    {
+      "source": "/termos-de-uso",
+      "destination": "/termos-de-uso.html"
+    },
+    {
+      "source": "/Privacidade",
+      "destination": "/Privacidade.html"
+    },
+    {
+      "source": "/PoliticaPrivacidade",
+      "destination": "/PoliticaPrivacidade.html"
+    },
+    {
+      "source": "/politica-privacidade",
+      "destination": "/politica-privacidade.html"
+    },
+    {
+      "source": "/PoliticaDevolucoes",
+      "destination": "/PoliticaDevolucoes.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/app"
     }
   ]
 }

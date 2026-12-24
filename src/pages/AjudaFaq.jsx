@@ -17,11 +17,11 @@ const FAQ_CATEGORIES = [
     items: [
       {
         question: 'O que é o Trancoso Resolve?',
-        answer: 'Somos a plataforma que conecta clientes a prestadores de serviços verificados em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva. Você encontra diaristas, eletricistas, cozinheiros, Jardineiros e muitos outros profissionais, com avaliações reais e agenda online.'
+        answer: 'Somos a plataforma que conecta clientes a prestadores de serviços da nossa rede em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva. Você encontra diaristas, eletricistas, cozinheiros, Jardineiros e muitos outros profissionais, com avaliações de clientes e agenda online.'
       },
       {
         question: 'Quanto custa para usar a plataforma?',
-        answer: 'Para clientes, é totalmente gratuito buscar, solicitar e contratar serviços. Prestadores têm planos a partir do Teste Gratuito de 2 meses (60 dias): confira a página de Planos para detalhes.'
+        answer: 'Para clientes, é totalmente gratuito buscar, solicitar e contratar serviços. Prestadores entram na oferta de Natal: cadastro grátis até 12/01/2027, sem cartão. Confira a página de Planos para detalhes.'
       },
       {
         question: 'Em quais cidades a plataforma atende?',
@@ -44,7 +44,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Como sei que um profissional é confiável?',
-        answer: 'Procure pelo selo "Verificado": significa que o prestador passou por verificação de identidade e consulta de antecedentes criminais. Leia também as avaliações de outros clientes e confira o portfólio de trabalhos.'
+        answer: 'Confira o perfil, as avaliações de outros clientes e o portfólio de trabalhos. A disponibilidade é confirmada por data antes da proposta.'
       },
       {
         question: 'Como funciona o pagamento?',
@@ -70,12 +70,12 @@ const FAQ_CATEGORIES = [
         answer: 'Acesse "Seja um Prestador", crie sua conta e complete seu perfil com foto, bio, especialidades e preços. Quanto mais completo o perfil, mais solicitações você recebe.'
       },
       {
-        question: 'Como consigo o selo de Verificado?',
-        answer: 'No seu perfil de prestador, envie uma foto do seu documento e autorize a consulta de antecedentes. Nossa equipe analisa e, aprovado, o selo aparece automaticamente, o que aumenta muito a confiança dos clientes.'
+        question: 'Como entro para a rede de prestadores?',
+        answer: 'Complete seu perfil de prestador com serviços, fotos e região de atendimento. Nossa equipe confere as informações do perfil e a disponibilidade por data.'
       },
       {
         question: 'Quanto pago para usar a plataforma?',
-        answer: 'Você começa com o Teste Gratuito de 2 meses (60 dias), sem cartão. Depois, escolha entre os planos mensais disponíveis na página de Planos, com benefícios como destaque nas buscas.'
+        answer: 'Você começa na oferta de Natal: grátis até 12/01/2027, sem cartão. Depois, escolha entre os planos mensais disponíveis na página de Planos, com benefícios como destaque nas buscas.'
       },
       {
         question: 'Como recebo pelos serviços?',
@@ -90,7 +90,7 @@ const FAQ_CATEGORIES = [
     items: [
       {
         question: 'Como funciona o Teste Gratuito?',
-        answer: 'Ao se cadastrar como prestador, você tem 2 meses (60 dias) grátis para experimentar todos os recursos, sem precisar de cartão de crédito. Ao final, pode assinar um plano para continuar com os benefícios.'
+        answer: 'Ao se cadastrar como prestador, você entra na oferta de Natal: grátis até 12/01/2027, sem precisar de cartão de crédito. Ao final, pode assinar um plano para continuar com os benefícios.'
       },
       {
         question: 'Como cancelar minha assinatura?',
@@ -128,7 +128,7 @@ export default function AjudaFaq() {
 
   useSEO({
     title: 'FAQ e Ajuda',
-    description: 'Dúvidas frequentes sobre o Trancoso Resolve: como contratar profissionais verificados, planos, pagamentos, verificação de prestadores e segurança.',
+    description: 'Dúvidas frequentes sobre o Trancoso Resolve: como contratar profissionais da nossa rede, planos, pagamentos, disponibilidade e segurança.',
     canonical: '/ajuda',
   });
 
@@ -171,7 +171,7 @@ export default function AjudaFaq() {
           <div className="text-left space-y-3 text-sm md:text-base text-muted-foreground mt-8 mb-4">
             <p>
               Aqui estão as respostas para as dúvidas que mais aparecem no atendimento: como funciona a verificação de
-              um prestador, o que está incluído nos dois meses grátis, como cancelar, como pedir um serviço para uma
+              um prestador, o que está incluído no período grátis até 12/01/2027, como cancelar, como pedir um serviço para uma
               casa de temporada e o que fazer quando o combinado não é cumprido.
             </p>
             <p>
@@ -201,7 +201,7 @@ export default function AjudaFaq() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar dúvida (ex: cancelar, verificado, plano...)"
+            placeholder="Buscar dúvida (ex: cancelar, disponibilidade, plano...)"
             className="pl-10"
             aria-label="Buscar nas perguntas frequentes"
           />

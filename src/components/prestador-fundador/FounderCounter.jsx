@@ -124,7 +124,7 @@ export default function FounderCounter({ variant = "hero" }) {
         {loading
           ? "Consultando disponibilidade..."
           : stats.open
-            ? "Contagem real e auditável, apenas prestadores verificados e aprovados."
+            ? "Contagem real e auditável, apenas prestadores da nossa rede e aprovados."
             : "As 100 vagas foram preenchidas. A promoção está encerrada."}
       </p>
     </motion.div>

@@ -4,32 +4,12 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { LogIn } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
-import GoogleIcon from "@/components/GoogleIcon";
 import TwoFactorVerification from "@/components/auth/TwoFactorVerification";
 import { motion } from "framer-motion";
 
-function MicrosoftIcon({ className }) {
-  return (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" fill="none">
-      <rect x="1" y="1" width="10" height="10" fill="#F25022" />
-      <rect x="12" y="1" width="10" height="10" fill="#7FBA00" />
-      <rect x="1" y="12" width="10" height="10" fill="#00A4EF" />
-      <rect x="12" y="12" width="10" height="10" fill="#FFB900" />
-    </svg>
-  );
-}
-
-function FacebookIcon({ className }) {
-  return (
-    <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#1877F2">
-      <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.234 2.686.234v2.953h-1.514c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z" />
-    </svg>
-  );
-}
-
 export default function Login() {
   const [twoFAState, setTwoFAState] = useState(null); // null | { maskedEmail }
-  const [showEmailForm, setShowEmailForm] = useState(false);
+  const [showEmailForm, setShowEmailForm] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -74,7 +54,7 @@ export default function Login() {
   const redirectAfterLogin = (user) => {
     if (!user) { window.location.href = "/"; return; }
     if (!user.user_type || user.user_type === "indefinido") {
-      window.location.href = "/CadastroTipo";
+      window.location.href = "/CadastroNovo";
       return;
     }
     if (fromPath && fromPath !== '/login') {
@@ -110,9 +90,6 @@ export default function Login() {
     }
   };
 
-  const handleGoogle = () => base44.auth.loginWithProvider("google", "/login");
-  const handleMicrosoft = () => base44.auth.loginWithProvider("microsoft", "/login");
-  const handleFacebook = () => base44.auth.loginWithProvider("facebook", "/login");
 
   if (twoFAState) {
     return (
@@ -137,7 +114,7 @@ export default function Login() {
       footer={
         <>
           Não tem conta?{" "}
-          <a href="/register" className="text-orange-400 font-medium hover:underline">
+          <a href="/CadastroNovo" className="text-orange-400 font-medium hover:underline">
             Criar conta
           </a>
         </>
@@ -184,13 +161,6 @@ export default function Login() {
             <a href="/forgot-password" className="block text-center text-sm text-orange-400 font-medium hover:underline">
               Esqueceu a senha?
             </a>
-            <button
-              type="button"
-              onClick={() => { setShowEmailForm(false); setError(""); }}
-              className="w-full text-sm text-muted-foreground hover:text-foreground underline"
-            >
-              Voltar para outras opções
-            </button>
           </form>
         ) : (
           <motion.div
@@ -210,43 +180,6 @@ export default function Login() {
           </motion.div>
         )}
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="relative my-4"
-        >
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-border" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card px-2 text-muted-foreground">ou continue com</span>
-          </div>
-        </motion.div>
-
-        {[
-          { icon: <GoogleIcon className="w-5 h-5 mr-2" />, label: 'Continuar com Google', onClick: handleGoogle },
-          { icon: <MicrosoftIcon className="w-5 h-5 mr-2" />, label: 'Continuar com Microsoft', onClick: handleMicrosoft },
-          { icon: <FacebookIcon className="w-5 h-5 mr-2" />, label: 'Continuar com Facebook', onClick: handleFacebook },
-        ].map((btn, i) => (
-          <motion.div
-            key={btn.label}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45 + i * 0.08, duration: 0.4 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.97 }}
-          >
-            <Button
-              variant="outline"
-              className="w-full h-12 text-sm font-medium border-border text-foreground hover:bg-muted"
-              onClick={btn.onClick}
-            >
-              {btn.icon}
-              {btn.label}
-            </Button>
-          </motion.div>
-        ))}
       </div>
     </AuthLayout>
   );

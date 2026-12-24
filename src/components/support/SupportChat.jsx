@@ -14,7 +14,7 @@ const KNOWLEDGE_BASE = `
 PLATAFORMA TRANCOSO RESOLVE | BASE DE CONHECIMENTO OFICIAL
 
 COMO FUNCIONA:
-Clientes encontram prestadores verificados → agendam serviços → pagam com segurança (custódia 48h) → confirmam conclusão → pagamento liberado ao prestador.
+Clientes encontram prestadores da nossa rede → agendam serviços → pagam com segurança (custódia 48h) → confirmam conclusão → pagamento liberado ao prestador.
 
 CATEGORIAS DE SERVIÇO: Limpeza, Garçom, Pedreiro, Jardinagem, Babá, Eletricista, Encanador, Pintor, Cozinheiro.
 
@@ -37,7 +37,7 @@ CLIENTES:
 - Comunicação: chat interno com o prestador
 
 SEGURANÇA:
-- Todos os prestadores passam por verificação de identidade
+- Nunca afirme que os prestadores passam por verificação de identidade, checagem de antecedentes ou certificação
 - Pagamentos em custódia protegem o cliente
 - Dados pessoais protegidos conforme LGPD
 

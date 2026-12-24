@@ -4,20 +4,20 @@ export default function PiscineiroCaraiva() {
   return (
     <ServicoLocalPage
       title="Piscineiro em Caraíva | Trancoso Resolve"
-      metaDescription="Encontre piscineiro verificado em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre piscineiro da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="piscineiro Caraíva, piscineiro Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, piscina Caraíva"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/piscineiro-caraiva"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-caraiva"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Piscineiro Caraíva",
-        "description": "Piscineiros verificados em Caraíva, BA. Manutenção e tratamento de piscinas em pousadas e villas.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "description": "Piscineiros da nossa rede em Caraíva, BA. Manutenção e tratamento de piscinas em pousadas e villas.",
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Caraíva, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.7397, "longitude": -39.1731 }
       }}
       h1="Piscineiro em Caraíva"
-      intro="Manter uma piscina limpa e equilibrada em Caraíva é um desafio a mais: a areia fina das praias, a proximidade com o Rio Caraíva e o clima quente e úmido exigem tratamentos mais frequentes e atenção redobrada. Na Trancoso Resolve você contrata piscineiros verificados com experiência nas condições climáticas e logísticas específicas de Caraíva."
+      intro="Manter uma piscina limpa e equilibrada em Caraíva é um desafio a mais: a areia fina das praias, a proximidade com o Rio Caraíva e o clima quente e úmido exigem tratamentos mais frequentes e atenção redobrada. Na Trancoso Resolve você contrata piscineiros da nossa rede com experiência nas condições climáticas e logísticas específicas de Caraíva."
       servicesTitle="Serviços de piscineiro em Caraíva"
       services={[
         'Manutenção semanal, quinzenal ou mensal com laudo de qualidade da água',
@@ -29,7 +29,7 @@ export default function PiscineiroCaraiva() {
       ]}
       howTitle="Piscineiros que entendem Caraíva"
       howText="O clima de Caraíva acelera o crescimento de algas e a evaporação de produto químico. Piscineiros com experiência local sabem ajustar a dosagem, a frequência e os produtos conforme a sazonalidade, garantindo água cristalina durante a temporada e conservação do revestimento no longo prazo."
-      cta="Descreva sua piscina e a frequência necessária. Receba contato de piscineiros verificados em Caraíva."
+      cta="Descreva sua piscina e a frequência necessária. Receba contato de piscineiros da nossa rede em Caraíva."
       ctaButton="Contratar piscineiro em Caraíva"
       category="Outro"
       serviceLabel="piscineiros"

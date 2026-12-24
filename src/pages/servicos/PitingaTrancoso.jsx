@@ -4,20 +4,20 @@ export default function PitingaTrancoso() {
   return (
     <ServicoLocalPage
       title="Serviços em Pitinga, Trancoso BA | Profissionais para Praia e Propriedades | Trancoso Resolve"
-      metaDescription="Profissionais verificados para serviços em Pitinga, Trancoso: manutenção de casas de praia, diaristas, eletricistas e mais. Especialistas em beira-mar."
+      metaDescription="Profissionais da nossa rede para serviços em Pitinga, Trancoso: manutenção de casas de praia, diaristas, eletricistas e mais. Especialistas em beira-mar."
       keywords="serviços Pitinga Trancoso, profissional Pitinga Trancoso BA, diarista Pitinga, eletricista Pitinga, manutenção casa de praia Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/pitinga-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/pitinga-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Serviços em Pitinga",
-        "description": "Profissionais verificados para manutenção de casas de praia e propriedades à beira-mar em Pitinga, Trancoso, BA.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "description": "Profissionais da nossa rede para manutenção de casas de praia e propriedades à beira-mar em Pitinga, Trancoso, BA.",
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "Place", "name": "Pitinga, Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
       h1="Serviços em Pitinga, Trancoso: Especialistas em Casas de Praia e Propriedades à Beira-Mar"
-      intro="Pitinga é uma das praias mais exclusivas de Trancoso, com propriedades de frente para o mar, pousadas boutique e casas de temporada que sofrem com os efeitos da maresia, umidade e da proximidade com o oceano. Na Trancoso Resolve você encontra profissionais verificados com experiência nas particularidades da manutenção de imóveis costeiros na região."
+      intro="Pitinga é uma das praias mais exclusivas de Trancoso, com propriedades de frente para o mar, pousadas boutique e casas de temporada que sofrem com os efeitos da maresia, umidade e da proximidade com o oceano. Na Trancoso Resolve você encontra profissionais da nossa rede com experiência nas particularidades da manutenção de imóveis costeiros na região."
       servicesTitle="Serviços disponíveis em Pitinga, Trancoso"
       services={[
         'Diaristas para limpeza de casas de praia e pousadas em Pitinga',
@@ -30,8 +30,8 @@ export default function PitingaTrancoso() {
         'Chefs particulares para jantares e celebrações privadas à beira-mar',
       ]}
       howTitle="Por que usar a Trancoso Resolve em Pitinga?"
-      howText="Imóveis em Pitinga têm desafios específicos: a maresia corrói instalações elétricas e metálicas, a umidade acelera problemas hidráulicos e os jardins exigem plantas adaptadas ao litoral. Os profissionais da plataforma conhecem essas particularidades e têm avaliações publicadas por proprietários de casas de praia e pousadas na região. Verificação de identidade e análise de antecedentes são obrigatórias para entrar na plataforma."
-      cta="Descreva o serviço que precisa na sua propriedade em Pitinga e receba contato de profissionais verificados com experiência em imóveis costeiros de Trancoso."
+      howText="Imóveis em Pitinga têm desafios específicos: a maresia corrói instalações elétricas e metálicas, a umidade acelera problemas hidráulicos e os jardins exigem plantas adaptadas ao litoral. Os profissionais da plataforma conhecem essas particularidades e têm avaliações publicadas por proprietários de casas de praia e pousadas na região. Verificação de identidade e confirmação de disponibilidade são obrigatórias para entrar na plataforma."
+      cta="Descreva o serviço que precisa na sua propriedade em Pitinga e receba contato de profissionais da nossa rede com experiência em imóveis costeiros de Trancoso."
       ctaButton="Contratar profissional em Pitinga"
       category="Diarista"
       heroEmoji="🏖️"

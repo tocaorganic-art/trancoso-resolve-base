@@ -24,7 +24,7 @@ const SECTIONS = [
     paragraphs: [
       'Para utilizar as funcionalidades da plataforma, é necessário criar uma conta com informações verdadeiras, completas e atualizadas. É necessário ter no mínimo 18 anos.',
       'Você é responsável pela guarda da sua senha e por toda atividade realizada em sua conta. Contas são pessoais e intransferíveis. Na suspeita de acesso não autorizado, notifique imediatamente o suporte.',
-      'Prestadores devem ainda fornecer dados de identificação válidos (nome completo, CPF e data de nascimento) e manter seus dados cadastrais e de contato sempre atualizados.'
+      'Prestadores devem fornecer nome completo e manter seus dados cadastrais e de contato sempre atualizados. O cadastro não pede CPF nem data de nascimento.'
     ]
   },
   {
@@ -38,7 +38,7 @@ const SECTIONS = [
     title: '5. Prestadores de Serviços e Verificação',
     paragraphs: [
       'Os prestadores são profissionais ou estabelecimentos independentes, responsáveis pela qualidade, legalidade, segurança e adequação dos serviços que prestam, bem como por suas obrigações fiscais, previdenciárias e trabalhistas.',
-      'A plataforma oferece um processo de verificação que pode incluir validação de documento de identidade e consulta de antecedentes criminais, mediante autorização expressa do prestador (LGPD). O selo "Verificado" atesta a realização dessas checagens em determinado momento e não constitui garantia ilimitada de conduta futura do prestador.',
+      'A plataforma apresenta profissionais da nossa rede com base nas informações do perfil e na disponibilidade confirmada por data. Isso não constitui garantia de conduta futura do prestador.',
       'A plataforma pode, a seu critério, recusar, suspender ou remover perfis que descumpram estes Termos ou apresentem risco à comunidade.'
     ]
   },
@@ -68,7 +68,7 @@ const SECTIONS = [
     title: '9. Privacidade e Proteção de Dados (LGPD)',
     paragraphs: [
       'O tratamento de dados pessoais segue a Lei nº 13.709/2018 (LGPD) e está detalhado na nossa Política de Privacidade, que integra estes Termos. Você pode exercer seus direitos de titular (acesso, correção, exclusão, portabilidade) a qualquer momento.',
-      'Dados de identificação fornecidos para verificação (documento, antecedentes) são utilizados exclusivamente para esse fim, com base legal no consentimento, e não são compartilhados com outros usuários.'
+      'Dados pessoais são tratados conforme a Política de Privacidade e não são compartilhados com outros usuários fora das finalidades do atendimento.'
     ]
   },
   {

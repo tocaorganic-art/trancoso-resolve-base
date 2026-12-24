@@ -5,11 +5,11 @@ import { Button } from '@/components/ui/button';
 
 const items = [
   { label: 'Clientes de alto padrão', solo: false, toca: true },
-  { label: 'Custo zero de marketing', solo: false, toca: true },
+  { label: 'Cadastro grátis até 12/01/2027, sem cartão', solo: false, toca: true },
   { label: 'Gestão de agenda integrada com IA', solo: false, toca: true },
   { label: 'Avaliações e reputação online', solo: false, toca: true },
-  { label: 'Agente de IA e suporte 24h', solo: false, toca: true },
-  { label: 'Pagamento garantido e seguro', solo: false, toca: true },
+  { label: 'Suporte pelo WhatsApp oficial', solo: false, toca: true },
+  { label: 'Pagamento combinado antes do serviço', solo: false, toca: true },
   { label: 'Visibilidade em buscas locais', solo: 'Parcial', toca: true },
   { label: 'Criação de imagens com IA (Toca Vision)', solo: false, toca: true },
 ];
@@ -53,7 +53,7 @@ export default function TabelaComparativa() {
           <div className="grid grid-cols-3 text-center bg-slate-50 p-4">
             <div /><div />
             <div className="flex justify-center">
-              <Link to={createPageUrl('CadastroTipo')}>
+              <Link to={createPageUrl('CadastroNovo')}>
                 <Button className="bg-amber-700 hover:bg-amber-800 text-white text-sm font-bold">
                   Quero ser Parceiro
                 </Button>
@@ -86,7 +86,7 @@ export default function TabelaComparativa() {
             </div>
           ))}
           <div className="pt-2">
-            <Link to={createPageUrl('CadastroTipo')}>
+            <Link to={createPageUrl('CadastroNovo')}>
               <Button className="w-full bg-amber-700 hover:bg-amber-800 text-white font-bold h-12">
                 Quero ser Parceiro Trancoso Resolve 🌴
               </Button>

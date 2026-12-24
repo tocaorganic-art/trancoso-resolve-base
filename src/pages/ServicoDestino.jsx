@@ -10,12 +10,10 @@ import CategoryIcon from '@/lib/categoryIcons';
 
 const FAQS = {
   eletricista: [
-    { q: 'O eletricista atende emergências?', r: 'Sim! Nossos eletricistas verificados atendem emergências como curtos-circuitos e quedas de energia.' },
-    { q: 'Os profissionais têm certificação?', r: 'Todos passam por verificação de identidade e antecedentes. Muitos possuem certificações NR10 e registro no CREA.' },
+    { q: 'O eletricista atende emergências?', r: 'Sim! Nossos eletricistas da nossa rede atendem emergências como curtos-circuitos e quedas de energia.' },
     { q: 'Como solicitar orçamento?', r: 'Preencha o formulário abaixo e receba o retorno em até 2 horas pela plataforma.' },
   ],
   diarista: [
-    { q: 'As diaristas são verificadas?', r: 'Sim. Todas têm identidade verificada e análise de antecedentes criminais.' },
     { q: 'Posso agendar limpezas recorrentes?', r: 'Sim! Combine frequência semanal ou quinzenal direto com a diarista.' },
     { q: 'A diarista leva material?', r: 'Depende do combinado. Acerte diretamente com a profissional.' },
   ],
@@ -47,12 +45,12 @@ export default function ServicoDestino() {
   useEffect(() => {
     if (!dest || !cat) return;
     const prev = document.title;
-    const metaTitle = `${categoriaLabel} em ${destinoLabel} | Profissionais Verificados | Trancoso Resolve`;
+    const metaTitle = `${categoriaLabel} em ${destinoLabel} | Profissionais da nossa rede | Trancoso Resolve`;
     document.title = metaTitle;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc?.getAttribute('content') || '';
-    if (metaDesc) metaDesc.setAttribute('content', `Encontre ${categoriaLabel.toLowerCase()} verificado em ${destinoLabel}, BA. Contrate com segurança e rapidez pela Trancoso Resolve. Resposta em até 2 horas.`);
+    if (metaDesc) metaDesc.setAttribute('content', `Encontre ${categoriaLabel.toLowerCase()} da nossa rede em ${destinoLabel}, BA. Contrate com segurança e rapidez pela Trancoso Resolve. Resposta em até 2 horas.`);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -67,7 +65,7 @@ export default function ServicoDestino() {
       '@context': 'https://schema.org',
       '@type': 'Service',
       name: `${categoriaLabel} em ${destinoLabel}`,
-      description: `Profissionais de ${categoriaLabel.toLowerCase()} verificados em ${destinoLabel}, Bahia. Contrate com segurança pela Trancoso Resolve.`,
+      description: `Profissionais de ${categoriaLabel.toLowerCase()} da nossa rede em ${destinoLabel}, Bahia. Contrate com segurança pela Trancoso Resolve.`,
       areaServed: { '@type': 'City', name: destinoLabel, addressRegion: 'BA', addressCountry: 'BR' },
       provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: BASE_URL },
       url: `${BASE_URL}/${destino}/${categoria}`,
@@ -96,7 +94,7 @@ export default function ServicoDestino() {
             {categoriaLabel} em {destinoLabel}
           </h1>
           <p className="text-lg text-orange-100 max-w-2xl mx-auto mb-8">
-            Profissionais verificados disponíveis em {destinoLabel}. Solicite orçamento e receba contato em até 2 horas.
+            Profissionais da nossa rede disponíveis em {destinoLabel}. Solicite orçamento e receba contato em até 2 horas.
           </p>
           <a href="#formulario">
             <Button className="bg-brand-primary hover:bg-brand-primary-hover text-white font-bold px-8 py-3 text-base gap-2">
@@ -110,9 +108,9 @@ export default function ServicoDestino() {
       <section className="py-16 container mx-auto max-w-5xl px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: CheckCircle, title: 'Profissional verificado',  desc: 'Identidade e antecedentes conferidos antes de aparecer na plataforma.' },
+            { icon: CheckCircle, title: 'Profissional da nossa rede',  desc: 'Identidade e disponibilidade conferidos antes de aparecer na plataforma.' },
             { icon: Clock,       title: 'Resposta rápida',          desc: 'Retorno em até 2 horas após o pedido de orçamento.' },
-            { icon: Shield,      title: 'Contrate com segurança',   desc: 'Avaliações reais de clientes. Combine direto sem intermediários.' },
+            { icon: Shield,      title: 'Contrate com segurança',   desc: 'Avaliações de clientes de clientes. Combine direto sem intermediários.' },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="flex gap-4 p-6 rounded-2xl border border-border">
               <Icon className="w-6 h-6 text-orange-700 shrink-0 mt-0.5" />

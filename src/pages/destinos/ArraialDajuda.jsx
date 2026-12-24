@@ -25,16 +25,16 @@ const servicos = [
 
 export default function DestinoArraialDajuda() {
   useDestinationSeo({
-    title: "Arraial d'Ajuda Bahia | Serviços e Profissionais Verificados | Trancoso Resolve",
-    description: "Encontre diaristas, eletricistas, piscineiros, chefs e mais em Arraial d'Ajuda, BA. Profissionais verificados para sua vila, pousada ou residência no litoral baiano.",
-    canonical: "https://trancosoresolve.com.br/arraial-dajuda",
+    title: "Arraial d'Ajuda Bahia | Serviços e Profissionais da nossa rede | Trancoso Resolve",
+    description: "Encontre diaristas, eletricistas, piscineiros, chefs e mais em Arraial d'Ajuda, BA. Profissionais da nossa rede para sua vila, pousada ou residência no litoral baiano.",
+    canonical: "https://www.trancosoresolve.com.br/arraial-dajuda",
     schemaId: "schema-destino-arraial-dajuda",
     schema: {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Trancoso Resolve: Serviços em Arraial d'Ajuda",
-      "description": "Marketplace de serviços locais em Arraial d'Ajuda, Bahia. Profissionais verificados para vilas, pousadas e residências.",
-      "url": "https://trancosoresolve.com.br/arraial-dajuda",
+      "description": "Marketplace de serviços locais em Arraial d'Ajuda, Bahia. Profissionais da nossa rede para vilas, pousadas e residências.",
+      "url": "https://www.trancosoresolve.com.br/arraial-dajuda",
       "address": { "@type": "PostalAddress", "addressLocality": "Arraial d'Ajuda", "addressRegion": "BA", "addressCountry": "BR" },
       "geo": { "@type": "GeoCoordinates", "latitude": -16.4467, "longitude": -39.0744 },
       "areaServed": { "@type": "Place", "name": "Arraial d'Ajuda, Bahia, Brasil" }
@@ -50,7 +50,7 @@ export default function DestinoArraialDajuda() {
             <MapPin className="w-4 h-4" /> Arraial d'Ajuda, Bahia
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
-            Serviços Verificados<br />em <span className="text-orange-400">Arraial d'Ajuda</span>
+            Serviços da nossa rede<br />em <span className="text-orange-400">Arraial d'Ajuda</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
             O refúgio paradisíaco da Costa do Descobrimento, com profissionais de confiança para sua vila de férias, pousada boutique ou residência à beira-mar.
@@ -79,11 +79,11 @@ export default function DestinoArraialDajuda() {
                 Arraial d'Ajuda é o refúgio perfeito para quem busca tranquilidade, natureza intocada e beleza rústica. Conhecido pela Igreja de São João Batista colorida, praias virgens e uma atmosfera de aconchego, o destino atrai viajantes em busca de autenticidade.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                A Trancoso Resolve conecta proprietários de residências, gestores de pousadas e moradores a profissionais verificados e avaliados, da limpeza ao reparo, da reforma à jardinagem.
+                A Trancoso Resolve conecta proprietários de residências, gestores de pousadas e moradores a profissionais da nossa rede e avaliados, da limpeza ao reparo, da reforma à jardinagem.
               </p>
               <div className="flex flex-wrap gap-3">
                 {[
-                  { icon: Star, label: 'Profissionais verificados' },
+                  { icon: Star, label: 'Profissionais da nossa rede' },
                   { icon: Heart, label: 'Avaliados pela comunidade' },
                   { icon: MapPin, label: 'Locais e conhecidos' },
                 ].map(({ icon: Icon, label }) => (
@@ -113,7 +113,7 @@ export default function DestinoArraialDajuda() {
         <section className="mb-16">
           <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Serviços Disponíveis em Arraial d'Ajuda</h2>
-            <p className="text-muted-foreground">Profissionais verificados para cada necessidade da sua residência ou pousada</p>
+            <p className="text-muted-foreground">Profissionais da nossa rede para cada necessidade da sua residência ou pousada</p>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
             {servicos.map((s) => (

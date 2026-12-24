@@ -20,7 +20,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname  = path.dirname(__filename);
 
-const BASE_URL = 'https://trancosoresolve.com.br';
+const BASE_URL = 'https://www.trancosoresolve.com.br';
 const DIST_DIR = path.join(__dirname, '..', 'dist');
 
 // Cada entrada = { path, title, description, ogTitle?, ogDescription?, noIndex? }
@@ -28,23 +28,23 @@ const ROUTES = [
   // ── Destinos principais ────────────────────────────────────────────────
   {
     path: '/trancoso',
-    title: 'Serviços em Trancoso, BA | Profissionais Verificados | Trancoso Resolve',
-    description: 'Encontre diaristas, eletricistas, piscineiros, jardineiros e mais em Trancoso, Bahia. Profissionais verificados para villas, pousadas e residências. Atendimento rápido.',
+    title: 'Serviços em Trancoso, BA | Profissionais da nossa rede | Trancoso Resolve',
+    description: 'Encontre diaristas, eletricistas, piscineiros e jardineiros em Trancoso, Bahia, para villas, pousadas e residências da nossa rede.',
   },
   {
     path: '/arraial-dajuda',
-    title: "Serviços em Arraial d'Ajuda | Profissionais Verificados | Trancoso Resolve",
-    description: "Diaristas, eletricistas, piscineiros e profissionais verificados em Arraial d'Ajuda, Bahia. Contrate com segurança, resposta em até 2 horas.",
+    title: "Serviços em Arraial d'Ajuda | Nossa rede | Trancoso Resolve",
+    description: "Diaristas, eletricistas, piscineiros e profissionais da nossa rede em Arraial d'Ajuda, Bahia. Contrate com segurança, resposta em até 2 horas.",
   },
   {
     path: '/porto-seguro',
-    title: 'Serviços em Porto Seguro | Profissionais Verificados | Trancoso Resolve',
-    description: 'Profissionais verificados em Porto Seguro, Bahia: diaristas, eletricistas, jardineiros, piscineiros. Atendimento para residências, pousadas e empresas.',
+    title: 'Serviços em Porto Seguro | Profissionais da nossa rede | Trancoso Resolve',
+    description: 'Profissionais da nossa rede em Porto Seguro, Bahia: diaristas, eletricistas, jardineiros, piscineiros. Atendimento para residências, pousadas e empresas.',
   },
   {
     path: '/caraiva',
     title: 'Serviços em Caraíva, BA | Diaristas, Piscineiros e Mais | Trancoso Resolve',
-    description: 'Precisa de um serviço em Caraíva? Encontre diaristas, piscineiros, jardineiros e pedreiros verificados na vila de Caraíva, Bahia. Plataforma com avaliações reais.',
+    description: 'Precisa de serviço em Caraíva? Encontre diaristas, piscineiros, jardineiros e pedreiros da nossa rede. Preço sob consulta.',
   },
 
   // ── Páginas institucionais ─────────────────────────────────────────────
@@ -56,16 +56,21 @@ const ROUTES = [
   {
     path: '/Planos',
     title: 'Planos para Prestadores | Comece a Receber Clientes Hoje | Trancoso Resolve',
-    description: 'Escolha o plano ideal para seu negócio na Costa do Descobrimento. Cadastre-se gratuitamente ou assine um plano premium para receber mais clientes e ganhar visibilidade.',
+    description: 'Escolha o plano ideal para seu negócio na Costa do Descobrimento e receba mais clientes com a vitrine da Trancoso Resolve.',
+  },
+  {
+    path: '/Concierge',
+    title: 'Concierge de Alto Padrão | Presencial em Todo o Brasil | Trancoso Resolve',
+    description: 'Concierge 100% presencial de alto padrão em qualquer destino do Brasil: mansões e vilas exclusivas, aviação executiva e helicóptero, receptivo de aeroporto, chef particular, equipe de casa e eventos privados. Matriz em Trancoso, equipes presenciais em São Paulo, Rio de Janeiro e sob demanda. Atendimento em português, espanhol e inglês.',
   },
   {
     path: '/About',
-    title: 'Sobre a Trancoso Resolve | Plataforma de Serviços Verificados na Costa do Descobrimento',
-    description: 'Conheça a Trancoso Resolve: a vitrine digital oficial que conecta moradores, turistas e prestadores verificados em Trancoso, Arraial d\'Ajuda, Porto Seguro e Caraíva.',
+    title: 'Sobre a Trancoso Resolve | Nossa rede na Costa do Descobrimento',
+    description: 'Conheça a Trancoso Resolve, vitrine que conecta moradores, turistas e prestadores em Trancoso, Arraial, Porto Seguro e Caraíva.',
   },
   {
     path: '/Contact',
-    title: 'Contato | Trancoso Resolve',
+    title: 'Contato da Trancoso Resolve | Fale com a gente',
     description: 'Entre em contato com o Trancoso Resolve. Atendimento via WhatsApp, e-mail ou formulário para clientes e prestadores de serviço.',
   },
   {
@@ -74,41 +79,95 @@ const ROUTES = [
     description: "Explore todas as categorias de serviço disponíveis em Trancoso, Arraial d'Ajuda e Porto Seguro: diaristas, eletricistas, piscineiros, jardineiros e muito mais.",
   },
 
+  { path: '/Ajuda', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
+  { path: '/AjudaFaq', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
+  { path: '/ajuda', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
+  { path: '/FAQ', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
+  { path: '/faq', title: 'Ajuda e Perguntas Frequentes | Trancoso Resolve', description: 'Ajuda para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
+  { path: '/ComoFunciona', title: 'Como Funciona | Trancoso Resolve', description: 'Veja como contratar profissionais da nossa rede em Trancoso e na Costa do Descobrimento, com disponibilidade confirmada por data.' },
+  { path: '/como-funciona', title: 'Como Funciona | Trancoso Resolve', description: 'Veja como contratar profissionais da nossa rede em Trancoso e na Costa do Descobrimento, com disponibilidade confirmada por data.' },
+  { path: '/Seguranca', title: 'Segurança | Trancoso Resolve', description: 'Orientações de segurança para contratar profissionais da nossa rede, com disponibilidade confirmada por data.' },
+  { path: '/Termos', title: 'Termos de Serviço | Trancoso Resolve', description: 'Termos de serviço da Trancoso Resolve.' },
+  { path: '/TermosDeServico', title: 'Termos de Serviço | Trancoso Resolve', description: 'Termos de serviço da Trancoso Resolve.' },
+  { path: '/TermosDeUso', title: 'Termos de Uso | Trancoso Resolve', description: 'Termos de uso da Trancoso Resolve.' },
+  { path: '/termos-de-uso', title: 'Termos de Uso | Trancoso Resolve', description: 'Termos de uso da Trancoso Resolve.' },
+  { path: '/Privacidade', title: 'Política de Privacidade | Trancoso Resolve', description: 'Política de privacidade da Trancoso Resolve.' },
+  { path: '/PoliticaPrivacidade', title: 'Política de Privacidade | Trancoso Resolve', description: 'Política de privacidade da Trancoso Resolve.' },
+  { path: '/politica-privacidade', title: 'Política de Privacidade | Trancoso Resolve', description: 'Política de privacidade da Trancoso Resolve.' },
+  { path: '/PoliticaDevolucoes', title: 'Política de Devoluções | Trancoso Resolve', description: 'Política de devoluções e reembolsos da Trancoso Resolve para serviços contratados pela plataforma na Costa do Descobrimento, Bahia.' },
+  { path: '/Home', title: 'Trancoso Resolve | Profissionais da nossa rede em Trancoso', description: 'Profissionais da nossa rede em Trancoso, com disponibilidade confirmada por data.' },
+  { path: '/reveillon-trancoso-2027', title: 'Réveillon Trancoso 2027 | Trancoso Resolve', description: 'Réveillon Trancoso 2027, do ecossistema Toca Experience.' },
+  { path: '/destinos/trancoso', title: 'Serviços em Trancoso | Trancoso Resolve', description: 'Profissionais da nossa rede em Trancoso, com disponibilidade confirmada por data.' },
+  { path: '/destinos/arraial-dajuda', title: "Serviços em Arraial d'Ajuda | Trancoso Resolve", description: "Profissionais da nossa rede em Arraial d'Ajuda, com disponibilidade confirmada por data." },
+  { path: '/destinos/porto-seguro', title: 'Serviços em Porto Seguro | Trancoso Resolve', description: 'Profissionais da nossa rede em Porto Seguro, com disponibilidade confirmada por data.' },
+  { path: '/destinos/caraiva', title: 'Serviços em Caraíva | Trancoso Resolve', description: 'Profissionais da nossa rede em Caraíva, com disponibilidade confirmada por data.' },
+  { path: '/PrestadorFundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão.' },
+  { path: '/prestador-fundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão.' },
+  {
+    path: '/CadastroNovo',
+    title: 'Cadastro | Trancoso Resolve',
+    description: 'Crie sua conta na Trancoso Resolve com e-mail e senha. Profissionais da nossa rede, com disponibilidade confirmada por data.',
+    noIndex: true,
+  },
+  {
+    path: '/MeuPerfilPrestador',
+    title: 'Meu Perfil de Prestador | Trancoso Resolve',
+    description: 'Gerencie seu perfil de prestador na Trancoso Resolve.',
+    noIndex: true,
+  },
+  {
+    path: '/CadastroTipo',
+    title: 'Cadastro | Trancoso Resolve',
+    description: 'Crie sua conta na Trancoso Resolve com e-mail e senha.',
+    noIndex: true,
+  },
+  {
+    path: '/login',
+    title: 'Entrar | Trancoso Resolve',
+    description: 'Entre na Trancoso Resolve com e-mail e senha.',
+    noIndex: true,
+  },
+  {
+    path: '/register',
+    title: 'Cadastrar | Trancoso Resolve',
+    description: 'Crie sua conta na Trancoso Resolve com e-mail e senha.',
+    noIndex: true,
+  },
   // ── Serviços Trancoso ──────────────────────────────────────────────────
   {
     path: '/servicos/diarista-trancoso',
     title: 'Diarista em Trancoso, BA | Limpeza de Villas e Pousadas | Trancoso Resolve',
-    description: 'Contrate diaristas verificadas em Trancoso, Bahia para limpeza de villas, pousadas e casas de temporada. Avaliações reais, resposta em até 2 horas.',
+    description: 'Contrate diaristas da nossa rede em Trancoso, Bahia para limpeza de villas, pousadas e casas de temporada. Preço sob consulta pelo WhatsApp.',
   },
   {
     path: '/servicos/eletricista-trancoso',
     title: 'Eletricista em Trancoso, BA | Emergência e Instalações | Trancoso Resolve',
-    description: 'Eletricistas verificados em Trancoso para emergências, instalações e manutenção elétrica em residências, pousadas e villas. Atendimento rápido na Bahia.',
+    description: 'Eletricistas da nossa rede em Trancoso para emergências, instalações e manutenção elétrica em residências, pousadas e villas. Atendimento rápido na Bahia.',
   },
   {
     path: '/servicos/piscineiro-trancoso',
     title: 'Piscineiro em Trancoso, BA | Limpeza e Manutenção | Trancoso Resolve',
-    description: 'Serviço de limpeza e manutenção de piscinas em Trancoso, Bahia. Piscineiros verificados para villas, pousadas e residências.',
+    description: 'Serviço de limpeza e manutenção de piscinas em Trancoso, Bahia. Piscineiros da nossa rede para villas, pousadas e residências.',
   },
   {
     path: '/servicos/pedreiro-trancoso',
     title: 'Pedreiro em Trancoso, BA | Reformas e Construção | Trancoso Resolve',
-    description: 'Pedreiros verificados em Trancoso para reformas, construção e serviços gerais. Profissionais experientes na Costa do Descobrimento, Bahia.',
+    description: 'Pedreiros da nossa rede em Trancoso para reformas, construção e serviços gerais. Profissionais experientes na Costa do Descobrimento, Bahia.',
   },
   {
     path: '/servicos/pintor-trancoso',
     title: 'Pintor em Trancoso, BA | Pintura Interna e Externa | Trancoso Resolve',
-    description: 'Pintores verificados em Trancoso, Bahia para pintura interna e externa de residências, villas e pousadas.',
+    description: 'Pintores da nossa rede em Trancoso, Bahia, para pintura interna e externa de residências, villas, pousadas e casas de temporada.',
   },
   {
     path: '/servicos/jardineiro-trancoso',
     title: 'Jardineiro em Trancoso, BA | Paisagismo e Manutenção | Trancoso Resolve',
-    description: 'Jardineiros especializados em Trancoso para paisagismo, poda e manutenção de jardins em villas, pousadas e residências.',
+    description: 'Jardineiros especializados em Trancoso para paisagismo, poda e manutenção de jardins em villas, pousadas e residências da Bahia.',
   },
   {
     path: '/servicos/encanador-trancoso',
     title: 'Encanador em Trancoso, BA | Emergências e Instalações | Trancoso Resolve',
-    description: 'Encanadores verificados em Trancoso para emergências hidráulicas, instalações e manutenção. Atendimento rápido para villas, pousadas e residências.',
+    description: 'Encanadores da nossa rede em Trancoso para emergências hidráulicas, instalações e manutenção. Atendimento rápido para villas, pousadas e residências.',
   },
   {
     path: '/servicos/chef-trancoso',
@@ -118,12 +177,12 @@ const ROUTES = [
   {
     path: '/servicos/seguranca-trancoso',
     title: 'Segurança Particular em Trancoso, BA | Eventos e Residências | Trancoso Resolve',
-    description: 'Profissionais de segurança verificados em Trancoso para eventos, residências e estabelecimentos. Costa do Descobrimento, Bahia.',
+    description: 'Profissionais de segurança da nossa rede em Trancoso para eventos, residências e estabelecimentos. Costa do Descobrimento, Bahia.',
   },
   {
     path: '/servicos/motorista-trancoso',
     title: 'Motorista Particular em Trancoso, BA | Trancoso Resolve',
-    description: 'Motoristas particulares verificados em Trancoso para traslados, passeios e serviços de transporte na Costa do Descobrimento, Bahia.',
+    description: 'Motoristas particulares da nossa rede em Trancoso para traslados, passeios e serviços de transporte na Costa do Descobrimento, Bahia.',
   },
   {
     path: '/servicos/dj-trancoso',
@@ -137,30 +196,30 @@ const ROUTES = [
   },
   {
     path: '/servicos/rio-verde-trancoso',
-    title: 'Serviços em Rio Verde, Trancoso | Profissionais Verificados | Trancoso Resolve',
-    description: 'Profissionais verificados para casas e villas no bairro Rio Verde, Trancoso, Bahia. Diaristas, eletricistas e mais.',
+    title: 'Serviços em Rio Verde, Trancoso | Profissionais da nossa rede | Trancoso Resolve',
+    description: 'Profissionais da nossa rede para casas e villas no bairro Rio Verde, Trancoso, Bahia. Diaristas, eletricistas e mais.',
   },
   {
     path: '/servicos/pitinga-trancoso',
-    title: 'Serviços na Pitinga, Trancoso | Profissionais Verificados | Trancoso Resolve',
-    description: 'Profissionais verificados para a Praia da Pitinga, Trancoso. Diaristas, jardineiros e manutenção de residências de praia.',
+    title: 'Serviços na Pitinga, Trancoso | Profissionais da nossa rede | Trancoso Resolve',
+    description: 'Profissionais da nossa rede para a Praia da Pitinga, Trancoso. Diaristas, jardineiros e manutenção de residências de praia.',
   },
 
   // ── Serviços Arraial d'Ajuda ───────────────────────────────────────────
   {
     path: '/servicos/diarista-arraial-dajuda',
     title: "Diarista em Arraial d'Ajuda, BA | Trancoso Resolve",
-    description: "Diaristas verificadas em Arraial d'Ajuda, Bahia para limpeza de pousadas, casas de temporada e villas. Avaliações reais, resposta rápida.",
+    description: "Diaristas da nossa rede em Arraial d'Ajuda, Bahia para limpeza de pousadas, casas de temporada e villas. Preço sob consulta pelo WhatsApp.",
   },
   {
     path: '/servicos/eletricista-arraial-dajuda',
     title: "Eletricista em Arraial d'Ajuda, BA | Trancoso Resolve",
-    description: "Eletricistas verificados em Arraial d'Ajuda para instalações e emergências elétricas. Atendimento rápido a residências e pousadas.",
+    description: "Eletricistas da nossa rede em Arraial d'Ajuda para instalações e emergências elétricas. Atendimento rápido a residências e pousadas.",
   },
   {
     path: '/servicos/piscineiro-arraial-dajuda',
     title: "Piscineiro em Arraial d'Ajuda, BA | Trancoso Resolve",
-    description: "Limpeza e manutenção de piscinas em Arraial d'Ajuda, Bahia. Piscineiros verificados, atendimento regular ou avulso.",
+    description: "Limpeza e manutenção de piscinas em Arraial d'Ajuda, Bahia. Piscineiros da nossa rede, atendimento regular ou avulso.",
   },
   {
     path: '/servicos/cozinheiro-arraial-dajuda',
@@ -175,24 +234,24 @@ const ROUTES = [
   {
     path: '/servicos/pedreiro-arraial-dajuda',
     title: "Pedreiro em Arraial d'Ajuda, BA | Trancoso Resolve",
-    description: "Pedreiros verificados em Arraial d'Ajuda para reformas, construção e serviços gerais de manutenção residencial.",
+    description: "Pedreiros da nossa rede em Arraial d'Ajuda para reformas, construção e serviços gerais de manutenção residencial.",
   },
 
   // ── Serviços Porto Seguro ──────────────────────────────────────────────
   {
     path: '/servicos/diarista-porto-seguro',
     title: 'Diarista em Porto Seguro, BA | Trancoso Resolve',
-    description: 'Diaristas verificadas em Porto Seguro, Bahia para limpeza de residências, pousadas e estabelecimentos.',
+    description: 'Diaristas da nossa rede em Porto Seguro, Bahia, para limpeza de residências, pousadas, casas de temporada e estabelecimentos.',
   },
   {
     path: '/servicos/eletricista-porto-seguro',
     title: 'Eletricista em Porto Seguro, BA | Trancoso Resolve',
-    description: 'Eletricistas verificados em Porto Seguro para emergências e instalações elétricas residenciais e comerciais.',
+    description: 'Eletricistas da nossa rede em Porto Seguro, Bahia, para emergências, instalações e manutenção elétrica residencial e comercial.',
   },
   {
     path: '/servicos/piscineiro-porto-seguro',
     title: 'Piscineiro em Porto Seguro, BA | Trancoso Resolve',
-    description: 'Limpeza e manutenção de piscinas em Porto Seguro, Bahia. Profissionais verificados, atendimento residencial e empresarial.',
+    description: 'Limpeza e manutenção de piscinas em Porto Seguro, Bahia. Profissionais da nossa rede, atendimento residencial e empresarial.',
   },
   {
     path: '/servicos/cozinheiro-porto-seguro',
@@ -202,19 +261,19 @@ const ROUTES = [
   {
     path: '/servicos/jardineiro-porto-seguro',
     title: 'Jardineiro em Porto Seguro, BA | Trancoso Resolve',
-    description: 'Jardineiros em Porto Seguro para manutenção de jardins, paisagismo e cuidados com áreas verdes.',
+    description: 'Jardineiros em Porto Seguro, Bahia, para manutenção de jardins, paisagismo, poda e cuidados com áreas verdes de casas e pousadas.',
   },
   {
     path: '/servicos/pedreiro-porto-seguro',
     title: 'Pedreiro em Porto Seguro, BA | Trancoso Resolve',
-    description: 'Pedreiros verificados em Porto Seguro para reformas, construção e serviços de manutenção.',
+    description: 'Pedreiros da nossa rede em Porto Seguro para reformas, construção e serviços de manutenção.',
   },
 
   // ── Serviços Caraíva ───────────────────────────────────────────────────
   {
     path: '/servicos/diarista-caraiva',
     title: 'Diarista em Caraíva, BA | Trancoso Resolve',
-    description: 'Diaristas verificadas em Caraíva, Bahia para limpeza de pousadas e residências de praia.',
+    description: 'Diaristas da nossa rede em Caraíva, Bahia para limpeza de pousadas e residências de praia.',
   },
   {
     path: '/servicos/eletricista-caraiva',
@@ -246,7 +305,7 @@ const ROUTES = [
   {
     path: '/destinos/casamento-trancoso',
     title: 'Casamento em Trancoso, BA | Serviços e Fornecedores | Trancoso Resolve',
-    description: 'Organize seu casamento em Trancoso com profissionais verificados: DJs, cozinheiros, seguranças e serviços de limpeza. Casamentos inesquecíveis no Quadrado.',
+    description: 'Organize seu casamento em Trancoso com profissionais da nossa rede: DJs, cozinheiros, seguranças e serviços de limpeza. Casamentos inesquecíveis no Quadrado.',
   },
   {
     path: '/destinos/reveillon-trancoso',
@@ -267,7 +326,7 @@ const ROUTES = [
     title: 'Trancoso Resolve | Tese de Investimento | Marketplace da Costa do Descobrimento',
     description: 'Marketplace de serviços locais em Trancoso, Porto Seguro, Arraial d\'Ajuda e Caraíva. Tese, plano de 18 meses, modelo financeiro e uso de recursos. Contato via formulário na página.',
     ogTitle: 'Trancoso Resolve | Tese de Investimento',
-    ogDescription: 'Marketplace de serviços verificados da Costa do Descobrimento (BA). Tese, plano 18 meses, calculadora financeira e roteiro de Q&A no link.',
+    ogDescription: 'Marketplace de serviços da nossa rede da Costa do Descobrimento (BA). Tese, plano 18 meses, calculadora financeira e roteiro de Q&A no link.',
     noIndex: true,
   },
 
@@ -280,7 +339,7 @@ const ROUTES = [
   {
     path: '/costa-do-descobrimento',
     title: 'Costa do Descobrimento | Trancoso Resolve',
-    description: "Conheça a Costa do Descobrimento com a Trancoso Resolve. Serviços verificados em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva.",
+    description: "Conheça a Costa do Descobrimento com a Trancoso Resolve. Serviços da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva.",
   },
 ];
 
@@ -305,9 +364,27 @@ function injectHead(html, route) {
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/,   `$1${desc}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/,         `$1${canonical}$2`)
+    .replace(/(<link rel="alternate" hreflang="pt-BR" href=")[^"]*(")/, `$1${canonical}$2`)
+    .replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${canonical}$2`)
     .replace(/(<meta property="og:url" content=")[^"]*(")/,    `$1${canonical}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/,  `$1${ogTitle}$2`)
-    .replace(/(<meta property="og:description" content=")[^"]*(")/,  `$1${ogDesc}$2`);
+    .replace(/(<meta property="og:description" content=")[^"]*(")/,  `$1${ogDesc}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${ogTitle}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${ogDesc}$2`);
+
+  // Conteúdo estático por rota: H1, main, texto e links internos no HTML bruto.
+  // O React substitui este bloco ao montar, sem mudar cadastro nem backend.
+  const h1 = escapeForAttr(route.title.split('|')[0].trim());
+  const staticMain = `<div id="root"><a href="#conteudo">Pular para o conteúdo</a><main id="conteudo"><h1>${h1}</h1><p>${desc}</p><p>A Trancoso Resolve conecta você a profissionais da nossa rede em Trancoso, Arraial d'Ajuda, Porto Seguro e Caraíva, com disponibilidade confirmada para a data pedida antes da proposta. O preço é informado sob consulta pelo WhatsApp, sem valor publicado no site.</p><nav aria-label="Páginas principais"><a href="/ServicosCategoria">Todos os serviços</a> <a href="/ComoFunciona">Como funciona</a> <a href="/SejaPrestador">Seja prestador</a> <a href="/trancoso">Serviços em Trancoso</a> <a href="/PoliticaPrivacidade">Política de Privacidade</a> <a href="/TermosDeServico">Termos de Serviço</a></nav></main></div>`;
+  out = out.replace(/<div id=\"root\">[\s\S]*?<\/main>\s*<\/div>/, staticMain);
+
+  // LocalBusiness e FAQ só na home: nas internas eles repetiam schema rico
+  // em toda página e conflitavam com noindex em rotas como CadastroNovo.
+  out = out.replace(/\s*<!-- Structured Data: LocalBusiness[\s\S]*?<\/script>/, '');
+  out = out.replace(/\s*<!-- Structured Data: FAQ[\s\S]*?<\/script>/, '');
+  if (route.noIndex) {
+    out = out.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
+  }
 
   // Se a rota for privada (noIndex), sobrescreve a diretiva robots — mesmo assim
   // OG tags continuam funcionando (preview bonito no WhatsApp/LinkedIn/e-mail).
@@ -334,8 +411,9 @@ function injectHead(html, route) {
       name: serviceName,
       provider: {
         '@type': 'Organization',
+        '@id': 'https://www.trancosoresolve.com.br/#organization',
         name: 'Trancoso Resolve',
-        url: 'https://trancosoresolve.com.br',
+        url: 'https://www.trancosoresolve.com.br',
       },
       areaServed,
       url: canonical,
@@ -364,6 +442,11 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const baseHtml = fs.readFileSync(indexPath, 'utf-8');
+
+// Casca do app para as rotas sem HTML próprio (regra geral do vercel.json).
+// Com cleanUrls ligado, o Vercel não serve /index.html como destino de rewrite
+// e essas rotas caíam no 404.html; uma cópia com outro nome resolve.
+fs.writeFileSync(path.join(DIST_DIR, 'app.html'), baseHtml, 'utf-8');
 
 let ok = 0;
 let fail = 0;

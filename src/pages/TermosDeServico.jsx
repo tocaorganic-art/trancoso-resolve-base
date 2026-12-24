@@ -36,7 +36,7 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">2. Descrição do Serviço</h2>
           <p>
-            A Trancoso Resolve é uma plataforma digital que conecta clientes com prestadores de serviços verificados em Trancoso, Bahia. Oferecemos serviços nas categorias de limpeza, reparos, jardinagem, culinária e outros serviços especializados.
+            A Trancoso Resolve é uma plataforma digital que conecta clientes com prestadores de serviços da nossa rede em Trancoso, Bahia. Oferecemos serviços nas categorias de limpeza, reparos, jardinagem, culinária e outros serviços especializados.
           </p>
         </motion.section>
 
@@ -54,11 +54,13 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">4. Pagamentos e Preços</h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li>Preços podem ser alterados sem aviso prévio</li>
+            <li>Oferta única para prestadores: cadastro grátis até 12/01/2027, sem cartão e sem renovação automática</li>
+            <li>Depois dessa data, o plano Profissional custa R$ 59,99 por mês somente se o prestador optar por assinar</li>
+            <li>Sem comissão sobre serviços: o prestador fica com o valor combinado com o cliente</li>
             <li>Todos os preços são em Real (BRL)</li>
-            <li>Pagamentos são processados via Asaas de forma segura</li>
-            <li>Refúndos seguem nossa Política de Devoluções</li>
-            <li>Cobranças recorrentes podem ser canceladas a qualquer momento</li>
+            <li>Pagamento do serviço é direto entre cliente e prestador, combinado antes do serviço, inclusive pelo WhatsApp oficial quando o contato vier por esse canal</li>
+            <li>Cancelamentos e devoluções do serviço seguem o acordo direto entre cliente e prestador</li>
+            <li>Não há renovação automática do período gratuito</li>
           </ul>
         </motion.section>
 
@@ -71,7 +73,6 @@ export default function TermosDeServico() {
             <li>Assediar, ameaçar ou discriminar outros usuários</li>
             <li>Violar direitos de propriedade intelectual</li>
             <li>Tentar contornar mecanismos de segurança</li>
-            <li>Fazer contacto direto com prestadores para contornar a plataforma</li>
           </ul>
         </motion.section>
 
@@ -100,7 +101,7 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">8. Verificação e Segurança</h2>
           <p>
-            Todos os prestadores são submetidos a verificações de identidade e antecedentes. A Trancoso Resolve não garante a honestidade, integridade ou comportamento de nenhum usuário, mas se compromete a investigar comportamentos suspeitos.
+            A disponibilidade é confirmada por data antes da proposta. A Trancoso Resolve não garante a honestidade, integridade ou comportamento de nenhum usuário, mas se compromete a investigar comportamentos suspeitos.
           </p>
         </motion.section>
 
@@ -131,14 +132,14 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">12. Suspensão e Encerramento</h2>
           <p>
-            Reservamos o direito de suspender ou encerrar sua conta se você violar estes termos. Encerramento pode resultar na perda de acesso aos serviços e retenção de fundos pendentes.
+            Reservamos o direito de suspender ou encerrar sua conta se você violar estes termos. Encerramento pode resultar na perda de acesso aos serviços. A plataforma não retém valores de serviços pagos diretamente entre cliente e prestador.
           </p>
         </motion.section>
 
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">13. Resolução de Disputas</h2>
           <p>
-            Disputas serão primeiro submetidas à mediação pela equipe de suporte. Se não resolvida em 15 dias, as partes poderão buscar arbitragem ou ação legal conforme aplicável.
+            Cliente e prestador devem tentar resolver divergências diretamente. O suporte pode registrar a ocorrência e orientar os canais de contato, sem prometer mediação, prazo de solução ou resultado. As partes poderão buscar os meios legais aplicáveis.
           </p>
         </motion.section>
 
@@ -161,7 +162,7 @@ export default function TermosDeServico() {
           <p>
             Para dúvidas sobre estes termos: <strong>suporte@trancosoresolve.com.br</strong>
           </p>
-          <p className="text-sm text-muted-foreground mt-4">Última atualização: 30 de agosto de 2026</p>
+          <p className="text-sm text-muted-foreground mt-4">Última atualização: 16 de dezembro de 2026</p>
         </motion.section>
       </div>
     </div>

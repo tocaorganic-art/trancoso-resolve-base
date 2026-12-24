@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { enviarInteresse } from "@/lib/avisoInteresse";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -72,17 +72,7 @@ export default function Participar() {
     }
     setSubmitting(true);
     try {
-      const result = await base44.functions.invoke("registrarInteresseRegional", {
-        nome: form.nome.trim(),
-        profile_type: form.profile_type,
-        locality: form.locality,
-        category_interest: form.category_interest.trim(),
-        whatsapp: form.whatsapp.trim(),
-        email: form.email.trim(),
-        message: form.message.trim(),
-        consent: form.consent,
-        ...getUTM(),
-      });
+      await enviarInteresse(form, getUTM());
       setDone(true);
       toast.success("Recebemos seu interesse! Em breve entraremos em contato.");
     } catch {
@@ -280,8 +270,8 @@ export default function Participar() {
               Caraíva.
             </p>
             <p>
-              Quem oferece serviço recebe orientação sobre o cadastro, que pede documento, foto de perfil e as
-              regiões atendidas. O cadastro começa com dois meses grátis, sem cartão de crédito, e os cem primeiros
+              Quem oferece serviço recebe orientação sobre o cadastro, que pede foto de perfil, os serviços e as
+              regiões atendidas. O cadastro é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal, e os primeiros
               prestadores recebem o Selo Fundador.
             </p>
             <p>

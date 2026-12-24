@@ -169,7 +169,7 @@ export default function ComoFuncionaPage() {
     document.title = 'Como Funciona o Trancoso Resolve | Contrate Profissionais em Trancoso, BA';
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = 'Entenda como contratar profissionais em Trancoso em 3 passos simples. Busque, agende e resolve, com profissionais verificados e avaliados pela comunidade.';
+    meta.content = 'Entenda como contratar profissionais em Trancoso em 3 passos simples. Busque, agende e resolve, com profissionais da nossa rede e avaliados pela comunidade.';
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -208,7 +208,7 @@ export default function ComoFuncionaPage() {
   ];
 
   const trustBadges = [
-    { icon: <BadgeCheck className="w-6 h-6 text-orange-500" />, label: 'Verificados', sub: 'Identidade + Antecedentes' },
+    { icon: <BadgeCheck className="w-6 h-6 text-orange-500" />, label: 'Nossa rede', sub: 'Disponibilidade por data' },
     { icon: <Star className="w-6 h-6 text-orange-500" />, label: 'Avaliados', sub: 'Feedbacks reais de clientes' },
     { icon: <MapPin className="w-6 h-6 text-orange-500" />, label: 'Locais', sub: 'Profissionais de Trancoso' },
     { icon: <MessageCircle className="w-6 h-6 text-orange-500" />, label: 'Ágeis', sub: 'Contato direto via WhatsApp' },
@@ -230,10 +230,10 @@ export default function ComoFuncionaPage() {
     { q: 'Como contratar um serviço em Trancoso?', a: 'Acesse o Trancoso Resolve, navegue pelas categorias ou use a busca inteligente, escolha o profissional, envie sua solicitação e aguarde a confirmação. É simples e rápido.' },
     { q: 'Como o pagamento é feito?', a: 'O pagamento é combinado e realizado diretamente entre o cliente e o prestador. A plataforma facilita o contato e agendamento, e em breve teremos opções de pagamento integradas.' },
     { q: 'O que acontece se eu tiver um problema com o serviço?', a: 'Recomendamos que você entre em contato com o prestador para resolver. Se não for possível, nossa equipe de suporte pode mediar a situação. A avaliação após o serviço também é uma ferramenta importante.' },
-    { q: 'Como sei que um prestador é de confiança?', a: "Procure por prestadores com o selo 'Verificado'. Leia também as avaliações e comentários de outros clientes, que são um ótimo termômetro da qualidade do serviço." },
+    { q: 'Como sei que um prestador é de confiança?', a: "Confira o perfil e leia as avaliações e comentários de outros clientes, que são um ótimo termômetro da qualidade do serviço." },
     { q: 'Quanto custa usar o Trancoso Resolve para contratar?', a: 'Para clientes, a plataforma é totalmente gratuita. Você navega, compara e contrata sem pagar nada à plataforma. O valor é negociado diretamente com o prestador.' },
     { q: 'Posso contratar serviços para uma villa ou pousada em Trancoso?', a: 'Sim! Muitos prestadores têm experiência em pousadas, villas e imóveis de temporada. Ao solicitar o serviço, informe o endereço e detalhes do local para facilitar o atendimento.' },
-    { q: 'Como me cadastrar como prestador de serviços em Trancoso?', a: "Acesse a página 'Seja um Prestador', crie sua conta, preencha seu perfil com serviços, fotos e preços. Após a verificação de antecedentes, seu perfil fica visível para os clientes." },
+    { q: 'Como me cadastrar como prestador de serviços em Trancoso?', a: "Acesse a página 'Seja um Prestador', crie sua conta, preencha seu perfil com serviços, fotos e preços. Com o perfil completo, você fica visível para os clientes." },
   ];
 
   return (
@@ -260,7 +260,7 @@ export default function ComoFuncionaPage() {
           <BadgeCheck className="w-5 h-5 text-green-500 shrink-0" />
           <div>
             <p className="text-xs font-bold text-foreground">João Eletricista</p>
-            <p className="text-xs text-muted-foreground">Perfil verificado</p>
+            <p className="text-xs text-muted-foreground">Perfil na nossa rede</p>
           </div>
         </FloatingCard>
 
@@ -283,7 +283,7 @@ export default function ComoFuncionaPage() {
         <FloatingCard className="bottom-24 right-[6%] gap-2">
           <Users className="w-5 h-5 text-blue-400 shrink-0" />
           <div>
-            <p className="text-xs font-bold text-foreground">Prestadores verificados</p>
+            <p className="text-xs font-bold text-foreground">Prestadores da nossa rede</p>
             <p className="text-xs text-muted-foreground">ativos em Trancoso</p>
           </div>
         </FloatingCard>
@@ -318,7 +318,7 @@ export default function ComoFuncionaPage() {
             transition={{ duration: 0.7, delay: 0.25 }}
             className="text-lg text-slate-300 mb-8 max-w-xl mx-auto leading-relaxed"
           >
-            Conectamos você aos melhores profissionais de Trancoso. Entenda como transformamos suas necessidades em soluções em 3 passos.
+            Conectamos você a profissionais da nossa rede em Trancoso. Entenda o processo em 3 passos. Atualizado em 16/12/2026.
           </motion.p>
 
           <motion.div
@@ -468,7 +468,7 @@ export default function ComoFuncionaPage() {
             </div>
             <div className="mt-6 pt-5 border-t border-border">
               <Link to={createPageUrl('ServicosCategoria')} className="text-sm text-orange-700 hover:text-orange-500 font-semibold hover:underline inline-flex items-center gap-1">
-                Ver todos os profissionais verificados em Trancoso <ArrowRight className="w-3.5 h-3.5" />
+                Ver todos os profissionais da nossa rede em Trancoso <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </motion.div>
@@ -513,7 +513,7 @@ export default function ComoFuncionaPage() {
               </span>
               <h2 className="text-3xl md:text-4xl font-extrabold mb-3">Pronto para Resolver?</h2>
               <p className="text-orange-100 mb-8 max-w-md mx-auto text-base">
-                Encontre profissionais verificados em Trancoso agora mesmo, em menos de 2 minutos.
+                Encontre profissionais da nossa rede em Trancoso agora mesmo, em menos de 2 minutos.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Link to={createPageUrl('ServicosCategoria')}>

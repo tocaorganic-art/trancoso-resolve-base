@@ -16,11 +16,11 @@ export default function DestinoHub() {
   useEffect(() => {
     if (!dest) return;
     const prev = document.title;
-    document.title = `${label} | Serviços e Profissionais Verificados | Trancoso Resolve`;
+    document.title = `${label} | Serviços e Profissionais da nossa rede | Trancoso Resolve`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const prevDesc = metaDesc?.getAttribute('content') || '';
-    if (metaDesc) metaDesc.setAttribute('content', `Encontre profissionais verificados em ${label}, BA: diaristas, eletricistas, encanadores, jardineiros e chefs. Contrate com segurança pela Trancoso Resolve.`);
+    if (metaDesc) metaDesc.setAttribute('content', `Encontre profissionais da nossa rede em ${label}, BA: diaristas, eletricistas, encanadores, jardineiros e chefs. Contrate com segurança pela Trancoso Resolve.`);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -36,7 +36,7 @@ export default function DestinoHub() {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
       name: `Trancoso Resolve: Serviços em ${label}`,
-      description: `Marketplace de serviços locais em ${label}, Bahia. Profissionais verificados para o litoral sul da Bahia.`,
+      description: `Marketplace de serviços locais em ${label}, Bahia. Profissionais da nossa rede para o litoral sul da Bahia.`,
       url: `${BASE_URL}/${destino}`,
       address: { '@type': 'PostalAddress', addressLocality: label, addressRegion: 'BA', addressCountry: 'BR' },
       areaServed: { '@type': 'Place', name: `${label}, Bahia, Brasil` },
@@ -69,7 +69,7 @@ export default function DestinoHub() {
               Serviços em {label}
             </h1>
             <p className="text-xl text-orange-100 max-w-2xl mx-auto mb-8">
-              Profissionais verificados para sua villa, pousada ou residência em {label}. A gente resolve.
+              Profissionais da nossa rede para sua villa, pousada ou residência em {label}. A gente resolve.
             </p>
           </motion.div>
           <div className="flex flex-wrap justify-center gap-3">
@@ -98,7 +98,7 @@ export default function DestinoHub() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: Star,   title: 'Profissionais verificados',  desc: 'Antecedentes checados e avaliações de clientes reais.' },
+            { icon: Star,   title: 'Profissionais da nossa rede',  desc: 'disponibilidade checados e avaliações de clientes.' },
             { icon: Clock,  title: 'Resposta em até 2h',         desc: 'Conectamos você rapidamente ao profissional certo.' },
             { icon: Shield, title: 'Contrate com segurança',     desc: 'Sem intermediários. Combine direto com o profissional.' },
           ].map(({ icon: Icon, title, desc }, i) => (

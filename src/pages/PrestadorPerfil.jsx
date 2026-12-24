@@ -234,6 +234,12 @@ export default function PrestadorPerfilPage() {
         return rev;
       });
     }
+    // O Google não aceita avaliação em "Person": com avaliação real, o perfil é um negócio local.
+    if (personSchema.aggregateRating || personSchema.review) {
+      personSchema["@type"] = "LocalBusiness";
+      delete personSchema.jobTitle;
+      delete personSchema.worksFor;
+    }
 
     schema.text = JSON.stringify({
       "@context": "https://schema.org",

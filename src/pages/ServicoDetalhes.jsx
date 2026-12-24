@@ -94,9 +94,12 @@ export default function ServicoDetalhesPage() {
     const ratingValue = Number(provider?.rating);
     const reviewCount = Number(provider?.total_reviews);
     if (Number.isFinite(ratingValue) && ratingValue >= 1 && ratingValue <= 5 && Number.isFinite(reviewCount) && reviewCount > 0) {
+      // O Google não aceita avaliação em "Person": com nota real, o prestador é um negócio local.
+      providerSchema["@type"] = "LocalBusiness";
+      providerSchema.address = { "@type": "PostalAddress", "addressLocality": provider?.location?.city || "Trancoso", "addressRegion": "BA", "addressCountry": "BR" };
       providerSchema.aggregateRating = {
         "@type": "AggregateRating",
-        "itemReviewed": { "@type": "Person", "name": providerSchema.name },
+        "itemReviewed": { "@type": "LocalBusiness", "name": providerSchema.name },
         "ratingValue": ratingValue,
         "reviewCount": reviewCount,
         "bestRating": 5,

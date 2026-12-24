@@ -35,7 +35,10 @@
   --olive-900: #2B3118;
 
   /* ---- Sand · the signature warm cream ---- */
-  --sand: #F2DEC4;
+  --sand: #F3E3D0;   /* creme oficial do kit 16/12/2026 */
+  --cream: #F3E3D0;
+  --espresso: #241D16;
+  --black: #0A0A0A;
   --sand-soft: #F8ECDC;
   --sand-deep: #E6CDA9;
 
@@ -67,17 +70,19 @@
      ============================================================ */
 
   /* Brand */
-  /* #C1440E (terracota do kit) em vez de #E8571A: branco sobre #E8571A dá 3.6:1
-     e reprova no AA; sobre #C1440E dá 5.1:1. Aprovado por Tony em 12/11/2026. */
-  --brand-primary:        var(--orange-700);
-  --brand-primary-hover:  var(--orange-800);
-  --brand-primary-press:  #762E11;
+  /* Identidade 24/12/2026: botão laranja #E8571A com texto espresso
+     #241D16 (contraste ~5.4:1). Terracota #C1440E fica no hover e no
+     texto laranja sobre fundo claro (ver --color-brand-ink). */
+  --brand-primary:        var(--orange-500);
+  --brand-primary-hover:  var(--orange-700);
+  --brand-primary-press:  var(--orange-800);
+  --brand-on-primary:     var(--espresso);
   --brand-secondary:      var(--olive-500);
   --brand-secondary-hover:var(--olive-600);
   --brand-accent:         var(--terracotta);
 
   /* Surfaces */
-  --bg-page:        var(--neutral-50);
+  --bg-page:        var(--white);
   --bg-page-warm:   var(--sand-soft);
   --surface-card:   var(--white);
   --surface-sunken: var(--neutral-100);
@@ -86,15 +91,15 @@
   --surface-brand-soft: var(--orange-50);
   --surface-olive-soft: var(--olive-50);
   --surface-sand:   var(--sand);
-  --surface-dark:   var(--neutral-900);
+  --surface-dark:   var(--black);
 
   /* Text */
   --text-strong:    var(--neutral-900);
   --text-body:      var(--neutral-800);
   --text-muted:     var(--neutral-600);
   --text-subtle:    var(--neutral-500);
-  --text-on-brand:  var(--white);
-  --text-on-dark:   var(--sand-soft);
+  --text-on-brand:  var(--espresso);
+  --text-on-dark:   var(--cream);
   --text-link:      var(--orange-700);
 
   /* Borders & dividers */

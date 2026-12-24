@@ -14,7 +14,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: Nunito, ui-rounded, Segoe UI, system-ui, sans-serif;
+  --font-sans: Inter, system-ui, Segoe UI, Arial, sans-serif;
+  --font-body: Inter, system-ui, Segoe UI, Arial, sans-serif;
   --font-display: Nunito, ui-rounded, system-ui, sans-serif;
   --font-nunito: Nunito, ui-rounded, system-ui, sans-serif;
 
@@ -36,6 +37,10 @@
   --shadow-warm-xl: var(--shadow-xl);
   --shadow-brand: var(--shadow-brand-value);
 
+  --color-espresso: var(--espresso);
+  --color-cream: var(--cream);
+  --color-black-brand: var(--black);
+  --color-on-action: var(--brand-on-primary);
   --color-brand: var(--brand-primary);
   --color-brand-primary: var(--brand-primary);
   --color-brand-primary-hover: var(--brand-primary-hover);
@@ -332,37 +337,37 @@ button:focus-visible {
 @layer base {
   /* ===== LIGHT MODE — sand + laranja queimado ===== */
   :root {
-    --background: 33 50% 93%;       /* areia ~#F4E8D4 */
+    --background: 0 0% 100%;        /* branco (fundo claro da Resolve) */
     --foreground: 30 24% 11%;       /* #241D16 quente */
     --card: 0 0% 100%;
     --card-foreground: 30 24% 11%;
     --popover: 0 0% 100%;
     --popover-foreground: 30 24% 11%;
-    --primary: 18 86% 41%;          /* #C1440E terracota (AA com branco) */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 34 38% 88%;        /* warm light surface */
+    --primary: 18 82% 51%;          /* #E8571A laranja oficial */
+    --primary-foreground: 30 24% 11%; /* #241D16 espresso sobre o laranja */
+    --secondary: 33 59% 88%;        /* #F3E3D0 creme oficial */
     --secondary-foreground: 30 24% 11%;
-    --muted: 34 28% 88%;
+    --muted: 33 59% 92%;
     /* WCAG AA (Rodada 3, 17/10/2026): 30 16% 46% dava 3.82:1 contra o fundo —
        abaixo do mínimo de 4.5:1 para texto normal. Escurecido pra 4.7:1/5.4:1. */
     --muted-foreground: 30 22% 40%; /* warm gray text */
-    --accent: 78 36% 36%;           /* olive */
-    --accent-foreground: 0 0% 100%;
+    --accent: 75 36% 36%;           /* #6B7C3A oliva oficial */
+    --accent-foreground: 33 59% 88%;
     --destructive: 4 64% 51%;       /* #D7382B */
     --destructive-foreground: 0 0% 100%;
-    --border: 34 28% 80%;
-    --input: 34 28% 80%;
-    --ring: 18 86% 41%;
-    --chart-1: 18 86% 41%;
-    --chart-2: 78 36% 36%;
+    --border: 33 40% 82%;
+    --input: 33 40% 82%;
+    --ring: 18 86% 41%;            /* #C1440E terracota */
+    --chart-1: 18 82% 51%;
+    --chart-2: 75 36% 36%;
     --chart-3: 30 57% 50%;
     --chart-4: 188 53% 36%;
     --chart-5: 340 75% 55%;
     --radius: 0.5rem;
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 30 24% 11%;
-    --sidebar-primary: 18 86% 41%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 18 82% 51%;
+    --sidebar-primary-foreground: 30 24% 11%;
     --sidebar-accent: 34 38% 88%;
     --sidebar-accent-foreground: 30 24% 11%;
     --sidebar-border: 34 28% 80%;
@@ -371,19 +376,19 @@ button:focus-visible {
 
   /* ===== DARK MODE — café escuro + laranja queimado ===== */
   .dark {
-    --background: 35 53% 7%;        /* #1A1208 café escuro */
-    --foreground: 33 43% 93%;       /* warm near-white */
-    --card: 28 50% 10%;             /* dark warm card */
-    --card-foreground: 33 43% 93%;
-    --popover: 28 50% 10%;
-    --popover-foreground: 33 43% 93%;
-    --primary: 18 86% 41%;          /* mesmo laranja */
-    --primary-foreground: 0 0% 100%;
+    --background: 0 0% 4%;          /* #0A0A0A preto oficial */
+    --foreground: 33 59% 88%;       /* #F3E3D0 creme oficial */
+    --card: 30 24% 11%;             /* #241D16 espresso */
+    --card-foreground: 33 59% 88%;
+    --popover: 30 24% 11%;
+    --popover-foreground: 33 59% 88%;
+    --primary: 18 82% 51%;          /* #E8571A laranja oficial */
+    --primary-foreground: 30 24% 11%; /* #241D16 espresso sobre o laranja */
     --secondary: 26 37% 17%;        /* dark warm */
     --secondary-foreground: 33 43% 93%;
     --muted: 26 37% 17%;
     --muted-foreground: 30 23% 63%;
-    --accent: 78 36% 36%;           /* olive */
+    --accent: 75 36% 36%;           /* #6B7C3A oliva oficial */
     --accent-foreground: 0 0% 100%;
     --destructive: 4 64% 51%;
     --destructive-foreground: 0 0% 100%;
@@ -397,8 +402,8 @@ button:focus-visible {
     --chart-5: 340 75% 55%;
     --sidebar-background: 28 50% 10%;
     --sidebar-foreground: 33 43% 93%;
-    --sidebar-primary: 18 86% 41%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-primary: 18 82% 51%;
+    --sidebar-primary-foreground: 30 24% 11%;
     --sidebar-accent: 26 37% 17%;
     --sidebar-accent-foreground: 33 43% 93%;
     --sidebar-border: 26 35% 20%;
@@ -531,4 +536,40 @@ p, span, h1, h2, h3, h4, h5, h6, li, td, th, label, input, textarea {
    Regra fora de @layer vence as utilidades do Tailwind. */
 .participar-form [data-placeholder] {
   color: #475569;
+}
+
+/* ===== Identidade visual 24/12/2026 (kit 16/12/2026) =====
+   Nunito nos títulos, Inter no corpo. Botão laranja #E8571A com texto
+   espresso #241D16, inclusive nos utilitários legados com text-white.
+   Texto laranja sobre fundo claro usa terracota #C1440E (AA); no escuro,
+   o laranja oficial. Regras fora de @layer vencem utilitários Tailwind. */
+body {
+  font-family: Inter, system-ui, "Segoe UI", Arial, sans-serif;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: Nunito, ui-rounded, system-ui, sans-serif;
+}
+.bg-brand-primary,
+.bg-primary,
+.gradient-brand,
+.gradient-brand-hover {
+  color: #241D16;
+}
+.hover\:bg-primary\/90:hover {
+  color: #241D16;
+}
+.hover\:bg-brand-primary-hover:hover {
+  color: #F3E3D0;
+}
+.text-brand-primary,
+.text-primary {
+  color: #C1440E;
+}
+.dark .text-brand-primary,
+.dark .text-primary {
+  color: #E8571A;
+}
+.bg-brand-primary .text-brand-primary,
+.bg-primary .text-primary {
+  color: #241D16;
 }

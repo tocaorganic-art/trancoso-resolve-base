@@ -86,6 +86,23 @@ export default function ServicoDetalhesPage() {
     const schema = document.createElement('script');
     schema.id = schemaId;
     schema.type = 'application/ld+json';
+    const providerSchema = {
+      "@type": "Person",
+      "name": provider?.full_name || "Profissional"
+    };
+    if (provider?.photo_url) providerSchema.image = provider.photo_url;
+    const ratingValue = Number(provider?.rating);
+    const reviewCount = Number(provider?.total_reviews);
+    if (Number.isFinite(ratingValue) && ratingValue >= 1 && ratingValue <= 5 && Number.isFinite(reviewCount) && reviewCount > 0) {
+      providerSchema.aggregateRating = {
+        "@type": "AggregateRating",
+        "itemReviewed": { "@type": "Person", "name": providerSchema.name },
+        "ratingValue": ratingValue,
+        "reviewCount": reviewCount,
+        "bestRating": 5,
+        "worstRating": 1
+      };
+    }
     schema.text = JSON.stringify({
       "@context": "https://schema.org",
       "@graph": [
@@ -94,17 +111,7 @@ export default function ServicoDetalhesPage() {
           "name": service.title,
           "description": service.description,
           "serviceType": service.category,
-          "provider": {
-            "@type": "Person",
-            "name": provider?.full_name || "Profissional",
-            "image": provider?.photo_url,
-            "rating": {
-              "@type": "AggregateRating",
-              "ratingValue": provider?.rating || 0,
-              "reviewCount": provider?.total_reviews || 0,
-              "bestRating": 5
-            }
-          },
+          "provider": providerSchema,
           "areaServed": {
             "@type": "Place",
             "name": "Trancoso, BA"

@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 
 // Resumo de tudo o que o ecossistema Toca oferece (26/12/2026, pedido do Tony).

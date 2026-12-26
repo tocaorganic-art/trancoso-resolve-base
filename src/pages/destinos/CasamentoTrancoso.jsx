@@ -4,7 +4,7 @@ export default function CasamentoTrancoso() {
   return (
     <ServicoLocalPage
       title="Casamento em Trancoso: Guia Completo | Profissionais da nossa rede"
-      metaDescription="Tudo para seu casamento em Trancoso: chef, DJ, decoração, segurança, fotógrafo e mais. Profissionais da nossa rede, orçamento grátis. A gente resolve!"
+      metaDescription="Tudo para seu casamento em Trancoso: chef, DJ, decoração, segurança, fotógrafo e mais. Profissionais da nossa rede, orçamento. A gente resolve!"
       keywords="casamento Trancoso, wedding Trancoso, casamento Bahia, casamento praia Trancoso, fornecedores casamento Trancoso, buffet casamento Trancoso"
       canonicalUrl="https://www.trancosoresolve.com.br/destinos/casamento-trancoso"
       schemaData={{

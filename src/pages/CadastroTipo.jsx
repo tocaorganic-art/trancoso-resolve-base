@@ -90,16 +90,6 @@ export default function CadastroTipoPage() {
     // nunca fica mais que isso antes de seguir para /MeuPerfilPrestador.
     const prazoFinal = Date.now() + PRAZO_TOTAL_REDIRECT_MS;
     const comPrazo = (promise) => withTimeout(promise, Math.max(1000, prazoFinal - Date.now()));
-    // Cria o trial ANTES do redirect. O fire-and-forget anterior era abortado pela
-    // navegação (window.location.replace) e o trial se perdia silenciosamente.
-    // As chamadas têm prazo total (comPrazo): em rede lenta o
-    // fluxo segue para /MeuPerfilPrestador em vez de travar ou cair no /Dashboard.
-    try {
-      await comPrazo(base44.functions.invoke('criarTrialPrestador', { user_email: email, user_name: name }));
-    } catch {
-      localStorage.setItem('trial_pendente', 'true');
-    }
-
     // O cadastro completo acontece em MeuPerfilPrestador. Aqui criamos o registro
     // mínimo e a autorização LGPD; CPF e data de nascimento vão só para ServiceProviderPrivate.
     const providerData = {
@@ -301,7 +291,7 @@ export default function CadastroTipoPage() {
                       diarista, eletricista, piscineiro, pedreiro, pintor, jardineiro, encanador, cozinheiro,
                       segurança, motorista, entre outras funções. O cadastro pede documento, foto de perfil e as
                       regiões onde você atende. Prestador com CNPJ ou MEI envia também o documento da empresa. O
-                      cadastro é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal.
+                      plano Profissional custa R$ 59,99 por mês, sem comissão sobre serviços.
                     </p>
                     <p>
                       <strong className="text-foreground">Sou lojista</strong> é para quem tem loja, restaurante ou

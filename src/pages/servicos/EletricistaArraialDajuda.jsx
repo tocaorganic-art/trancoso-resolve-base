@@ -4,7 +4,7 @@ export default function EletricistaArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Eletricista em Arraial d'Ajuda | Emergência 24h | Trancoso Resolve"
-      metaDescription="Eletricista da nossa rede em Arraial d'Ajuda, BA. Emergências elétricas, instalações e reformas para pousadas e residências. Resposta rápida. Orçamento grátis!"
+      metaDescription="Eletricista da nossa rede em Arraial d'Ajuda, BA. Emergências elétricas, instalações e reformas para pousadas e residências. Resposta rápida. Orçamento!"
       keywords="eletricista Arraial d'Ajuda, eletricista Arraial Ajuda BA, elétrica Arraial d'Ajuda, emergência elétrica Arraial d'Ajuda"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/eletricista-arraial-dajuda"
       schemaData={{

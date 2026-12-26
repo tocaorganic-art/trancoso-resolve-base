@@ -4,7 +4,7 @@ export default function PintorTrancoso() {
   return (
     <ServicoLocalPage
       title="Pintor em Trancoso, BA | Pintura Residencial e Comercial | Trancoso Resolve"
-      metaDescription="Contrate pintor da nossa rede em Trancoso, Bahia. Pintura interna, externa e acabamentos finos para villas e residências. Orçamento grátis."
+      metaDescription="Contrate pintor da nossa rede em Trancoso, Bahia. Pintura interna, externa e acabamentos finos para villas e residências. Orçamento."
       keywords="pintor Trancoso, pintor Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, pintura Trancoso"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/pintor-trancoso"
       schemaData={{

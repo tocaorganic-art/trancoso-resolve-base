@@ -61,7 +61,7 @@ const SECTIONS = [
     title: '8. Avaliações e Conteúdo do Usuário',
     paragraphs: [
       'Avaliações devem refletir experiências reais. É proibido publicar avaliações falsas, compradas ou escritas com o objetivo de prejudicar terceiros. A plataforma pode remover avaliações que violem esta regra.',
-      'Ao enviar fotos, textos ou outros conteúdos à plataforma, você garante ser titular dos direitos sobre eles e concede à plataforma licença gratuita, não exclusiva e worldwide para hospedar, exibir e distribuir esse conteúdo com a finalidade de operar e divulgar a plataforma.'
+      'Ao enviar fotos, textos ou outros conteúdos à plataforma, você garante ser titular dos direitos sobre eles e concede à plataforma licença não exclusiva e worldwide para hospedar, exibir e distribuir esse conteúdo com a finalidade de operar e divulgar a plataforma.'
     ]
   },
   {

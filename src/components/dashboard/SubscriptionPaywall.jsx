@@ -1,30 +1,10 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
-import { LockKeyhole, CreditCard, Zap, Gift, Loader2 } from "lucide-react";
+import { LockKeyhole, CreditCard, Zap } from "lucide-react";
 import CancelSubscriptionButton from "./CancelSubscriptionButton";
-import { base44 } from "@/api/base44Client";
-import { toast } from "sonner";
 
-export default function SubscriptionPaywall({ subscriptionStatus, isTrial, hasAnySubscription, userEmail }) {
-  const [activatingTrial, setActivatingTrial] = useState(false);
-
-  const handleActivateTrial = async () => {
-    setActivatingTrial(true);
-    try {
-      await base44.functions.invoke('criarTrialPrestador', { user_email: userEmail });
-      localStorage.setItem('trial_pendente', Date.now().toString());
-      toast.success("Trial ativado! Carregando seu painel...");
-      setTimeout(() => window.location.reload(), 1500);
-    } catch (e) {
-      toast.error("Não foi possível ativar o trial. Tente novamente.");
-      setActivatingTrial(false);
-    }
-  };
-
-  // Mostra botão de trial apenas quando não há nenhuma assinatura prévia
-  const showTrialButton = !hasAnySubscription && userEmail;
+export default function SubscriptionPaywall({ subscriptionStatus, isTrial }) {
 
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-50 to-amber-50 flex items-center justify-center px-4">
@@ -57,25 +37,10 @@ export default function SubscriptionPaywall({ subscriptionStatus, isTrial, hasAn
         )}
 
         <div className="space-y-3">
-          {showTrialButton && (
-            <Button
-              onClick={handleActivateTrial}
-              disabled={activatingTrial}
-              className="w-full bg-linear-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 font-bold h-12 text-base"
-            >
-              {activatingTrial ? (
-                <Loader2 className="w-5 h-5 mr-2 animate-spin" />
-              ) : (
-                <Gift className="w-5 h-5 mr-2" />
-              )}
-              Ativar cadastro grátis até 12/01/2027
-            </Button>
-          )}
-
           <Link to={createPageUrl("Planos")} className="block">
-            <Button className={`w-full font-bold h-12 text-base ${showTrialButton ? 'bg-white border-2 border-amber-600 text-amber-700 hover:bg-amber-50' : 'bg-linear-to-r from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600'}`} variant={showTrialButton ? "outline-solid" : "default"}>
+            <Button className="w-full font-bold h-12 text-base bg-linear-to-r from-amber-600 to-orange-500 hover:from-amber-700 hover:to-orange-600">
               <CreditCard className="w-5 h-5 mr-2" />
-              {showTrialButton ? "Ou assinar direto" : "Ativar assinatura"}
+              Assinar o plano Profissional
             </Button>
           </Link>
 

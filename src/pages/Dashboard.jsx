@@ -14,7 +14,6 @@ import ClientMetrics from "../components/dashboard/ClientMetrics";
 import PermissionChecker from "../components/auth/PermissionChecker";
 import SubscriptionPaywall from "../components/dashboard/SubscriptionPaywall";
 import CheckoutSuccessBanner from "../components/dashboard/CheckoutSuccessBanner";
-import FounderBanner from "@/components/banners/FounderBanner";
 import { motion, useMotionValue, animate, useInView } from "framer-motion";
 
 function Counter({ target, suffix = '' }) {
@@ -160,7 +159,6 @@ function DashboardContent() {
   return (
     <div className="min-h-screen bg-background pb-24">
     {checkoutSuccess && <CheckoutSuccessBanner />}
-    <FounderBanner />
 
     <motion.div className="mb-8 pt-4"
       initial={{ opacity: 0, y: 16 }}

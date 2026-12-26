@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 const items = [
   { label: 'Clientes de alto padrão', solo: false, toca: true },
-  { label: 'Cadastro grátis até 12/01/2027, sem cartão', solo: false, toca: true },
+  { label: 'Plano Profissional de R$ 59,99/mês', solo: false, toca: true },
   { label: 'Gestão de agenda integrada com IA', solo: false, toca: true },
   { label: 'Avaliações e reputação online', solo: false, toca: true },
   { label: 'Suporte pelo WhatsApp oficial', solo: false, toca: true },

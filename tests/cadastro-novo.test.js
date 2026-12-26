@@ -8,7 +8,7 @@ test('CadastroNovo reaproveita Base44 sem dado sensível nem promessa proibida',
   const source = await read('../src/pages/CadastroNovo.jsx');
   assert.match(source, /ServiceProvider\.filter\(\{ created_by: currentEmail \}\)/);
   assert.match(source, /ServiceProvider\.update\(providers\[0\]\.id, providerData\)/);
-  assert.match(source, /criarTrialPrestador/);
+  assert.doesNotMatch(source, /criarTrialPrestador|grátis|gratuito/);
   assert.match(source, /LeadPrestadorForm/);
   assert.match(source, /twoFactor/);
   assert.match(source, /ClientProfile\.filter\(\{ created_by: currentEmail \}\)/);

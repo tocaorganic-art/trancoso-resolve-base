@@ -4,7 +4,7 @@ export default function PedreiroArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Pedreiro em Arraial d'Ajuda | Reforma e Construção | Trancoso Resolve"
-      metaDescription="Pedreiro da nossa rede em Arraial d'Ajuda, BA. Reformas, construção, acabamento e manutenção para pousadas e residências. Orçamento grátis. Trancoso Resolve!"
+      metaDescription="Pedreiro da nossa rede em Arraial d'Ajuda, BA. Reformas, construção, acabamento e manutenção para pousadas e residências. Orçamento. Trancoso Resolve!"
       keywords="pedreiro Arraial d'Ajuda, reforma Arraial d'Ajuda, construção Arraial Ajuda BA, pedreiro da nossa rede Arraial d'Ajuda"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/pedreiro-arraial-dajuda"
       schemaData={{

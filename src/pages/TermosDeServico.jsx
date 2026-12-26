@@ -54,13 +54,13 @@ export default function TermosDeServico() {
         <motion.section initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.3 }} className="mb-8 space-y-4">
           <h2 className="text-2xl font-bold text-orange-400">4. Pagamentos e Preços</h2>
           <ul className="list-disc pl-6 space-y-2">
-            <li>Oferta única para prestadores: cadastro grátis até 12/01/2027, sem cartão e sem renovação automática</li>
+            <li>Plano Profissional para prestadores: R$ 59,99 por mês, sem comissão sobre serviços</li>
             <li>Depois dessa data, o plano Profissional custa R$ 59,99 por mês somente se o prestador optar por assinar</li>
             <li>Sem comissão sobre serviços: o prestador fica com o valor combinado com o cliente</li>
             <li>Todos os preços são em Real (BRL)</li>
             <li>Pagamento do serviço é direto entre cliente e prestador, combinado antes do serviço, inclusive pelo WhatsApp oficial quando o contato vier por esse canal</li>
             <li>Cancelamentos e devoluções do serviço seguem o acordo direto entre cliente e prestador</li>
-            <li>Não há renovação automática do período gratuito</li>
+            <li>A assinatura pode ser cancelada a qualquer momento</li>
           </ul>
         </motion.section>
 

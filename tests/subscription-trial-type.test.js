@@ -15,6 +15,5 @@ test('todo trial_type gravado pelas funções existe no enum do Subscription', (
     if (!/Subscription/.test(src)) continue;
     for (const m of src.matchAll(/'((?:free|profissional)_\d+d)'/g)) usados.add(m[1]);
   }
-  assert.ok(usados.has('free_60d'), 'criarTrialPrestador deve gravar free_60d');
   for (const t of usados) assert.ok(permitidos.includes(t), `trial_type ${t} fora do enum`);
 });

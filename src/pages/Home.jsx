@@ -19,7 +19,6 @@ import {
   Baby, Zap, Star, Shirt, Car, Compass, PartyPopper, BookOpen, Home, Wrench, BrainCircuit, ArrowRight, MapPin, Paintbrush
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import OnboardingTour from "@/components/onboarding/OnboardingTour";
 import { useApp } from "@/contexts/AppContext";
 import { fetchAllPublicProviders } from "@/lib/publicProviders";
 
@@ -626,7 +625,6 @@ export default function HomePage() {
           </div>
         </div>
       )}
-      <OnboardingTour />
 
       {/* Carrossel de destaques — prestadores / empresas / clientes */}
       <div className="w-full overflow-hidden">

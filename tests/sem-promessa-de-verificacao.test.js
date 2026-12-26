@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 
 // Decisão do Tony (21/12/2026): as páginas públicas não prometem verificação
 // de identidade, checagem de antecedentes nem certificação dos prestadores.
-const PROMESSAS = /passam por verificação de identidade|confirmação de disponibilidade criminais|certificações NR10|registro no CREA/;
+const PROMESSAS = /Polícia Federal|bases oficiais \(|passam por verificação de identidade|confirmação de disponibilidade criminais|certificações NR10|registro no CREA/;
 
 test('páginas públicas não prometem verificação nem certificação dos prestadores', () => {
   const arquivos = execFileSync('git', ['ls-files', 'src/pages', 'src/components'], { encoding: 'utf8' })

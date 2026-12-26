@@ -41,6 +41,7 @@ const FeedbackCollector = lazy(() => import("./components/feedback/FeedbackColle
 import BottomNav from "./components/BottomNav";
 import ProFloatingButton from "./components/banners/ProFloatingButton";
 import PWAPrompt from "./components/optimization/PWAPrompt";
+import TudoQueFazemos from '@/components/TudoQueFazemos';
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -468,6 +469,8 @@ export default function Layout({ children, currentPageName }) {
           }
 
           <main id="main-content" className="flex-1 pb-24 md:pb-0 pt-12 md:pt-0">{children}</main>
+
+          <TudoQueFazemos lang={lang} />
 
           <footer className="text-white py-8 mt-8 pb-safe footer-float-spacing bg-[hsl(var(--card))]" style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 2rem)" }}>
             <div className="container mx-auto px-4 text-center">

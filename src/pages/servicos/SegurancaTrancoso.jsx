@@ -4,7 +4,7 @@ export default function SegurancaTrancoso() {
   return (
     <ServicoLocalPage
       title="Segurança Particular em Trancoso, BA | Vigilância para Villas e Eventos | Trancoso Resolve"
-      metaDescription="Contrate segurança particular da nossa rede em Trancoso, Bahia. Vigilância para villas, pousadas e eventos privados. Disponibilidade confirmada, orçamento grátis."
+      metaDescription="Contrate segurança particular da nossa rede em Trancoso, Bahia. Vigilância para villas, pousadas e eventos privados. Disponibilidade confirmada, orçamento."
       keywords="segurança Trancoso, segurança particular Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, vigilância Trancoso"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/seguranca-trancoso"
       schemaData={{

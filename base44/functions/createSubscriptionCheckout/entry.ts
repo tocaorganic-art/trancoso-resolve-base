@@ -7,31 +7,23 @@ import { maskEmail } from './piiMask.ts';
 // redireciona o usuário para a fatura da primeira cobrança (invoiceUrl),
 // onde ele escolhe Pix / boleto / cartão.
 //
-// Trial (regra comercial imutável): o Asaas não tem free_trial nativo —
-// implementamos via nextDueDate = hoje + trialDays (primeira cobrança futura).
+// Assinatura paga desde o início; períodos já concedidos seguem até o fim.
 //
 // Secrets: ASAAS_API_KEY (obrigatória), ASAAS_ENV ('sandbox' para testes).
 
 // ─── Plano único (BRL) ───────────────────────────────────────────────────────
 // Regra do Tony (13/11/2026): um único plano, Profissional, R$ 59,99/mês.
-// Teste grátis: todos usam o plano sem cobrança até TRIAL_FIM (data fixa, 60 dias
-// a partir de 13/11/2026). Depois dessa data a primeira cobrança é imediata.
-const TRIAL_FIM = '2027-01-12';
-function diasAteFimDoTeste(): number {
-  const fim = Date.parse(TRIAL_FIM + 'T23:59:59-03:00');
-  return Math.max(0, Math.ceil((fim - Date.now()) / 86400000));
-}
 interface PlanDef { nome: string; curto: string; monthly: number; annual: number | null; trialDays: number; }
 const PLANS: Record<string, PlanDef> = {
   // curto: nome exibido no Asaas Checkout (item.name max 30 chars)
-  profissional: { nome: 'Plano Profissional', curto: 'Plano Profissional', monthly: 59.99, annual: null, trialDays: diasAteFimDoTeste() },
+  profissional: { nome: 'Plano Profissional', curto: 'Plano Profissional', monthly: 59.99, annual: null, trialDays: 0 },
 };
 
 const BASE_URL = 'https://trancosoresolve.com.br';
 
 // Fingerprint de versão — permite verificar qual build está em produção
 // sem depender do pipeline de Publish. Atualizar a cada PR nesta função.
-const FN_VERSION = 'v95';
+const FN_VERSION = 'v96';
 
 function asaasBaseUrl(): string {
   return Deno.env.get('ASAAS_ENV') === 'sandbox'
@@ -239,8 +231,8 @@ Deno.serve(async (req) => {
     }
 
     // ─── REGRA (Tony, 13/10/2026): ordem do pagamento sem cartão no cadastro ──
-    // Enquanto o Teste Gratuito estiver em andamento, nenhuma assinatura paga
-    // pode ser iniciada (sem cobranças no período). Ordem correta: teste grátis
+    // Enquanto um período já concedido estiver em andamento, nenhuma assinatura paga
+    // pode ser iniciada (sem cobranças no período). Ordem correta: período já concedido
     // termina → prestador escolhe assinar (método escolhido no checkout).
     // Fail-closed: se não conseguir verificar, recusa o checkout.
     try {
@@ -253,7 +245,7 @@ Deno.serve(async (req) => {
         const endBR = (activeTrial.trial_end as string).split('-').reverse().join('/');
         return Response.json({
           error: 'trial_ativo',
-          message: `Seu Teste Gratuito está ativo até ${endBR}. Nenhuma cobrança é feita nesse período, você poderá assinar um plano quando ele terminar.`,
+          message: `Seu período já concedido está ativo até ${endBR}. Nenhuma cobrança é feita nesse período, você poderá assinar um plano quando ele terminar.`,
         });
       }
     } catch (trialCheckErr) {
@@ -267,31 +259,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Plano inválido' }, { status: 400 });
     }
 
-    // ─── Verificação de trial já consumido ───────────────────────────────────
-    // Teste grátis até TRIAL_FIM, uma vez por prestador.
-    // Quem já consumiu o trial não recebe outro.
-    let effectiveTrialDays = diasAteFimDoTeste();
-
-    if (effectiveTrialDays > 0) {
-      try {
-        const existingSubs = await base44.asServiceRole.entities.Subscription.filter({ user_email: user.email });
-        const existingSub = existingSubs?.[0] as { trial_consumed_at?: string } | undefined;
-        if (existingSub?.trial_consumed_at) {
-          effectiveTrialDays = 0;
-          console.log(
-            `[createSubscriptionCheckout] Trial anterior consumido em ${existingSub.trial_consumed_at}. ` +
-            `Removendo trial do checkout para ${maskEmail(user.email)}.`
-          );
-        }
-      } catch (checkErr) {
-        // Fail-closed: se não conseguiu verificar, não concede trial extra
-        effectiveTrialDays = 0;
-        console.warn(
-          `[createSubscriptionCheckout] Erro ao verificar trial anterior para ${maskEmail(user.email)}: ` +
-          `${(checkErr as Error).message}. Prosseguindo sem trial.`
-        );
-      }
-    }
+    const effectiveTrialDays = 0;
 
     const isAnnual = billing === 'annual' && planDef.annual !== null;
     const amount = isAnnual ? planDef.annual! : planDef.monthly;

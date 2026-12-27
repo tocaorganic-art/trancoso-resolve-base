@@ -119,7 +119,7 @@ export default function AssinaturaConfirmada() {
 
   const NEXT_STEPS = [
     planInfo ? `Plano contratado: ${planInfo.nome}` : 'Sua assinatura foi ativada!',
-    trialEndDate ? `Período gratuito até ${trialEndDate}, depois ${planInfo?.valor}` : (planInfo?.valor || 'Mensal automático'),
+    trialEndDate ? `Período inicial até ${trialEndDate}, depois ${planInfo?.valor}` : (planInfo?.valor || 'Mensal automático'),
     isAvulso ? 'Acesso de 1 mês ativo, sem renovação automática.' : 'Acesse seu painel e comece a receber pedidos agora.',
   ];
 
@@ -188,7 +188,7 @@ export default function AssinaturaConfirmada() {
           {isAvulso
             ? "Seu acesso de 1 mês está ativo! Aproveite a temporada."
             : trialEndDate
-              ? `Seu período gratuito começou. Nenhuma cobrança até ${trialEndDate}.`
+              ? `Seu período inicial começou. Próxima cobrança em ${trialEndDate}.`
               : "Sua assinatura foi ativada com sucesso!"}
         </motion.p>
 
@@ -221,7 +221,7 @@ export default function AssinaturaConfirmada() {
             <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/10">
               <Clock className="w-4 h-4 text-orange-400 shrink-0" />
               <p className="text-orange-300 text-xs">
-                <strong>Nenhuma cobrança</strong> durante o período gratuito.
+                <strong>Nenhuma cobrança</strong> durante o período inicial.
               </p>
             </div>
           )}

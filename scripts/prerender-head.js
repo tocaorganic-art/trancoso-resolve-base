@@ -101,8 +101,8 @@ const ROUTES = [
   { path: '/destinos/arraial-dajuda', title: "Serviços em Arraial d'Ajuda | Trancoso Resolve", description: "Profissionais da nossa rede em Arraial d'Ajuda, com disponibilidade confirmada por data." },
   { path: '/destinos/porto-seguro', title: 'Serviços em Porto Seguro | Trancoso Resolve', description: 'Profissionais da nossa rede em Porto Seguro, com disponibilidade confirmada por data.' },
   { path: '/destinos/caraiva', title: 'Serviços em Caraíva | Trancoso Resolve', description: 'Profissionais da nossa rede em Caraíva, com disponibilidade confirmada por data.' },
-  { path: '/PrestadorFundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão.' },
-  { path: '/prestador-fundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão.' },
+  { path: '/PrestadorFundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Plano Profissional de R$ 59,99 por mês, sem comissão sobre serviços.' },
+  { path: '/prestador-fundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Plano Profissional de R$ 59,99 por mês, sem comissão sobre serviços.' },
   {
     path: '/CadastroNovo',
     title: 'Cadastro | Trancoso Resolve',

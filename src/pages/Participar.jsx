@@ -271,7 +271,7 @@ export default function Participar() {
             </p>
             <p>
               Quem oferece serviço recebe orientação sobre o cadastro, que pede foto de perfil, os serviços e as
-              regiões atendidas. O cadastro é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal, e os primeiros
+              regiões atendidas. O plano Profissional custa R$ 59,99 por mês, e os primeiros
               prestadores recebem o Selo Fundador.
             </p>
             <p>

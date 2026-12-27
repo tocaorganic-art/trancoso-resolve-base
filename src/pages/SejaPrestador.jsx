@@ -41,7 +41,7 @@ const beneficios = [
   {
     icon: <CheckCircle className="w-8 h-8 text-olive-600" />,
     title: "Cadastro sem cartão",
-    description: "Oferta única: cadastre-se grátis até 12/01/2027, sem cartão e sem renovação automática."
+    description: "Cadastre-se como prestador. Plano Profissional de R$ 59,99 por mês, sem comissão sobre serviços."
   }
 ];
 
@@ -69,7 +69,7 @@ export default function SejaPrestadorPage() {
 
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = "Cadastre-se como prestador de serviços em Trancoso Resolve. Receba pedidos de clientes, oferta única grátis até 12/01/2027, sem cartão e construa sua reputação online.";
+    meta.content = "Cadastre-se como prestador de serviços em Trancoso Resolve. Receba pedidos de clientes, plano Profissional de R$ 59,99 por mês e construa sua reputação online.";
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -85,7 +85,7 @@ export default function SejaPrestadorPage() {
 
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
-    ogDesc.content = 'Cadastre-se como prestador de serviços em Trancoso Resolve. Receba pedidos de clientes, oferta única grátis até 12/01/2027, sem cartão e construa sua reputação online.';
+    ogDesc.content = 'Cadastre-se como prestador de serviços em Trancoso Resolve. Receba pedidos de clientes, plano Profissional de R$ 59,99 por mês e construa sua reputação online.';
 
     const schemaId = 'schema-seja-prestador';
     const existing = document.getElementById(schemaId);
@@ -100,7 +100,7 @@ export default function SejaPrestadorPage() {
           "@type": "WebPage",
           "name": "Serviços e Profissionais da Nossa Rede",
           "url": `${window.location.origin}/SejaPrestador`,
-          "description": "Do técnico de campo ao consultor autônomo: cadastre-se grátis até 12/01/2027, sem cartão, e apresente seus serviços a moradores e visitantes."
+          "description": "Do técnico de campo ao consultor autônomo: cadastre-se e apresente seus serviços a moradores e visitantes."
         },
         {
           "@type": "BreadcrumbList",
@@ -248,7 +248,7 @@ export default function SejaPrestadorPage() {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           className="container mx-auto text-center px-4 max-w-2xl relative z-10"
         >
-          <span className="inline-block bg-orange-500/15 border border-orange-500/30 text-orange-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">Oferta de Natal até 12/01/2027</span>
+          <span className="inline-block bg-orange-500/15 border border-orange-500/30 text-orange-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">Plano Profissional R$ 59,99/mês</span>
           <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 leading-tight">
             Sua Expertise no<br />
             <span className="text-transparent bg-clip-text bg-linear-to-r from-orange-400 via-amber-300 to-orange-400">Coração de Trancoso.</span>
@@ -259,7 +259,7 @@ export default function SejaPrestadorPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to={createPageUrl('CadastroNovo')}>
               <Button size="lg" className="bg-linear-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-bold text-lg px-10 shadow-xl shadow-orange-900/30 min-h-[52px] w-full sm:w-auto">
-                Cadastre-se grátis, sem cartão
+                Cadastre-se como prestador
               </Button>
             </Link>
             <Link to={createPageUrl('Planos')}>

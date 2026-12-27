@@ -4,7 +4,7 @@ export default function PiscineiroArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Piscineiro em Arraial d'Ajuda | Tratamento e Manutenção | Trancoso Resolve"
-      metaDescription="Piscineiro da nossa rede em Arraial d'Ajuda, BA. Tratamento, limpeza e manutenção de piscinas para pousadas e residências. Orçamento grátis!"
+      metaDescription="Piscineiro da nossa rede em Arraial d'Ajuda, BA. Tratamento, limpeza e manutenção de piscinas para pousadas e residências. Orçamento!"
       keywords="piscineiro Arraial d'Ajuda, limpeza piscina Arraial d'Ajuda, manutenção piscina Arraial Ajuda BA, tratamento piscina Arraial d'Ajuda"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-arraial-dajuda"
       schemaData={{

@@ -71,7 +71,7 @@ export default function ProviderGrid({
                             ? `Não encontramos profissionais para "${searchQuery}". Tente uma busca diferente ou explore as categorias.`
                             : hasActiveFilters 
                             ? "Nenhum prestador corresponde aos filtros selecionados. Ajuste sua busca e tente novamente."
-                            : "Cadastre-se grátis até 12/01/2027, sem cartão, e apresente seus serviços."}
+                            : "Assinar o plano Profissional, sem cartão, e apresente seus serviços."}
                     </p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
                         {hasActiveFilters && (

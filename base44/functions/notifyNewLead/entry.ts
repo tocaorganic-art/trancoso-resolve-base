@@ -61,7 +61,7 @@ O que acontece agora:
 • Você será contatado diretamente por WhatsApp para combinar detalhes, valores e agenda
 • Todos os prestadores passam por verificação de identidade e análise de antecedentes
 
-É grátis para quem contrata. Simples para quem trabalha.
+Simples para quem contrata e para quem trabalha.
 
 Se tiver dúvidas, acesse: https://trancosoresolve.com.br
 

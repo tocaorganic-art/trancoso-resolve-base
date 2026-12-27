@@ -51,7 +51,7 @@
      --brand-primary (#E8571A) é só 3:1, ok pra botão preenchido com texto
      branco, mas ilegível como cor de texto direta. Rodada 3 (17/10/2026). */
   --color-brand-ink: var(--terracotta-deep);
-  /* Cor única pro selo de oferta ("2 meses grátis"), em vez de verde cru
+  /* Cor única pro selo de oferta ("plano Profissional"), em vez de verde cru
      (bg-green-600) que destoava da paleta e variava de tela pra tela. */
   --color-offer: var(--green-success);
   --color-offer-foreground: var(--white);

@@ -4,7 +4,7 @@ export default function JardineiroArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Arraial d'Ajuda | Paisagismo e Manutenção | Trancoso Resolve"
-      metaDescription="Jardineiro da nossa rede em Arraial d'Ajuda, BA. Manutenção de jardins, paisagismo e poda para pousadas, villas e residências. Planos semanais. Orçamento grátis!"
+      metaDescription="Jardineiro da nossa rede em Arraial d'Ajuda, BA. Manutenção de jardins, paisagismo e poda para pousadas, villas e residências. Planos semanais. Orçamento!"
       keywords="jardineiro Arraial d'Ajuda, jardim Arraial d'Ajuda, paisagismo Arraial Ajuda BA, manutenção jardim Arraial d'Ajuda"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/jardineiro-arraial-dajuda"
       schemaData={{

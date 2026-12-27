@@ -98,7 +98,7 @@ export function pixelVerificationApproved() {
 }
 
 /**
- * Iniciou o período de trial (7 dias grátis Profissional).
+ * Iniciou o período de trial (assinatura Profissional).
  */
 export function pixelStartTrial(planId = 'prestador_profissional') {
   return pixelTrack('StartTrial', {

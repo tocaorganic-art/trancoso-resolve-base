@@ -4,7 +4,7 @@ export default function DiaristaArraialDajuda() {
   return (
     <ServicoLocalPage
       title="Diarista em Arraial d'Ajuda | Limpeza da nossa rede | Trancoso Resolve"
-      metaDescription="Contrate diarista da nossa rede em Arraial d'Ajuda, BA. Limpeza para pousadas, villas e casas de temporada. disponibilidade checados, orçamento grátis!"
+      metaDescription="Contrate diarista da nossa rede em Arraial d'Ajuda, BA. Limpeza para pousadas, villas e casas de temporada. disponibilidade checados, orçamento!"
       keywords="diarista Arraial d'Ajuda, limpeza Arraial d'Ajuda, diarista Arraial Ajuda BA, profissional da nossa rede Arraial d'Ajuda"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-arraial-dajuda"
       schemaData={{

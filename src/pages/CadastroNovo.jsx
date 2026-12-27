@@ -182,14 +182,6 @@ export default function CadastroNovo() {
       regiao,
       especialidades,
     }).catch(() => {});
-    try {
-      await withTimeout(base44.functions.invoke('criarTrialPrestador', {
-        user_email: currentEmail,
-        user_name: providerData.full_name,
-      }));
-    } catch {
-      localStorage.setItem('trial_pendente', 'true');
-    }
   };
 
   const saveClienteEmpresa = async (currentEmail) => {
@@ -276,7 +268,7 @@ export default function CadastroNovo() {
               <UserPlus className="mx-auto mb-3 h-10 w-10 text-orange-500" />
               <h1 className="text-3xl font-bold text-foreground">Cadastro Trancoso Resolve</h1>
               <p className="mt-2 text-muted-foreground">
-                Oferta única: cadastre-se grátis até 12/01/2027, sem cartão e sem renovação automática. Depois, plano Profissional de R$ 59,99 por mês somente se você optar por assinar, sem comissão sobre serviços.
+                Plano Profissional de R$ 59,99 por mês somente se você optar por assinar, sem comissão sobre serviços.
               </p>
             </div>
 

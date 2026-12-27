@@ -156,7 +156,7 @@ export default function CalculadoraGanhos() {
                 <ul className="text-xs text-slate-300 space-y-1">
                   <li>✅ Clientes da nossa rede e pagamento combinado</li>
                   <li>✅ Visibilidade para turistas de alto padrão</li>
-                  <li>✅ Painel de gestão completo e gratuito</li>
+                  <li>✅ Painel de gestão completo</li>
                   <li>✅ Pagamento combinado antes do serviço</li>
                 </ul>
               </CardContent>

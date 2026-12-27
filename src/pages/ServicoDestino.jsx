@@ -25,7 +25,7 @@ const FAQS = {
   jardineiro: [
     { q: 'Trabalham com plantas tropicais?', r: 'Sim! Especializados na flora tropical do litoral baiano, palmeiras, bromélias e espécies nativas.' },
     { q: 'Fazem manutenção periódica?', r: 'Sim! Combine frequência semanal ou quinzenal diretamente com o profissional.' },
-    { q: 'Fazem visita de avaliação?', r: 'Muitos oferecem visita inicial gratuita para avaliar o jardim e propor o serviço.' },
+    { q: 'Fazem visita de avaliação?', r: 'Muitos oferecem visita inicial de avaliação para avaliar o jardim e propor o serviço.' },
   ],
   chef: [
     { q: 'O chef leva os ingredientes?', r: 'Depende do combinado. Muitos oferecem o serviço completo (compra + preparo) ou só o preparo.' },

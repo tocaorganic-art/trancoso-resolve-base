@@ -13,7 +13,6 @@ import Testimonials from "@/components/home/Testimonials";
 import HeroSearch from "@/components/home/HeroSearch";
 import SocialProofBar from "@/components/home/SocialProofBar";
 import CTAPrestador from "@/components/home/CTAPrestador";
-import BannerRotativo from "@/components/BannerRotativo";
 import {
   Sparkles, UtensilsCrossed, Hammer, Leaf,
   Baby, Zap, Star, Shirt, Car, Compass, PartyPopper, BookOpen, Home, Wrench, BrainCircuit, ArrowRight, MapPin, Paintbrush
@@ -536,11 +535,6 @@ export default function HomePage() {
           </div>
         </div>
       )}
-
-      {/* Carrossel de destaques — prestadores / empresas / clientes */}
-      <div className="w-full overflow-hidden">
-        <BannerRotativo />
-      </div>
 
       {/* Hero com busca */}
       <HeroSearch />

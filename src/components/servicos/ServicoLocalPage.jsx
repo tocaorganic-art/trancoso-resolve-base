@@ -50,7 +50,7 @@ export default function ServicoLocalPage({
       return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
     };
     let seoDesc = metaDescription || `Encontre ${serviceLabel || category} da nossa rede em ${locationLabel}. Profissionais avaliados, atendimento rápido e seguro.`;
-    if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento grátis pela Trancoso Resolve.`;
+    if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento pela Trancoso Resolve.`;
     seoDesc = clampDesc(seoDesc);
     const label = serviceLabel || category || 'profissional';
 

@@ -44,7 +44,7 @@ test('identidade 24/12/2026: logo, favicon e redirect da raiz preservados', asyn
   const raiz = vercel.redirects.find((r) => r.source === '/');
   assert.ok(raiz, 'redirect da raiz sumiu');
   assert.equal(raiz.permanent, false);
-  assert.match(raiz.destination, /trancosoeventos\.com\.br\/\?entrar=resolve/);
+  assert.equal(raiz.destination, 'https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE');
   const csp = JSON.stringify(vercel.headers);
   assert.match(csp, /fonts\.googleapis\.com/);
   assert.match(csp, /fonts\.gstatic\.com/);

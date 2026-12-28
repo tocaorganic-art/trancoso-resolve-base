@@ -4,17 +4,6 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/",
-      "destination": "https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE",
-      "permanent": false,
-      "missing": [
-        {
-          "type": "query",
-          "key": "entrar"
-        }
-      ]
-    },
-    {
       "source": "/TocaConcierge",
       "destination": "/Concierge",
       "permanent": true

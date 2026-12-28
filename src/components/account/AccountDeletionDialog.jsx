@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { excluirMinhaConta } from '@/lib/excluirConta';
 import { Loader2, AlertTriangle, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -19,35 +19,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
-export default function AccountDeletionDialog({ providerId, userEmail }) {
+export default function AccountDeletionDialog({ providerId }) {
   const [step, setStep] = useState(1); // 1: warning, 2: confirmation
   const [confirmationText, setConfirmationText] = useState('');
   const [openDialog, setOpenDialog] = useState(false);
   const requiredText = 'excluir minha conta permanentemente';
 
   const deleteAccountMutation = useMutation({
-    mutationFn: async () => {
-      // Delete provider profile if exists
-      if (providerId) {
-        await base44.entities.ServiceProvider.delete(providerId);
-      }
-
-      // Delete all associated entities (subscriptions, service requests, etc)
-      const [subs, requests, reviews] = await Promise.all([
-        base44.entities.Subscription.filter({ user_email: userEmail }),
-        base44.entities.ServiceRequest.filter({ created_by: userEmail }),
-        base44.entities.ServiceReview.filter({ created_by: userEmail }),
-      ]);
-
-      await Promise.all([
-        ...subs.map(s => base44.entities.Subscription.delete(s.id)),
-        ...requests.map(r => base44.entities.ServiceRequest.delete(r.id)),
-        ...reviews.map(r => base44.entities.ServiceReview.delete(r.id)),
-      ]);
-
-      // Logout
-      await base44.auth.logout('/');
-    },
+    mutationFn: () => excluirMinhaConta({ providerId }),
     onError: (error) => {
       toast.error('Erro ao excluir conta', { 
         description: error.message 

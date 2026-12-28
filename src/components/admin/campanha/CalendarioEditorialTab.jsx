@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { toast } from "sonner";
 import { ExternalLink, Check } from "lucide-react";
 
@@ -61,7 +61,7 @@ export default function CalendarioEditorialTab({ posts, onRefresh }) {
   const updatePost = async (id, patch) => {
     setSaving(id);
     try {
-      await base44.entities.CampaignPost.update(id, patch);
+      await api.entities.CampaignPost.update(id, patch);
       toast.success("Conteúdo atualizado.");
       onRefresh?.();
     } catch {
@@ -74,12 +74,12 @@ export default function CalendarioEditorialTab({ posts, onRefresh }) {
   const aprovarPost = async (post) => {
     setSaving(post.id);
     try {
-      await base44.entities.CampaignPost.update(post.id, {
+      await api.entities.CampaignPost.update(post.id, {
         validation_status: "confirmed",
         production_status: "approved",
         approved_at: new Date().toISOString(),
       });
-      await base44.entities.ContentApproval.create({
+      await api.entities.ContentApproval.create({
         campaign_post_id: post.id,
         status: "approved",
         reviewed_at: new Date().toISOString(),

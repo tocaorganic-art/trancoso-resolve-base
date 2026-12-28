@@ -1,4 +1,4 @@
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 // Busca prestadores públicos (da nossa rede, sanitizados) via função backend
 // listPublicProviders, paginando até esgotar os resultados ou atingir o teto
@@ -9,7 +9,7 @@ const MAX_PAGES = 10;
 export async function fetchAllPublicProviders({ occupation } = {}) {
   const all = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
-    const res = await base44.functions.invoke('listPublicProviders', {
+    const res = await api.functions.invoke('listPublicProviders', {
       occupation,
       page,
       limit: 50,
@@ -23,7 +23,7 @@ export async function fetchAllPublicProviders({ occupation } = {}) {
 
 export async function fetchPublicProviderById(providerId) {
   if (!providerId) return null;
-  const res = await base44.functions.invoke('listPublicProviders', {
+  const res = await api.functions.invoke('listPublicProviders', {
     provider_id: providerId,
     limit: 1,
   });

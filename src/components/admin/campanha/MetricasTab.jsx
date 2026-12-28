@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { toast } from "sonner";
 import { Plus, Loader2 } from "lucide-react";
 
@@ -39,7 +39,7 @@ export default function MetricasTab({ metrics, posts, onRefresh }) {
     }
     setSaving(true);
     try {
-      await base44.entities.CampaignMetric.create(form);
+      await api.entities.CampaignMetric.create(form);
       toast.success("Métrica registrada.");
       setForm(EMPTY);
       onRefresh?.();

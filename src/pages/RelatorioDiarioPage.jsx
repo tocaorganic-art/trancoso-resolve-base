@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -18,7 +18,7 @@ export default function RelatorioDiarioPage() {
   const { data: relatorios, isLoading } = useQuery({
     queryKey: ['relatorioDiario', selectedDate],
     queryFn: async () => {
-      const result = await base44.entities.RelatorioDiario.filter({ data: selectedDate });
+      const result = await api.entities.RelatorioDiario.filter({ data: selectedDate });
       return Array.isArray(result) ? result : [];
     },
   });

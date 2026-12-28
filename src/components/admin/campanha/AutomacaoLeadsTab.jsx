@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Mail, CheckCircle2, Clock, AlertCircle, RefreshCw, Loader2 } from "lucide-react";
@@ -22,7 +22,7 @@ export default function AutomacaoLeadsTab({ leads = [] }) {
     if (!confirm("Confirmar reprocessamento dos emails pendentes?")) return;
     setProcessing(true);
     try {
-      const res = await base44.functions.invoke("reenviarEmailsBoasVindasPendentes", {});
+      const res = await api.functions.invoke("reenviarEmailsBoasVindasPendentes", {});
       const data = await res;
       toast.success(`${data.processed || 0} Leads processados. ${data.sent || 0} enviados, ${data.failed || 0} falhas.`);
     } catch {

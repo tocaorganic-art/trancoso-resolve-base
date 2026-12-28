@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Upload, Loader2, FileSpreadsheet } from "lucide-react";
@@ -26,7 +26,7 @@ export default function SeoCsvImport({ type, weekStart }) {
   const urlField = type === "pages" ? "page_url" : "keyword";
 
   const bulkMutation = useMutation({
-    mutationFn: (records) => base44.entities[entityName].bulkCreate(records),
+    mutationFn: (records) => api.entities[entityName].bulkCreate(records),
     onSuccess: (res) => {
       const count = Array.isArray(res) ? res.length : (res?.length ?? 0);
       toast.success(`${count || preview.length} registros importados!`);

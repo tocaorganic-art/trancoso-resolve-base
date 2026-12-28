@@ -7,8 +7,6 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { AppProvider } from '@/contexts/AppContext'
 import { queryClientInstance } from '@/lib/query-client'
 import { reportWebVitals, measurePageLoad } from '@/lib/performance'
-import VisualEditAgent from '@/lib/VisualEditAgent'
-import NavigationTracker from '@/lib/NavigationTracker'
 import AndroidBackHandler from '@/components/android/AndroidBackHandler'
 import AndroidBottomTabsPreserver from '@/components/android/AndroidBottomTabsPreserver'
 import WhatsAppStickyBar from '@/components/servicos/WhatsAppStickyBar'
@@ -93,7 +91,6 @@ const PrestadorFundadorPage = lazy(() => import('@/pages/PrestadorFundador'));
 const CostaDoDescobrimentoPage = lazy(() => import('@/pages/CostaDoDescobrimento'));
 const ParticiparPage = lazy(() => import('@/pages/Participar'));
 const CampanhaRegionalPage = lazy(() => import('@/pages/admin/CampanhaRegional'));
-const OAuthConsentPage = lazy(() => import('@/pages/OAuthConsent'));
 const ConfiguracoesContaPage = lazy(() => import('@/pages/ConfiguracoesConta'));
 const AjudaFaqPage = lazy(() => import('@/pages/AjudaFaq'));
 const TermosDeUsoPage = lazy(() => import('@/pages/TermosDeUso'));
@@ -153,13 +150,13 @@ const AUTHENTICATED_PAGE_KEYS = [
 const ADMIN_PAGE_KEYS = [
   'AdminAssinaturas', 'DiagnosticosCompletos', 'ManutencaoSistema',
   'MonitoringDashboard', 'AdminControleFinanceiro', 'AdminUserManagement',
-  'Base44ReportViewer', 'Base44Templates', 'DeployDashboard',
+  'DeployDashboard',
 ];
 
 // Rotas do chat IA in-platform suspenso (Rodada 3) — /AssistenteIA já
 // redireciona para /Assistentevirtual antes de chegar aqui, então checar o
 // destino final é suficiente. /Recomendador usa o agente nativo do Base44
-// (base44.agents.*), não as funções de IA quebradas — não é o mesmo
+// (api.agents.*), não as funções de IA quebradas — não é o mesmo
 // assistente, segue liberado.
 const SUSPENDED_AI_CHAT_PATHS = ['/Assistentevirtual'];
 
@@ -543,10 +540,6 @@ const AuthenticatedApp = () => {
             </LayoutWrapper>
           } />
 
-          <Route path="/oauth-consent" element={
-            <AnimatedPage><OAuthConsentPage /></AnimatedPage>
-          } />
-
           <Route path="/CadastroTipo" element={<Navigate to="/CadastroNovo" replace />} />
           <Route path="/Ajuda" element={<Navigate to="/ajuda" replace />} />
           <Route path="/AjudaFaq" element={<Navigate to="/ajuda" replace />} />
@@ -725,7 +718,6 @@ function App() {
         <AuthProvider>
           <QueryClientProvider client={queryClientInstance}>
             <Router>
-              <NavigationTracker />
               <AndroidBackHandler />
               <AndroidBottomTabsPreserver />
               <AuthenticatedApp />
@@ -734,7 +726,6 @@ function App() {
               {consent?.analytics && <SpeedInsights />}
             </Router>
             <Toaster />
-            {import.meta.env.DEV && <VisualEditAgent />}
           </QueryClientProvider>
         </AuthProvider>
       </ErrorBoundary>

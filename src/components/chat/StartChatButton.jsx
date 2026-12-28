@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Loader2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -11,18 +11,18 @@ export default function StartChatButton({ provider, service, className = "" }) {
 
   const { data: currentUser } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const startChatMutation = useMutation({
     mutationFn: async () => {
       if (!currentUser) {
-        base44.auth.redirectToLogin();
+        api.auth.redirectToLogin();
         return;
       }
 
       // Verifica se já existe conversa entre este cliente e prestador para este serviço
-      const existing = await base44.entities.ChatConversation.filter({
+      const existing = await api.entities.ChatConversation.filter({
         client_email: currentUser.email,
         provider_id: provider.id,
         ...(service?.id ? { service_id: service.id } : {}),
@@ -33,7 +33,7 @@ export default function StartChatButton({ provider, service, className = "" }) {
       }
 
       // Cria nova conversa
-      const conv = await base44.entities.ChatConversation.create({
+      const conv = await api.entities.ChatConversation.create({
         client_email: currentUser.email,
         client_name: currentUser.full_name || currentUser.email,
         provider_id: provider.id,
@@ -56,7 +56,7 @@ export default function StartChatButton({ provider, service, className = "" }) {
 
   const handleClick = () => {
     if (!currentUser) {
-      base44.auth.redirectToLogin();
+      api.auth.redirectToLogin();
       return;
     }
     startChatMutation.mutate();

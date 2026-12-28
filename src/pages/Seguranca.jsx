@@ -5,130 +5,11 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { createPageUrl } from '@/utils';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
+import { excluirMinhaConta } from '@/lib/excluirConta';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
-
-// ─── 2FA Settings Panel ────────────────────────────────────────────────
-function TwoFAPanel({ user }) {
-  const [enabled, setEnabled] = useState(!!user?.two_fa_enabled);
-  const [loading, setLoading] = useState(false);
-  const [confirmCode, setConfirmCode] = useState('');
-  const [awaitingCode, setAwaitingCode] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
-
-  const handleToggle = async () => {
-    if (!enabled) {
-      // Enabling: send code first
-      setLoading(true);
-      try {
-        const res = await base44.functions.invoke('twoFactor', { action: 'send' });
-        if (res?.data?.success) {
-          setAwaitingCode(true);
-          setErrorMsg('');
-        }
-      } catch {
-        toast.error('Erro ao enviar código de confirmação.');
-      } finally {
-        setLoading(false);
-      }
-    } else {
-      // Disabling: direct toggle
-      setLoading(true);
-      try {
-        await base44.auth.updateMe({ two_fa_enabled: false });
-        setEnabled(false);
-        toast.success('Autenticação em dois fatores desativada.');
-      } catch {
-        toast.error('Erro ao desativar 2FA.');
-      } finally {
-        setLoading(false);
-      }
-    }
-  };
-
-  const handleConfirmEnable = async () => {
-    if (confirmCode.length !== 6) return;
-    setLoading(true);
-    setErrorMsg('');
-    try {
-      const res = await base44.functions.invoke('twoFactor', { action: 'verify', code: confirmCode });
-      if (res?.data?.success) {
-        await base44.auth.updateMe({ two_fa_enabled: true });
-        setEnabled(true);
-        setAwaitingCode(false);
-        setConfirmCode('');
-        toast.success('2FA ativado com sucesso! Sua conta está mais protegida.');
-      } else {
-        setErrorMsg(res?.data?.error || 'Código inválido.');
-      }
-    } catch {
-      setErrorMsg('Erro ao verificar código.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  return (
-    <Card>
-      <CardHeader className="pb-3">
-        <CardTitle className="text-lg flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-amber-800" />
-          Autenticação em dois fatores (2FA)
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-slate-600">Receba um código por email ao fazer login.</p>
-            <span className={`inline-flex items-center gap-1 text-xs font-semibold mt-1 px-2 py-0.5 rounded-full ${
-              enabled ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-600'
-            }`}>
-              {enabled ? '● 2FA ativo' : '○ 2FA inativo'}
-            </span>
-          </div>
-          <Button
-            onClick={handleToggle}
-            disabled={loading || awaitingCode}
-            variant={enabled ? 'outline-solid' : 'default'}
-            className={enabled ? '' : 'bg-amber-700 hover:bg-amber-800 text-white'}
-          >
-            {loading && <Loader2 className="w-4 h-4 mr-1 animate-spin" />}
-            {enabled ? 'Desativar' : 'Ativar 2FA'}
-          </Button>
-        </div>
-
-        {awaitingCode && (
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
-            <p className="text-sm text-amber-800 font-medium">
-              Digite o código de 6 dígitos enviado para {user?.email}
-            </p>
-            <div className="flex gap-2">
-              <Input
-                type="text"
-                inputMode="numeric"
-                maxLength={6}
-                placeholder="000000"
-                value={confirmCode}
-                onChange={e => setConfirmCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                className="text-center text-lg font-bold tracking-widest w-36"
-              />
-              <Button onClick={handleConfirmEnable} disabled={confirmCode.length !== 6 || loading}
-                className="bg-amber-700 hover:bg-amber-800 text-white">
-                Confirmar
-              </Button>
-              <Button variant="ghost" onClick={() => { setAwaitingCode(false); setConfirmCode(''); }}>
-                Cancelar
-              </Button>
-            </div>
-            {errorMsg && <p className="text-red-600 text-sm">{errorMsg}</p>}
-          </div>
-        )}
-      </CardContent>
-    </Card>
-  );
-}
 
 // ─── Account Deletion Panel ────────────────────────────────────────────
 function DangerZonePanel({ user }) {
@@ -140,11 +21,12 @@ function DangerZonePanel({ user }) {
     if (typed !== user?.email) return;
     setLoading(true);
     try {
-      await base44.functions.invoke('notificarExclusaoConta', {});
-      toast.success('Solicitação de exclusão enviada. Nossa equipe entrará em contato em até 48h.');
-      setStep(0);
-    } catch {
-      toast.error('Erro ao enviar solicitação.');
+      const perfis = user?.user_type === 'prestador'
+        ? await api.entities.ServiceProvider.filter({ created_by: user.email })
+        : [];
+      await excluirMinhaConta({ providerId: perfis[0]?.id });
+    } catch (err) {
+      toast.error(err?.message || 'Não foi possível excluir a conta agora.');
     } finally {
       setLoading(false);
     }
@@ -237,7 +119,7 @@ const SecurityFeature = ({ icon, title, description, index = 0 }) => (
 export default function SegurancaPage() {
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     retry: false,
   });
 
@@ -282,7 +164,6 @@ export default function SegurancaPage() {
               <h2 className="text-2xl font-bold text-slate-900">Configurações de segurança da conta</h2>
             </div>
 
-            <TwoFAPanel user={user} />
             <DangerZonePanel user={user} />
           </div>
         )}

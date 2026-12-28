@@ -1,7 +1,7 @@
 # deploy.ps1 — build ou deploy isolado do Trancoso Resolve (Windows PowerShell)
 #Requires -Version 5.1
 param(
-    [ValidateSet('build', 'vercel', 'base44')]
+    [ValidateSet('build', 'vercel')]
     [string]$Target = 'build'
 )
 
@@ -31,11 +31,6 @@ switch ($Target) {
         npx vercel deploy --prod --yes
         if ($LASTEXITCODE -ne 0) { throw "Deploy Vercel falhou" }
         Write-Host "Deploy Vercel concluido."
-    }
-    'base44' {
-        npx base44 deploy --yes
-        if ($LASTEXITCODE -ne 0) { throw "Deploy Base44 falhou" }
-        Write-Host "Deploy Base44 concluido."
     }
 }
 

@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Loader2, Shield, Wrench } from 'lucide-react';
 import SystemHealthCheck from '@/components/maintenance/SystemHealthCheck';
@@ -13,7 +13,7 @@ import NetworkMonitor from '@/components/diagnostics/NetworkMonitor';
 export default function ManutencaoSistemaPage() {
   const { data: user, isLoading } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   if (isLoading) {

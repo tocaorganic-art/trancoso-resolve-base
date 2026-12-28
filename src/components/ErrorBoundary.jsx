@@ -2,7 +2,7 @@ import React from 'react';
 import { AlertCircle, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -20,7 +20,7 @@ class ErrorBoundary extends React.Component {
 
     // Loga o erro no backend (fire-and-forget, nunca bloqueia a UI)
     try {
-      base44.functions.invoke('logClientError', {
+      api.functions.invoke('logClientError', {
         error_message: error?.message || String(error),
         error_stack: error?.stack || '',
         component_stack: errorInfo?.componentStack || '',

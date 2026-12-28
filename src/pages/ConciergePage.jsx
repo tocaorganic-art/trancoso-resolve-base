@@ -5,13 +5,13 @@ import {
   Loader2, MapPin, Music4, Send, Sparkles, UtensilsCrossed, Car, Globe2,
   PlaneTakeoff, KeyRound,
 } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
 import { trackLead } from '@/utils/analytics.js';
 import { CONSENT_REOPEN_EVENT, trackAnalyticsEvent } from '@/utils/consent.js';
 import MetaTags from '@/components/seo/MetaTags';
 import {
   TOCA_SOCIAIS, TOCA_DEPOIMENTOS, CONCIERGE_CONTATO, CONCIERGE_MEDIA, VIDEO_TONY, ETAPAS, PILARES, PRACAS, TEXTOS,
 } from '@/data/conciergeContent';
+import { enviarPedidoPublico } from '@/lib/pedidoPublico.js';
 
 const ICONES = {
   casas: HomeIcon,
@@ -83,10 +83,8 @@ export default function ConciergePage() {
     setAviso('');
     setStatus('loading');
     try {
-      // IMPORTANTE (hotfix 11/09/2026): o `entities.Lead.create` direto do
-      // navegador retorna 403 para visitantes anônimos (RLS). Todas as portas
-      // públicas usam o backend createPublicLead (service role + dedup + CAPI).
-      await base44.functions.invoke('createPublicLead', {
+      // Pedido grava no Firestore (leads_resolve) e avisa a equipe pelo EmailJS.
+      await enviarPedidoPublico({
         name: form.nome,
         phone: form.whatsapp,
         email: form.email || undefined,

@@ -31,7 +31,9 @@ npm run preview    # preview de produção local
 npm run sitemap    # regenera public/sitemap.xml (scripts/generate-sitemap.js)
 ```
 
-**Stack:** React 18 + Vite 6.1 + Tailwind 3.4 + shadcn/ui (new-york) + Base44 SDK + Lucide icons.
+**Stack:** React 18 + Vite 6.1 + Tailwind 3.4 + shadcn/ui (new-york) + Firebase (Auth + Firestore, plano grátis) + Vercel + Lucide icons.
+
+> **Tony (21/12/2026):** não assina mais o Base44. Não usar nem sugerir Base44. Nada pago: só planos grátis (Firebase Spark, Vercel Hobby, EmailJS grátis). A pasta `base44/` fica só como histórico do backend antigo; nada dela roda.
 **Tipo:** SPA (Single Page Application), sem TypeScript estrito (JSX + `jsconfig.json`).
 
 ---
@@ -81,7 +83,9 @@ src/
 │       └── assets/         # Logo SVGs (mark, mono)
 │
 ├── api/                    # Integração com serviços
-│   ├── base44Client.js     # Base44 SDK wrapper
+│   ├── client.js           # Cliente de dados (Firebase Auth + Firestore)
+│   ├── firebase.js         # Carrega o Firebase sob demanda
+│   ├── regras.js           # Coleções resolve_*, acesso e funções puras
 │   ├── entities.js         # Mapeamento de entidades
 │   └── integrations.js     # APIs externas (Asaas, etc)
 │
@@ -243,16 +247,18 @@ shadcn/ui com tema **new-york**, 51+ componentes em `src/components/ui/`:
 **Regra:** componentes `ui/` são "headless" (sem lógica de negócio).
 Lógica vive em `components/` (e.g., `components/admin/`, `components/providers/`).
 
-### API e Base44 SDK
+### API (Firebase)
 
-- **Base44 client:** `api/base44Client.js` — wrapper do SDK
-- **Entities:** `api/entities.js` — mapeamento de tipos (User, Service, Provider, etc)
-- **Integrations:** `api/integrations.js` — Asaas, webhooks, etc
+- **Cliente:** `src/api/client.js` exporta `api` com o mesmo jeito do antigo SDK:
+  `api.auth.me()`, `api.entities.ServiceProvider.filter({...}, '-created_date')`, `api.integrations.Core.UploadFile({ file })`.
+- **Coleções:** `src/api/regras.js` mapeia cada entidade para uma coleção `resolve_*` do projeto Firebase `toca-eventos` e diz quem acessa.
+- **Regras:** `firebase/firestore.resolve.rules` (bloco para colar no console, sem apagar as coleções dos outros sites). Testes: `firebase/regras-resolve.test.mjs` e `src/api/client.emulador.test.js` (ver `firebase/README.md`).
+- **Fotos:** reduzidas no navegador, gravadas em `resolve_arquivos` e servidas por `api/arquivo/[id].js` (função do Vercel).
+- **Fora do ar até a fase 2:** pagamento/assinatura, chat, IA, verificação de documentos e WhatsApp (`api.functions.invoke` devolve 501).
 
-**Padrão:** use a instância do client para CRUD e queries.
 ```javascript
-import base44Client from '@/api/base44Client';
-const users = await base44Client.query('User', { /* filters */ });
+import { api } from '@/api/client';
+const meus = await api.entities.ServiceProvider.filter({ created_by: user.email });
 ```
 
 ### Hooks customizados
@@ -395,8 +401,8 @@ Todo PR deve passar em `npm run build` (0 erros) e em todos os testes.
 
 ### Hosting (conferido ao vivo em 29/10/2026)
 
-- **Produção (trancosoresolve.com.br) é publicada pelo Base44**, pelo botão **Publish**, que é **exclusivo do Tony**. Cabeçalhos ao vivo: Cloudflare na frente de Caddy/uvicorn (infra do Base44). O Base44 compila a `main` deste repositório (sync 2-way).
-- **Vercel (trancoso-resolve.vercel.app) é só cópia de reserva/preview de PR.** Não é a produção: variáveis de ambiente criadas no Vercel **não chegam** ao site oficial.
+- **Produção (www.trancosoresolve.com.br) é o Vercel** (projeto `trancoso-resolve`, domínios conferidos em 21/12/2026). Merge na `main` publica; só mergear com o ok do Tony.
+- Base44 não publica mais nada deste repositório.
 - `vercel.json`: rewrites para SPA e `/sitemap.xml` (vale só para a cópia no Vercel).
 - **Prova de deploy:** HTTP 200 sozinho não prova nada. Conferir pelo conteúdo do bundle ao vivo (ex.: buscar uma string da mudança no `assets/index-*.js` servido pelo domínio).
 
@@ -411,9 +417,9 @@ npm run build
 
 ### Variáveis de ambiente
 
-- Não há `.env` versionado. O build de produção do Base44 **não lê** variáveis `VITE_*` do Vercel.
+- Não há `.env` versionado. Variáveis públicas `VITE_*` (Firebase, EmailJS) ficam no Vercel do projeto `trancoso-resolve`.
 - **Valores públicos** (Project ID do Clarity, Measurement ID do GA4, Pixel Meta) podem ficar no código como valor padrão, com a variável `VITE_*` tendo prioridade se existir (ex.: `src/utils/consent.js`).
-- **Segredos** ficam só no backend, no painel de segredos do Base44, lidos com `Deno.env.get(...)`. Nunca hardcodar token, chave ou senha.
+- **Segredos** ficam só nas variáveis do Vercel, lidos nas funções de `api/`. Nunca hardcodar token, chave ou senha.
 
 ### Analytics e rastreamento (29/10/2026)
 
@@ -584,8 +590,8 @@ Consent Mode v2 (LGPD): tudo negado por padrão no `index.html` até o usuário 
    - Título do commit: mesmo título do PR
    - Body: vazio ou resumo automático do GitHub
 
-4. **Não publicar.** O Publish no Base44 é exclusivo do Tony. Avisar "Pronto para o Tony publicar" com o SHA do squash.
-   Depois do Publish, conferir no bundle ao vivo do trancosoresolve.com.br se a mudança entrou.
+4. **Merge = publicação.** O Vercel publica a `main` sozinho, então só mergear com o ok do Tony.
+   Depois, conferir no bundle ao vivo do www.trancosoresolve.com.br se a mudança entrou.
 
 5. **Repetir para todos os PRs abertos**, na ordem: mais antigo → mais novo
 
@@ -593,14 +599,13 @@ Consent Mode v2 (LGPD): tudo negado por padrão no `index.html` até o usuário 
 
 - **NUNCA** usar `merge_method: merge` (gera commit extra) — sempre squash
 - **NUNCA** push direto em `main` — branch protection está ativa
-- Depois do Publish, o commit do `base44-builder[bot]` na `main` é o sync esperado; não reverter. Se não houve mudança feita no Builder, ele não cria commit (normal).
 - Se um PR tiver CI falhando, investigar e corrigir antes de mergear
 - Commit messages em português, imperativo ("fix: corrige", "feat: adiciona")
-- Após mergear, o Vercel gera só a cópia de reserva; a produção só muda quando o Tony clica Publish no Base44
+- Após mergear, o Vercel publica a produção.
 
 ### Regras inegociáveis (confirmadas pelo Tony)
 
-1. **Publish é exclusivo do Tony.** Nunca rodar `base44 deploy`, `site deploy` nem `entities push`.
+1. **Publicar é decisão do Tony.** Nada de merge na `main` sem o ok dele. Base44 não é mais usado.
 2. **Arquivos protegidos:** `src/lib/facebook-pixel.ts`, `src/lib/whatsapp-templates.ts`, `src/utils/index.js` e todos os `base44/functions/*/entry.ts` (a pasta `_shared` é helper e não tem `entry.ts`). Se faltar algum, parar e avisar; nunca recriar.
 3. **`index.html`:** só mudanças cirúrgicas, sem tocar em LGPD/Consent Mode nem no Meta Pixel.
 4. **Pagamentos:** Asaas é o gateway oficial. Não editar nem reativar Mercado Pago ou Stripe; só sinalizar.

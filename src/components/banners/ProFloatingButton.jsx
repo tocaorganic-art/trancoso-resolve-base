@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Zap, X } from "lucide-react";
 
 const TRIAL_DAYS = 60;
@@ -15,14 +15,14 @@ export default function ProFloatingButton() {
 
   const { data: user } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: mySubscription } = useQuery({
     queryKey: ["mySubscription", user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
-      const subs = await base44.entities.Subscription.filter({ user_email: user.email });
+      const subs = await api.entities.Subscription.filter({ user_email: user.email });
       return subs?.find(s => s.status === "active" || s.status === "trial") || null;
     },
     enabled: !!user,

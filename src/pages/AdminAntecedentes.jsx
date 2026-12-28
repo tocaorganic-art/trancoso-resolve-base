@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-// Chamado via SDK: base44.functions.invoke('verificarAntecedentes', {})
+// Chamado via SDK: api.functions.invoke('verificarAntecedentes', {})
 import {
   Loader2, ShieldCheck, Search, CheckCircle, XCircle, Clock, AlertTriangle, RefreshCw
 } from "lucide-react";
@@ -33,25 +33,25 @@ export default function AdminAntecedentesPage() {
 
   const { data: user, isLoading: isLoadingUser } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: providers, isLoading } = useQuery({
     queryKey: ["allProviders"],
-    queryFn: () => base44.entities.ServiceProvider.list('-created_date', 200),
+    queryFn: () => api.entities.ServiceProvider.list('-created_date', 200),
     enabled: !!user && user.role === "admin",
     staleTime: 0,
   });
 
   const { data: privados } = useQuery({
     queryKey: ["allProvidersPrivate"],
-    queryFn: () => base44.entities.ServiceProviderPrivate.list('-created_date', 500),
+    queryFn: () => api.entities.ServiceProviderPrivate.list('-created_date', 500),
   });
   const cpfPorProvider = Object.fromEntries((privados || []).map((r) => [r.service_provider_id, r.cpf]));
 
   const { data: verifications } = useQuery({
     queryKey: ["allBackgroundVerifications"],
-    queryFn: () => base44.entities.Verificacao.filter({ verification_type: "background_check" }, "-created_date", 500),
+    queryFn: () => api.entities.Verificacao.filter({ verification_type: "background_check" }, "-created_date", 500),
     enabled: !!user && user.role === "admin",
     staleTime: 0,
   });
@@ -60,7 +60,7 @@ export default function AdminAntecedentesPage() {
     mutationFn: (providerId) => {
       const verification = verifications?.find((item) => item.provider_id === providerId);
       if (!verification?.id) throw new Error("Nenhuma verificação de antecedentes encontrada na fila.");
-      return base44.functions.invoke("adminVerificacao", {
+      return api.functions.invoke("adminVerificacao", {
         verificacao_id: verification.id,
         action: "aprovar",
       });
@@ -80,7 +80,7 @@ export default function AdminAntecedentesPage() {
     mutationFn: (providerId) => {
       const verification = verifications?.find((item) => item.provider_id === providerId);
       if (!verification?.id) throw new Error("Nenhuma verificação de antecedentes encontrada na fila.");
-      return base44.functions.invoke("adminVerificacao", {
+      return api.functions.invoke("adminVerificacao", {
         verificacao_id: verification.id,
         action: "rejeitar",
         motivo: "Revisão administrativa",
@@ -95,7 +95,7 @@ export default function AdminAntecedentesPage() {
   });
 
   const reverificaMutation = useMutation({
-    mutationFn: (id) => base44.functions.invoke('verificarAntecedentes', { service_provider_id: id }),
+    mutationFn: (id) => api.functions.invoke('verificarAntecedentes', { service_provider_id: id }),
     onSuccess: () => {
       toast.success("🔄 Verificação reenviada para Infosimples.");
       queryClient.invalidateQueries({ queryKey: ["allProviders"] });

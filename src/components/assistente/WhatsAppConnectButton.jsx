@@ -1,4 +1,4 @@
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 
 /**
  * Botão para conversar com a Toca pelo WhatsApp.
@@ -7,7 +7,7 @@ import { base44 } from '@/api/base44Client';
 export default function WhatsAppConnectButton() {
   return (
     <a
-      href={base44.agents.getWhatsAppConnectURL('toca')}
+      href={api.agents.getWhatsAppConnectURL('toca')}
       target="_blank"
       rel="noopener noreferrer"
       className="flex items-center gap-1.5 px-3 h-9 rounded-full bg-[#25D366]/15 hover:bg-[#25D366]/25 text-[#25D366] text-xs font-bold transition-colors min-h-[36px]"

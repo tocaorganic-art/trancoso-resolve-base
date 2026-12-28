@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -44,18 +44,18 @@ export default function BackgroundCheckFlow({ prestadorId, onVerificationComplet
     try {
       // CPF fica em ServiceProviderPrivate (LGPD); o backend consulta a partir dele
       const cpfDigitos = formData.cpf.replace(/\D/g, '');
-      const privados = await base44.entities.ServiceProviderPrivate.filter({ service_provider_id: prestadorId });
+      const privados = await api.entities.ServiceProviderPrivate.filter({ service_provider_id: prestadorId });
       if (privados?.length) {
-        await base44.entities.ServiceProviderPrivate.update(privados[0].id, { cpf: cpfDigitos });
+        await api.entities.ServiceProviderPrivate.update(privados[0].id, { cpf: cpfDigitos });
       } else {
-        await base44.entities.ServiceProviderPrivate.create({
+        await api.entities.ServiceProviderPrivate.create({
           service_provider_id: prestadorId,
           cpf: cpfDigitos,
           data_nascimento: formData.dateOfBirth,
         });
       }
 
-      const res = await base44.functions.invoke('verificarAntecedentes', {
+      const res = await api.functions.invoke('verificarAntecedentes', {
         service_provider_id: prestadorId,
       });
       const data = res?.data || {};

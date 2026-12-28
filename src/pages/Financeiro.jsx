@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { 
   TrendingUp, Upload, FileText, 
   AlertCircle, Download, Plus, Star, Loader2, RefreshCw
@@ -62,7 +62,7 @@ function FinanceiroContent() { // Renamed from FinanceiroPage
 
   const { data: user, isLoading: isUserLoading, isError: isUserError } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   // This useEffect block is removed as PermissionChecker now handles the user type redirection.
@@ -74,7 +74,7 @@ function FinanceiroContent() { // Renamed from FinanceiroPage
 
   const { data: transactions, isLoading: isTransactionsLoading, error: transactionsError, refetch } = useQuery({
     queryKey: ['transactions', user?.email],
-    queryFn: () => base44.entities.Transaction.filter({ created_by: user.email }, '-date'),
+    queryFn: () => api.entities.Transaction.filter({ created_by: user.email }, '-date'),
     initialData: [],
     enabled: !!user,
     retry: 2,

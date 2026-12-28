@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 
@@ -28,14 +28,14 @@ function MeusServicosContent() {
 
   const { data: user, isLoading: isUserLoading } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: provider, isLoading: isProviderLoading } = useQuery({
     queryKey: ['myServiceProvider', user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
-      const results = await base44.entities.ServiceProvider.filter({ created_by: user.email });
+      const results = await api.entities.ServiceProvider.filter({ created_by: user.email });
       return results[0] || null;
     },
     enabled: !!user,
@@ -43,13 +43,13 @@ function MeusServicosContent() {
 
   const { data: services, isLoading: isServicesLoading } = useQuery({
     queryKey: ['myServiceListings', provider?.id],
-    queryFn: () => base44.entities.ServiceListing.filter({ provider_id: provider.id }),
+    queryFn: () => api.entities.ServiceListing.filter({ provider_id: provider.id }),
     enabled: !!provider,
     initialData: [],
   });
 
   const createMutation = useMutation({
-    mutationFn: (data) => base44.entities.ServiceListing.create({ ...data, provider_id: provider.id, active: true }),
+    mutationFn: (data) => api.entities.ServiceListing.create({ ...data, provider_id: provider.id, active: true }),
     onSuccess: () => {
       queryClient.invalidateQueries(['myServiceListings']);
       toast.success('Serviço criado com sucesso!');
@@ -58,7 +58,7 @@ function MeusServicosContent() {
   });
 
   const updateMutation = useMutation({
-    mutationFn: ({ id, data }) => base44.entities.ServiceListing.update(id, data),
+    mutationFn: ({ id, data }) => api.entities.ServiceListing.update(id, data),
     onSuccess: () => {
       queryClient.invalidateQueries(['myServiceListings']);
       toast.success('Serviço atualizado!');
@@ -68,7 +68,7 @@ function MeusServicosContent() {
   });
 
   const toggleActiveMutation = useMutation({
-    mutationFn: ({ id, active }) => base44.entities.ServiceListing.update(id, { active }),
+    mutationFn: ({ id, active }) => api.entities.ServiceListing.update(id, { active }),
     onMutate: async ({ id, active }) => {
       await queryClient.cancelQueries({ queryKey: ['myServiceListings', provider?.id] });
       const previous = queryClient.getQueryData(['myServiceListings', provider?.id]);
@@ -92,7 +92,7 @@ function MeusServicosContent() {
   });
 
   const deleteMutation = useMutation({
-    mutationFn: (id) => base44.entities.ServiceListing.delete(id),
+    mutationFn: (id) => api.entities.ServiceListing.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['myServiceListings']);
       toast.success('Serviço removido!');

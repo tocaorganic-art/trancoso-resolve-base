@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,7 +16,7 @@ export default function DocumentUpload() {
   const queryClient = useQueryClient();
 
   const createTransactionsMutation = useMutation({
-    mutationFn: (transactions) => base44.entities.Transaction.bulkCreate(transactions),
+    mutationFn: (transactions) => api.entities.Transaction.bulkCreate(transactions),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['transactions'] });
       // A toast de sucesso geral já é disparada após este sucesso na handleUpload
@@ -71,7 +71,7 @@ export default function DocumentUpload() {
             await new Promise(resolve => setTimeout(resolve, 2000)); // Esperar 2s entre tentativas
           }
           
-          const uploadResult = await base44.integrations.Core.UploadFile({ file });
+          const uploadResult = await api.integrations.Core.UploadFile({ file });
           return uploadResult;
         } catch (err) {
           if (i === retries) {
@@ -129,7 +129,7 @@ Retorne um JSON válido.
 
       if (import.meta.env.DEV) console.log("Chamando IA para análise...");
       
-      const aiResult = await base44.functions.invoke('iaCreditada', {
+      const aiResult = await api.functions.invoke('iaCreditada', {
         operacao: 'extrair_transacoes',
         prompt: prompt,
         file_url: fileUrl,

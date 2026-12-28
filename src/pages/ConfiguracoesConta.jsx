@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -48,7 +48,7 @@ export default function ConfiguracoesConta() {
 
   useEffect(() => {
     document.title = 'Configurações da Conta | Trancoso Resolve';
-    base44.auth.me()
+    api.auth.me()
       .then((u) => {
         setUser(u);
         setFullName(u?.full_name || '');
@@ -69,7 +69,7 @@ export default function ConfiguracoesConta() {
     }
     setSavingProfile(true);
     try {
-      await base44.auth.updateMe({ full_name: fullName.trim(), phone });
+      await api.auth.updateMe({ full_name: fullName.trim(), phone });
       toast.success('Dados pessoais atualizados!');
     } catch {
       toast.error('Erro ao salvar. Tente novamente.');
@@ -90,7 +90,7 @@ export default function ConfiguracoesConta() {
     }
     setSavingPassword(true);
     try {
-      await base44.auth.changePassword({
+      await api.auth.changePassword({
         userId: user.id,
         currentPassword,
         newPassword
@@ -112,7 +112,7 @@ export default function ConfiguracoesConta() {
     setPrefs(newPrefs);
     setSavingPrefs(true);
     try {
-      await base44.auth.updateMe({ notification_preferences: newPrefs });
+      await api.auth.updateMe({ notification_preferences: newPrefs });
     } catch {
       toast.error('Erro ao salvar preferências.');
     } finally {

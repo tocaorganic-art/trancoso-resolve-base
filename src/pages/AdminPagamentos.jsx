@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Loader2, DollarSign, TrendingUp, Clock, AlertTriangle, CheckCircle2, ShieldAlert, Search, CreditCard } from 'lucide-react';
 import { format } from 'date-fns';
@@ -34,12 +34,12 @@ export default function AdminPagamentosPage() {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   const { data: payments, isLoading } = useQuery({
     queryKey: ['allPayments'],
-    queryFn: () => base44.entities.Payment.list('-created_date', 200),
+    queryFn: () => api.entities.Payment.list('-created_date', 200),
     enabled: !!user && user.role === 'admin',
     initialData: [],
     staleTime: 0,
@@ -47,7 +47,7 @@ export default function AdminPagamentosPage() {
 
   const { data: providers } = useQuery({
     queryKey: ['allProviders'],
-    queryFn: () => base44.entities.ServiceProvider.list(),
+    queryFn: () => api.entities.ServiceProvider.list(),
     initialData: [],
   });
 
@@ -58,7 +58,7 @@ export default function AdminPagamentosPage() {
 
   // Usuário não autenticado → redireciona para login
   if (user === null) {
-    base44.auth.redirectToLogin(window.location.pathname);
+    api.auth.redirectToLogin(window.location.pathname);
     return <div className="flex justify-center items-center h-64"><Loader2 className="w-8 h-8 animate-spin text-brand-primary" /></div>;
   }
 
@@ -69,7 +69,7 @@ export default function AdminPagamentosPage() {
         <AlertTriangle className="w-16 h-16 text-red-400" />
         <h2 className="text-2xl font-bold text-foreground">Acesso Restrito</h2>
         <p className="text-muted-foreground max-w-sm">Esta página é exclusiva para administradores da plataforma.</p>
-        <button onClick={() => base44.auth.redirectToLogin()} className="text-sm text-orange-600 underline">Entrar com outra conta</button>
+        <button onClick={() => api.auth.redirectToLogin()} className="text-sm text-orange-600 underline">Entrar com outra conta</button>
       </div>
     );
   }

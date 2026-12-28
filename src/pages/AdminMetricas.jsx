@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { BarChart2, RefreshCw, Send } from "lucide-react";
@@ -18,44 +18,44 @@ export default function AdminMetricas() {
 
   const { data: user, isLoading: loadingUser } = useQuery({
     queryKey: ["currentUser"],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     staleTime: Infinity,
   });
 
   useEffect(() => {
     if (!loadingUser) {
-      if (!user) base44.auth.redirectToLogin("/admin/metricas");
+      if (!user) api.auth.redirectToLogin("/admin/metricas");
       else if (user.role !== "admin") navigate("/");
     }
   }, [user, loadingUser, navigate]);
 
   const { data: leads = [], isLoading: loadingLeads } = useQuery({
     queryKey: ["adminLeads"],
-    queryFn: () => base44.entities.LeadPreLancamento.list('-created_date', 500),
+    queryFn: () => api.entities.LeadPreLancamento.list('-created_date', 500),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: providers = [], isLoading: loadingProviders } = useQuery({
     queryKey: ["adminProviders"],
-    queryFn: () => base44.entities.ServiceProvider.list('-created_date', 200),
+    queryFn: () => api.entities.ServiceProvider.list('-created_date', 200),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: requests = [], isLoading: loadingRequests } = useQuery({
     queryKey: ["adminRequests"],
-    queryFn: () => base44.entities.ServiceRequest.list('-created_date', 500),
+    queryFn: () => api.entities.ServiceRequest.list('-created_date', 500),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: searchPages = [] } = useQuery({
     queryKey: ["searchPages"],
-    queryFn: () => base44.entities.SearchPageWeekly.list('-week_start', 100),
+    queryFn: () => api.entities.SearchPageWeekly.list('-week_start', 100),
     enabled: !!user && user.role === "admin",
   });
 
   const { data: searchKeywords = [] } = useQuery({
     queryKey: ["searchKeywords"],
-    queryFn: () => base44.entities.SearchKeywordWeekly.list('-week_start', 100),
+    queryFn: () => api.entities.SearchKeywordWeekly.list('-week_start', 100),
     enabled: !!user && user.role === "admin",
   });
 
@@ -73,7 +73,7 @@ export default function AdminMetricas() {
   const handleSendReport = async () => {
     setSendingReport(true);
     try {
-      await base44.functions.invoke('generateWeeklyReport', {});
+      await api.functions.invoke('generateWeeklyReport', {});
       toast.success("Relatório semanal enviado para tocaorganic@gmail.com!");
     } catch {
       toast.error("Erro ao gerar relatório.");

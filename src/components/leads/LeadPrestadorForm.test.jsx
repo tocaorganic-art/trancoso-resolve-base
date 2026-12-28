@@ -7,8 +7,8 @@ const mocks = vi.hoisted(() => ({
   trackRegistration: vi.fn(),
 }));
 
-vi.mock('@/api/base44Client', () => ({
-  base44: { functions: { invoke: mocks.invoke } },
+vi.mock('@/lib/pedidoPublico.js', () => ({
+  enviarPedidoPublico: mocks.invoke,
 }));
 
 vi.mock('@/utils/analytics.js', () => ({

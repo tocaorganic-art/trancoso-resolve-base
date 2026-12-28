@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { trackSolicitacaoServico } from '@/utils/analytics';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -43,7 +43,7 @@ export default function BookingForm({ provider, services, user, onCancel }) {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: (payload) => base44.entities.ServiceRequest.create(payload),
+    mutationFn: (payload) => api.entities.ServiceRequest.create(payload),
     onMutate: async (payload) => {
       await queryClient.cancelQueries({ queryKey: ['serviceRequests'] });
       const previous = queryClient.getQueryData(['serviceRequests']);

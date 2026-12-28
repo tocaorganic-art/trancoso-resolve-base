@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { MapPin, AlertCircle, CheckCircle2 } from "lucide-react";
 
 const FALLBACK = [
@@ -22,7 +22,7 @@ export default function LocalitySelector() {
 
   const { data: localities = [], isLoading } = useQuery({
     queryKey: ["localities"],
-    queryFn: () => base44.entities.Locality.list("display_order", 50),
+    queryFn: () => api.entities.Locality.list("display_order", 50),
   });
 
   const list = localities.length > 0 ? localities : FALLBACK;

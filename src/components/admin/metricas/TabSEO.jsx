@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -37,7 +37,7 @@ export default function TabSEO({ pages, keywords }) {
   const currentKeywords = (keywords || []).filter(k => k.week_start === currentWeek);
 
   const pageMutation = useMutation({
-    mutationFn: (data) => base44.entities.SearchPageWeekly.create(data),
+    mutationFn: (data) => api.entities.SearchPageWeekly.create(data),
     onSuccess: () => {
       toast.success("Dados de página adicionados!");
       setShowPageForm(false);
@@ -49,7 +49,7 @@ export default function TabSEO({ pages, keywords }) {
   });
 
   const kwMutation = useMutation({
-    mutationFn: (data) => base44.entities.SearchKeywordWeekly.create(data),
+    mutationFn: (data) => api.entities.SearchKeywordWeekly.create(data),
     onSuccess: () => {
       toast.success("Palavra-chave adicionada!");
       setShowKwForm(false);

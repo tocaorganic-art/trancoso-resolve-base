@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import usePullToRefresh from "@/hooks/usePullToRefresh";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
@@ -326,7 +326,7 @@ export default function ServicosCategoriaPage() {
             bio: p.bio || '', specialties: p.specialties || [],
           }));
 
-          const result = await base44.functions.invoke('iaCreditada', {
+          const result = await api.functions.invoke('iaCreditada', {
             operacao: 'busca_semantica',
             query: normalizedQuery,
             prestadores: providerContext.slice(0, 50),

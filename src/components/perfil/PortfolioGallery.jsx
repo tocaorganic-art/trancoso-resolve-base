@@ -1,7 +1,7 @@
 import { useState, useCallback } from 'react';
 import { Trash2, Loader2, GripVertical, ImagePlus, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import LazyImage from '@/components/ui/LazyImage';
 
 const MAX_IMAGES = 20;
@@ -43,7 +43,7 @@ export default function PortfolioGallery({ images = [], onChange }) {
 
     for (const file of valid) {
       try {
-        const { file_url } = await base44.integrations.Core.UploadFile({ file });
+        const { file_url } = await api.integrations.Core.UploadFile({ file });
         newUrls = [...newUrls, file_url];
         successCount++;
       } catch {

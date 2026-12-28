@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Heart } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 
 export default function FavoriteButton({ id, type, name, category }) {
@@ -8,9 +8,9 @@ export default function FavoriteButton({ id, type, name, category }) {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    base44.auth.isAuthenticated().then(async (authed) => {
+    api.auth.isAuthenticated().then(async (authed) => {
       if (authed) {
-        const me = await base44.auth.me();
+        const me = await api.auth.me();
         setUser(me);
       }
     });
@@ -20,7 +20,7 @@ export default function FavoriteButton({ id, type, name, category }) {
     queryKey: ['favorite', id, user?.email],
     queryFn: async () => {
       if (!user?.email) return false;
-      const favs = await base44.entities.Favorite.filter({
+      const favs = await api.entities.Favorite.filter({
         user_email: user.email,
         [type === 'service' ? 'service_id' : 'provider_id']: id
       });
@@ -35,15 +35,15 @@ export default function FavoriteButton({ id, type, name, category }) {
       if (!user?.email) return;
       
       if (isFavorited) {
-        const favs = await base44.entities.Favorite.filter({
+        const favs = await api.entities.Favorite.filter({
           user_email: user.email,
           [type === 'service' ? 'service_id' : 'provider_id']: id
         });
         if (favs.length > 0) {
-          await base44.entities.Favorite.delete(favs[0].id);
+          await api.entities.Favorite.delete(favs[0].id);
         }
       } else {
-        await base44.entities.Favorite.create({
+        await api.entities.Favorite.create({
           user_email: user.email,
           [type === 'service' ? 'service_id' : 'provider_id']: id,
           type,

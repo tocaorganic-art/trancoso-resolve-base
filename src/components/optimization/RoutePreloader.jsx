@@ -9,8 +9,6 @@ const RoutePreloader = () => {
 
   useEffect(() => {
     const links = [
-      "/Base44Templates",
-      "/Base44ReportViewer",
       "/DiagnosticosCompletos"
     ];
     links.forEach((path) => {

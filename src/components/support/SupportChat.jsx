@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Card } from '@/components/ui/card';
 import { Send, X, Minimize2, Maximize2, Bot, Paperclip, User, ShieldCheck } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { useQuery } from '@tanstack/react-query';
 import ReactMarkdown from 'react-markdown';
 import StickyChatWidget from './StickyChatWidget';
@@ -202,13 +202,13 @@ export default function SupportChat() {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
   });
 
   // Busca pedidos do usuário para contexto transacional
   const { data: userRequests } = useQuery({
     queryKey: ['userRequests', user?.id],
-    queryFn: () => base44.entities.ServiceRequest.filter({ client_email: user?.email }, '-created_date', 3),
+    queryFn: () => api.entities.ServiceRequest.filter({ client_email: user?.email }, '-created_date', 3),
     enabled: !!user?.email,
     initialData: [],
   });
@@ -308,7 +308,7 @@ ${imageUrl ? `[O usuário enviou uma imagem para análise: ${imageUrl}]\n` : ''}
 
     let responseText = t('support.fallback');
     try {
-      const resp = await base44.functions.invoke('iaCreditada', {
+      const resp = await api.functions.invoke('iaCreditada', {
         operacao: 'conversa',
         prompt,
         lang,
@@ -339,7 +339,7 @@ ${imageUrl ? `[O usuário enviou uma imagem para análise: ${imageUrl}]\n` : ''}
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingImage(true);
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    const { file_url } = await api.integrations.Core.UploadFile({ file });
     setUploadingImage(false);
     await sendMessage(inputMessage || t('support.analyzing'), file_url);
     e.target.value = '';

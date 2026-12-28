@@ -1,12 +1,10 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
-import { UserPlus, Mail, Loader2 } from "lucide-react";
+import { UserPlus, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
-import { toast } from "@/components/ui/use-toast";
 import { withTimeout } from "@/lib/utils";
 
 function FloatingInput({ id, label, type = 'text', value, onChange, ...props }) {
@@ -52,8 +50,6 @@ export default function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showOtp, setShowOtp] = useState(false);
-  const [otpCode, setOtpCode] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -64,109 +60,15 @@ export default function Register() {
     }
     setLoading(true);
     try {
-      await withTimeout(base44.auth.register({ email, password }));
-      setShowOtp(true);
+      await withTimeout(api.auth.register({ email, password }));
+      // A confirmação do e-mail chega por link; o cadastro segue na hora.
+      window.location.href = "/CadastroNovo";
     } catch (err) {
       setError(err.message || "Registration failed");
     } finally {
       setLoading(false);
     }
   };
-
-  const handleVerify = async () => {
-    setError("");
-    setLoading(true);
-    try {
-      const result = await withTimeout(base44.auth.verifyOtp({ email, otpCode }));
-      if (result?.access_token) {
-        base44.auth.setToken(result.access_token);
-      }
-      window.location.href = "/CadastroNovo";
-    } catch (err) {
-      setError(err.message || "Invalid verification code");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleResend = async () => {
-    setError("");
-    try {
-      await base44.auth.resendOtp(email);
-      toast({
-        title: "Código enviado",
-        description: "Verifique seu e-mail pelo novo código.",
-      });
-    } catch (err) {
-      setError(err.message || "Failed to resend code");
-    }
-  };
-
-
-  if (showOtp) {
-    return (
-      <AuthLayout
-        icon={Mail}
-        title="Verifique seu e-mail"
-        subtitle={`Enviamos um código para ${email}`}
-      >
-        <AnimatePresence>
-          {error && (
-            <motion.div
-              key="otp-error"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-              className="mb-4 p-3 rounded-lg bg-destructive/10 text-destructive text-sm border border-destructive/20"
-            >
-              {error}
-            </motion.div>
-          )}
-        </AnimatePresence>
-        <div className="flex justify-center mb-6">
-          <InputOTP
-            maxLength={6}
-            value={otpCode}
-            onChange={setOtpCode}
-            autoFocus
-            autoComplete="one-time-code"
-          >
-            <InputOTPGroup>
-              <InputOTPSlot index={0} />
-              <InputOTPSlot index={1} />
-              <InputOTPSlot index={2} />
-              <InputOTPSlot index={3} />
-              <InputOTPSlot index={4} />
-              <InputOTPSlot index={5} />
-            </InputOTPGroup>
-          </InputOTP>
-        </div>
-        <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}>
-          <Button
-            className="w-full h-12 font-medium bg-linear-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-lg shadow-orange-900/30"
-            onClick={handleVerify}
-            disabled={loading || otpCode.length < 6}
-          >
-            {loading ? (
-              <>
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                Verificando...
-              </>
-            ) : (
-              "Verificar"
-            )}
-          </Button>
-        </motion.div>
-        <p className="text-center text-sm text-muted-foreground mt-4">
-          Não recebeu o código?{" "}
-          <button onClick={handleResend} className="text-orange-400 font-medium hover:underline">
-            Reenviar
-          </button>
-        </p>
-      </AuthLayout>
-    );
-  }
 
   return (
     <AuthLayout

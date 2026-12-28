@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -110,20 +110,20 @@ export default function MeusPedidosPage() {
 
   const { data: user } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     enabled: isAuthenticated,
   });
 
   const { data: requests, isLoading: isLoadingRequests } = useQuery({
     queryKey: ['myServiceRequests', user?.email],
-    queryFn: () => base44.entities.ServiceRequest.filter({}, '-date'),
+    queryFn: () => api.entities.ServiceRequest.filter({}, '-date'),
     enabled: !!user,
     initialData: [],
   });
 
   const { data: reviews } = useQuery({
     queryKey: ['myReviews', user?.id],
-    queryFn: () => base44.entities.ServiceReview.filter({ created_by: user.email }),
+    queryFn: () => api.entities.ServiceReview.filter({ created_by: user.email }),
     enabled: !!user,
     initialData: [],
   });
@@ -136,7 +136,7 @@ export default function MeusPedidosPage() {
 
   const { data: payments, refetch: refetchPayments } = useQuery({
     queryKey: ['myPayments', user?.email],
-    queryFn: () => base44.entities.Payment.filter({ client_email: user.email }),
+    queryFn: () => api.entities.Payment.filter({ client_email: user.email }),
     enabled: !!user,
     initialData: [],
   });

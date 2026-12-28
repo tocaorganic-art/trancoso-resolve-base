@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { base44 } from '@/api/base44Client';
+import { api } from '@/api/client';
 import { subWeeks, subMonths, format, parseISO, isAfter } from 'date-fns';
 import {
   LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid,
@@ -43,7 +43,7 @@ export default function SeoDashboard() {
 
   const { data: user, isLoading: loadingUser } = useQuery({
     queryKey: ['currentUser'],
-    queryFn: () => base44.auth.me(),
+    queryFn: () => api.auth.me(),
     retry: false,
   });
 
@@ -55,13 +55,13 @@ export default function SeoDashboard() {
 
   const { data: keywordData = [] } = useQuery({
     queryKey: ['seoKeywords'],
-    queryFn: () => base44.entities.SearchKeywordWeekly.list('-week_start', 500),
+    queryFn: () => api.entities.SearchKeywordWeekly.list('-week_start', 500),
     enabled: user?.role === 'admin',
   });
 
   const { data: pageData = [] } = useQuery({
     queryKey: ['seoPages'],
-    queryFn: () => base44.entities.SearchPageWeekly.list('-week_start', 500),
+    queryFn: () => api.entities.SearchPageWeekly.list('-week_start', 500),
     enabled: user?.role === 'admin',
   });
 

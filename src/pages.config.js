@@ -20,7 +20,6 @@ const SejaPrestador = lazy(() => import('./pages/SejaPrestador'));
 const ComoFunciona = lazy(() => import('./pages/ComoFunciona'));
 const Seguranca = lazy(() => import('./pages/Seguranca'));
 const Assistentevirtual = lazy(() => import('./pages/Assistentevirtual'));
-const GeradorDeImagem = lazy(() => import('./pages/GeradorDeImagem'));
 const ServicoDetalhes = lazy(() => import('./pages/ServicoDetalhes'));
 const MeusServicos = lazy(() => import('./pages/MeusServicos.jsx'));
 const DiagnosticosCompletos = lazy(() => import('./pages/DiagnosticosCompletos'));
@@ -28,8 +27,6 @@ const ManutencaoSistema = lazy(() => import('./pages/ManutencaoSistema'));
 const MonitoringDashboard = lazy(() => import('./pages/MonitoringDashboard'));
 const AdminControleFinanceiro = lazy(() => import('./pages/AdminControleFinanceiro'));
 const AdminUserManagement = lazy(() => import('./pages/AdminUserManagement'));
-const Base44ReportViewer = lazy(() => import('./pages/Base44ReportViewer'));
-const Base44Templates = lazy(() => import('./pages/Base44Templates'));
 const DeployDashboard = lazy(() => import('./pages/DeployDashboard'));
 const Chat = lazy(() => import('./pages/Chat'));
 const DashboardLojista = lazy(() => import('./pages/DashboardLojista'));
@@ -54,7 +51,6 @@ export const PAGES = {
     "ComoFunciona": ComoFunciona,
     "Seguranca": Seguranca,
     "Assistentevirtual": Assistentevirtual,
-    "GeradorDeImagem": GeradorDeImagem,
     "ServicoDetalhes": ServicoDetalhes,
     "MeusServicos": MeusServicos,
     "DiagnosticosCompletos": DiagnosticosCompletos,
@@ -62,8 +58,6 @@ export const PAGES = {
     "MonitoringDashboard": MonitoringDashboard,
     "AdminControleFinanceiro": AdminControleFinanceiro,
     "AdminUserManagement": AdminUserManagement,
-    "Base44ReportViewer": Base44ReportViewer,
-    "Base44Templates": Base44Templates,
     "DeployDashboard": DeployDashboard,
     "Chat": Chat,
     "DashboardLojista": DashboardLojista,

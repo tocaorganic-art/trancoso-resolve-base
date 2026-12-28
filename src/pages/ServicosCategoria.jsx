@@ -214,7 +214,7 @@ export default function ServicosCategoriaPage() {
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
     meta.content = cat
-      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento grátis.`
+      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento.`
       : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais da nossa rede para limpeza, elétrica, encanamento, jardinagem e muito mais.';
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -234,7 +234,7 @@ export default function ServicosCategoriaPage() {
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
     ogDesc.content = cat
-      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento grátis.`
+      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento.`
       : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais da nossa rede para limpeza, elétrica, encanamento, jardinagem e muito mais.';
 
     const pageUrl = `${window.location.origin}/ServicosCategoria${cat ? `?cat=${encodeURIComponent(cat)}` : ''}`;
@@ -464,12 +464,11 @@ export default function ServicosCategoriaPage() {
               montagem de móveis, limpeza de piscina e apoio a casas de temporada, que é a demanda mais forte entre
               outubro e março.
             </p>
-            <h3 className="text-lg font-bold text-foreground pt-2">Como funciona a verificação</h3>
+            <h3 className="text-lg font-bold text-foreground pt-2">Como funciona a entrada na rede</h3>
             <p>
-              Cada prestador envia documento de identificação e, quando a função exige, comprovante da atividade.
-              O time confere os dados antes de liberar o selo de da nossa rede no perfil. Verificação é conferência de
-              documento, não é avaliação técnica do serviço, e o contato entre cliente e prestador continua sendo
-              direto.
+              Cada prestador completa o perfil com serviços, fotos e regiões atendidas. O time confere as informações
+              do perfil e a disponibilidade por data antes de mostrar o perfil na busca, e o contato entre cliente e
+              prestador continua sendo direto.
             </p>
             <h3 className="text-lg font-bold text-foreground pt-2">Onde atendemos</h3>
             <p>
@@ -479,9 +478,8 @@ export default function ServicosCategoriaPage() {
             </p>
             <h3 className="text-lg font-bold text-foreground pt-2">Quanto custa usar a plataforma</h3>
             <p>
-              Para quem contrata, buscar e falar com prestadores é gratuito. Para quem oferece serviço, o cadastro
-              é grátis até 12/01/2027, sem cartão de crédito, na oferta de Natal, e os primeiros prestadores recebem o Selo
-              Fundador. Depois do período gratuito, só continua quem quiser.
+              Para quem contrata, buscar e falar com prestadores é pela plataforma. Para quem oferece serviço, o cadastro
+              custa R$ 59,99 por mês no plano Profissional, e os primeiros prestadores recebem o Selo Fundador.
             </p>
             <p>
               Se você não encontrar a categoria que precisa, use a busca por palavra, como &quot;marido de

@@ -5,7 +5,7 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "https://trancosoeventos.com.br/?entrar=resolve&utm_source=trancosoresolve&utm_medium=site&utm_campaign=reveillon-trancoso-2027",
+      "destination": "https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE",
       "permanent": false,
       "missing": [
         {
@@ -13,6 +13,11 @@
           "key": "entrar"
         }
       ]
+    },
+    {
+      "source": "/TocaConcierge",
+      "destination": "/Concierge",
+      "permanent": true
     }
   ],
   "headers": [
@@ -83,7 +88,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://apis.google.com https://connect.facebook.net https://www.googletagmanager.com https://www.google-analytics.com https://sdk.mercadopago.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://api.emailjs.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://api.mercadopago.com https://*.mercadopago.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://vitals.vercel-insights.com https://www.google.com https://googleads.g.doubleclick.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://trancosoeventos.com.br https://td.doubleclick.net https://www.googletagmanager.com https://*.mercadopago.com; worker-src 'self';"
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://maps.googleapis.com https://apis.google.com https://connect.facebook.net https://www.googletagmanager.com https://www.google-analytics.com https://sdk.mercadopago.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://api.emailjs.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://maps.googleapis.com https://api.mercadopago.com https://*.mercadopago.com https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://vitals.vercel-insights.com https://www.google.com https://googleads.g.doubleclick.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://trancosoeventos.com.br https://td.doubleclick.net https://www.googletagmanager.com https://*.mercadopago.com; worker-src 'self';"
         }
       ]
     },
@@ -157,6 +162,10 @@
     {
       "source": "/About",
       "destination": "/About.html"
+    },
+    {
+      "source": "/Concierge",
+      "destination": "/Concierge.html"
     },
     {
       "source": "/Contact",
@@ -403,8 +412,8 @@
       "destination": "/PoliticaDevolucoes.html"
     },
     {
-      "source": "/((?!sitemap\\.xml$|robots\\.txt$).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/).*)",
+      "destination": "/app"
     }
   ]
 }

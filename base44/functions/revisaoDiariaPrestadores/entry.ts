@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
 // ─── Revisão diária de prestadores ───────────────────────────────────────────
 // Roda uma vez por dia (workflow "Revisão Diária - Trial e Verificações").
-// 1. Avisa o prestador 7 dias e 1 dia antes do fim dos 2 meses grátis.
+// 1. Avisa o prestador 7 dias e 1 dia antes do fim do período inicial.
 // 2. Avisa a equipe sobre verificações paradas há mais de 48 horas.
 // Não muda status de nada. Aceita { dry_run: true } para só contar.
 // Origem aceita: segredo de automação (x-automation-secret) ou usuário admin.
@@ -45,11 +45,11 @@ export function analiseManualAtrasada(p: { status_verificacao?: string; data_ver
 export function textoAvisoTrial(dias: number): { subject: string; body: string } {
   const quando = dias === 1 ? 'amanhã' : `em ${dias} dias`;
   return {
-    subject: `Seus 2 meses grátis na Trancoso Resolve terminam ${quando}`,
+    subject: `Seu período inicial na Trancoso Resolve termina ${quando}`,
     body: [
       'Olá!',
       '',
-      `Seu período de 2 meses grátis na Trancoso Resolve termina ${quando}.`,
+      `Seu período inicial na Trancoso Resolve termina ${quando}.`,
       'Você entrou sem cartão e nada é cobrado automaticamente.',
       '',
       'Se quiser continuar aparecendo na vitrine digital oficial de Trancoso e acompanhando as estatísticas de visualizações e cliques do seu perfil, é só escolher seu plano no painel:',

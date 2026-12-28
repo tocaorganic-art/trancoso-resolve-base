@@ -201,32 +201,44 @@ export default function PrestadorPerfilPage() {
       "worksFor": {
         "@type": "Organization",
         "name": "Trancoso Resolve",
-        "url": "https://trancosoresolve.com.br"
+        "url": "https://www.trancosoresolve.com.br"
       }
     };
     if (provider.photo_url) personSchema.image = provider.photo_url;
     if (provider.bio) personSchema.description = provider.bio;
-    if (provider.rating && provider.total_reviews > 0) {
+    const ratingValue = Number(provider.rating);
+    const reviewCount = Number(provider.total_reviews);
+    if (Number.isFinite(ratingValue) && ratingValue >= 1 && ratingValue <= 5 && Number.isFinite(reviewCount) && reviewCount > 0) {
       personSchema.aggregateRating = {
         "@type": "AggregateRating",
-        "ratingValue": provider.rating,
-        "reviewCount": provider.total_reviews,
+        "itemReviewed": { "@id": personSchema["@id"] },
+        "ratingValue": ratingValue,
+        "reviewCount": reviewCount,
         "bestRating": 5,
         "worstRating": 1
       };
     }
-    const validReviews = (reviews || []).slice(0, 5).filter(r => r.comment);
+    const validReviews = (reviews || [])
+      .filter(r => r.comment && Number.isFinite(Number(r.rating)) && Number(r.rating) >= 1 && Number(r.rating) <= 5)
+      .slice(0, 5);
     if (validReviews.length > 0) {
       personSchema.review = validReviews.map(r => {
         const rev = {
           "@type": "Review",
+          "itemReviewed": { "@id": personSchema["@id"] },
           "author": { "@type": "Person", "name": r.reviewer_name || "Cliente" },
-          "reviewRating": { "@type": "Rating", "ratingValue": r.rating, "bestRating": 5 },
+          "reviewRating": { "@type": "Rating", "ratingValue": Number(r.rating), "bestRating": 5, "worstRating": 1 },
           "reviewBody": r.comment
         };
         if (r.created_date) rev.datePublished = r.created_date.slice(0, 10);
         return rev;
       });
+    }
+    // O Google não aceita avaliação em "Person": com avaliação real, o perfil é um negócio local.
+    if (personSchema.aggregateRating || personSchema.review) {
+      personSchema["@type"] = "LocalBusiness";
+      delete personSchema.jobTitle;
+      delete personSchema.worksFor;
     }
 
     schema.text = JSON.stringify({

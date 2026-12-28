@@ -31,7 +31,7 @@ export function getAutomationReply(message: any) {
   if (text.includes('preco') || text.includes('plano') || text.includes('valor') || text.includes('quanto custa')) {
     return {
       intent: 'planos',
-      text: `Para clientes, o uso da plataforma é gratuito e o valor do serviço é combinado diretamente com o prestador. Para prestadores e lojistas, os planos e condições vigentes estão em ${SITE_URL}/Planos.`,
+      text: `Para clientes, o uso da plataforma é pela Resolve e o valor do serviço é combinado diretamente com o prestador. Para prestadores e lojistas, os planos e condições vigentes estão em ${SITE_URL}/Planos.`,
     };
   }
 

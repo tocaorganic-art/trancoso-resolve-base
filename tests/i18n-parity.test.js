@@ -67,10 +67,6 @@ test('toda chave usada no código existe nos quatro idiomas', () => {
       usadas.add(m[1]);
     }
   }
-  // chaves montadas dinamicamente (ex.: banner.${slide}Cta)
-  for (const slide of [1, 2, 3]) {
-    for (const campo of ['Title', 'Sub', 'Cta', 'Alt']) usadas.add(`banner.slide${slide}${campo}`);
-  }
   // templates com interpolação (ex.: hero.categories.${key}) não são verificáveis aqui
   for (const chave of usadas) {
     for (const code of codes) {

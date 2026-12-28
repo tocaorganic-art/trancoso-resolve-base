@@ -8,7 +8,7 @@ test('CadastroNovo usa o cliente Firebase sem dado sensível nem promessa proibi
   const source = await read('../src/pages/CadastroNovo.jsx');
   assert.match(source, /ServiceProvider\.filter\(\{ created_by: currentEmail \}\)/);
   assert.match(source, /ServiceProvider\.update\(providers\[0\]\.id, providerData\)/);
-  assert.doesNotMatch(source, /criarTrialPrestador|base44/);
+  assert.doesNotMatch(source, /criarTrialPrestador|base44|grátis|gratuito/);
   assert.match(source, /LeadPrestadorForm/);
   assert.doesNotMatch(source, /twoFactor|verifyOtp/);
   assert.match(source, /ClientProfile\.filter\(\{ created_by: currentEmail \}\)/);

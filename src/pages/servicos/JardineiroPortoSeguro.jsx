@@ -6,13 +6,13 @@ export default function JardineiroPortoSeguro() {
       title="Jardineiro em Porto Seguro | Trancoso Resolve"
       metaDescription="Encontre jardineiro da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="jardineiro Porto Seguro, jardineiro Porto Seguro BA, profissional Porto Seguro Bahia, paisagismo Porto Seguro"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/jardineiro-porto-seguro"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/jardineiro-porto-seguro"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Jardineiro Porto Seguro",
         "description": "Jardineiros da nossa rede em Porto Seguro, BA. Manutenção e paisagismo para pousadas, hotéis e residências.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Porto Seguro, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.4497, "longitude": -39.0647 }
       }}
@@ -29,7 +29,7 @@ export default function JardineiroPortoSeguro() {
         'Controle fitossanitário e manejo de pragas tropicais',
       ]}
       howTitle="Por que contratar jardineiro pela Trancoso Resolve?"
-      howText="A plataforma facilita a contratação de jardineiros da nossa rede com experiência específica no clima e na vegetação de Porto Seguro. Todos têm avaliações de clientes e passam por verificação de identidade, para que você contrate com confiança e sem depender de indicações de terceiros."
+      howText="A plataforma facilita a contratação de jardineiros da nossa rede com experiência específica no clima e na vegetação de Porto Seguro. Assim você contrata sem depender de indicações de terceiros."
       cta="Descreva seu jardim em Porto Seguro e receba contato de jardineiros da nossa rede e experientes na região."
       ctaButton="Contratar jardineiro em Porto Seguro"
       category="Jardinagem"

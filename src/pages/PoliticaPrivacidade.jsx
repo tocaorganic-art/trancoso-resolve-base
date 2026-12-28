@@ -38,7 +38,7 @@ export default function PoliticaPrivacidade() {
           <ul className="list-disc pl-6 space-y-2">
             <li>Informações de cadastro: nome, e-mail e, conforme o perfil, WhatsApp, ocupação, região de atendimento, especialidades, fotos de trabalhos ou da empresa e dados da empresa informados pelo usuário</li>
             <li>Dados do prestador exibidos no perfil: nome, ocupação, região, especialidades, fotos e descrição informados no cadastro</li>
-            <li>Dados necessários para assinatura opcional após o período gratuito, quando o usuário optar por assinar</li>
+            <li>Dados necessários para a assinatura, quando o usuário optar por assinar</li>
             <li>Dados de navegação e uso da plataforma (via Google Analytics)</li>
             <li>Comunicações e mensagens entre usuários</li>
           </ul>
@@ -48,7 +48,7 @@ export default function PoliticaPrivacidade() {
           <h2 className="text-2xl font-bold text-orange-400">3. Finalidade do Tratamento</h2>
           <ul className="list-disc pl-6 space-y-2">
             <li>Criar e gerenciar sua conta</li>
-            <li>Gerenciar a assinatura opcional após 12/01/2027, quando o usuário optar por assinar</li>
+            <li>Gerenciar a assinatura, quando o usuário optar por assinar</li>
             <li>Organização do perfil e confirmação de disponibilidade por data</li>
             <li>Melhorar a experiência do usuário</li>
             <li>Conformidade legal e combate ao abuso</li>

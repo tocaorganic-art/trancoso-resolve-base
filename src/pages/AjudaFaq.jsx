@@ -21,7 +21,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Quanto custa para usar a plataforma?',
-        answer: 'Para clientes, é totalmente gratuito buscar, solicitar e contratar serviços. Prestadores entram na oferta de Natal: cadastro grátis até 12/01/2027, sem cartão. Confira a página de Planos para detalhes.'
+        answer: 'Para clientes, buscar, solicitar e contratar serviços. Prestadores assinam o plano Profissional de R$ 59,99 por mês. Confira a página de Planos para detalhes.'
       },
       {
         question: 'Em quais cidades a plataforma atende?',
@@ -29,7 +29,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Preciso criar uma conta para contratar um serviço?',
-        answer: 'Você pode navegar pelos perfis e serviços livremente. Para enviar solicitações, avaliar profissionais e acompanhar seus pedidos, basta criar uma conta gratuita com e-mail ou Google.'
+        answer: 'Você pode navegar pelos perfis e serviços livremente. Para enviar solicitações, avaliar profissionais e acompanhar seus pedidos, basta criar uma conta com e-mail ou Google.'
       }
     ]
   },
@@ -75,7 +75,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Quanto pago para usar a plataforma?',
-        answer: 'Você começa na oferta de Natal: grátis até 12/01/2027, sem cartão. Depois, escolha entre os planos mensais disponíveis na página de Planos, com benefícios como destaque nas buscas.'
+        answer: 'Você assina o plano Profissional de R$ 59,99 por mês, com benefícios como destaque nas buscas. Confira a página de Planos.'
       },
       {
         question: 'Como recebo pelos serviços?',
@@ -89,8 +89,8 @@ const FAQ_CATEGORIES = [
     icon: CreditCard,
     items: [
       {
-        question: 'Como funciona o Teste Gratuito?',
-        answer: 'Ao se cadastrar como prestador, você entra na oferta de Natal: grátis até 12/01/2027, sem precisar de cartão de crédito. Ao final, pode assinar um plano para continuar com os benefícios.'
+        question: 'Como funciona a assinatura?',
+        answer: 'Ao se cadastrar como prestador, você pode assinar o plano Profissional de R$ 59,99 por mês para ter os benefícios.'
       },
       {
         question: 'Como cancelar minha assinatura?',
@@ -171,7 +171,7 @@ export default function AjudaFaq() {
           <div className="text-left space-y-3 text-sm md:text-base text-muted-foreground mt-8 mb-4">
             <p>
               Aqui estão as respostas para as dúvidas que mais aparecem no atendimento: como funciona a verificação de
-              um prestador, o que está incluído no período grátis até 12/01/2027, como cancelar, como pedir um serviço para uma
+              um prestador, o que está incluído no plano Profissional, como cancelar, como pedir um serviço para uma
               casa de temporada e o que fazer quando o combinado não é cumprido.
             </p>
             <p>
@@ -182,7 +182,7 @@ export default function AjudaFaq() {
             <p>
               Duas regras valem para todo mundo. A plataforma não intermedeia o pagamento do serviço: o combinado é
               feito direto entre cliente e prestador, e a verificação significa conferência de documento, não
-              avaliação técnica. E nenhum cadastro pede cartão de crédito durante o período gratuito.
+              avaliação técnica. 
             </p>
           </div>
 

@@ -4,18 +4,18 @@ export default function CasamentoTrancoso() {
   return (
     <ServicoLocalPage
       title="Casamento em Trancoso: Guia Completo | Profissionais da nossa rede"
-      metaDescription="Tudo para seu casamento em Trancoso: chef, DJ, decoração, segurança, fotógrafo e mais. Profissionais da nossa rede, orçamento grátis. A gente resolve!"
+      metaDescription="Tudo para seu casamento em Trancoso: chef, DJ, decoração, segurança, fotógrafo e mais. Profissionais da nossa rede, orçamento. A gente resolve!"
       keywords="casamento Trancoso, wedding Trancoso, casamento Bahia, casamento praia Trancoso, fornecedores casamento Trancoso, buffet casamento Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/destinos/casamento-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/destinos/casamento-trancoso"
       schemaData={{
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: 'Fornecedores para Casamento em Trancoso',
         description: 'Plataforma completa de fornecedores da nossa rede para casamentos em Trancoso, Bahia: chef, DJ, segurança, decoração, fotógrafo e mais.',
         serviceType: 'Organização e Fornecedores de Casamento',
-        provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://trancosoresolve.com.br' },
+        provider: { '@type': 'LocalBusiness', name: 'Trancoso Resolve', url: 'https://www.trancosoresolve.com.br' },
         areaServed: { '@type': 'City', name: 'Trancoso, BA' },
-        url: 'https://trancosoresolve.com.br/destinos/casamento-trancoso',
+        url: 'https://www.trancosoresolve.com.br/destinos/casamento-trancoso',
       }}
       faqData={[
         {

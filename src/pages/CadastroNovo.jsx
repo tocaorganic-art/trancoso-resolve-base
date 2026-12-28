@@ -8,12 +8,14 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
 import { Briefcase, Building2, Loader2, Mail, User, UserPlus } from 'lucide-react';
 import LeadPrestadorForm from '@/components/leads/LeadPrestadorForm';
+import { avisarNovoCadastro } from '@/lib/avisoInteresse';
 import PortfolioGallery from '@/components/perfil/PortfolioGallery';
 import GoogleIcon from '@/components/GoogleIcon';
 
 const OCUPACOES = [
   'Limpeza', 'Garçom', 'Pedreiro', 'Jardinagem', 'Babá',
-  'Eletricista', 'Encanador', 'Pintor', 'Cozinheiro', 'Outro',
+  'Eletricista', 'Encanador', 'Pintor', 'Cozinheiro', 'Piscineiro',
+  'DJ', 'Motorista', 'Segurança', 'Outro',
 ];
 
 const REGIOES = ['Trancoso', 'Caraíva', "Arraial d'Ajuda", 'Porto Seguro', 'Outra região'];
@@ -146,6 +148,15 @@ export default function CadastroNovo() {
     } else {
       await withTimeout(api.entities.ServiceProvider.create(providerData));
     }
+    // Aviso à equipe (adm@) do novo cadastro; falha aqui não bloqueia o prestador.
+    avisarNovoCadastro({
+      nome: providerData.full_name,
+      whatsapp: providerData.phone,
+      email: currentEmail,
+      ocupacao: providerData.occupation,
+      regiao,
+      especialidades,
+    }).catch(() => {});
   };
 
   const saveClienteEmpresa = async (currentEmail) => {
@@ -218,7 +229,7 @@ export default function CadastroNovo() {
               <UserPlus className="mx-auto mb-3 h-10 w-10 text-orange-500" />
               <h1 className="text-3xl font-bold text-foreground">Cadastro Trancoso Resolve</h1>
               <p className="mt-2 text-muted-foreground">
-                Oferta única: cadastre-se grátis até 12/01/2027, sem cartão e sem renovação automática. Depois, plano Profissional de R$ 59,99 por mês somente se você optar por assinar, sem comissão sobre serviços.
+                Plano Profissional de R$ 59,99 por mês somente se você optar por assinar, sem comissão sobre serviços.
               </p>
             </div>
 

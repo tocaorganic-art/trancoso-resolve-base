@@ -41,6 +41,7 @@ const FeedbackCollector = lazy(() => import("./components/feedback/FeedbackColle
 import BottomNav from "./components/BottomNav";
 import ProFloatingButton from "./components/banners/ProFloatingButton";
 import PWAPrompt from "./components/optimization/PWAPrompt";
+import TudoQueFazemos from '@/components/TudoQueFazemos';
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
@@ -104,11 +105,11 @@ export default function Layout({ children, currentPageName }) {
       '/Contact': 'Entre em contato com a Trancoso Resolve. Estamos aqui para ajudar clientes e prestadores de serviço em Trancoso, Bahia.',
       '/ComoFunciona': 'Veja como conectar sua necessidade ao profissional certo em Trancoso em 3 passos simples, com disponibilidade confirmada por data.',
       '/SejaPrestador': 'Cadastre-se como prestador de serviços em Trancoso e receba clientes da nossa rede. Eletricista, diarista, piscineiro, cozinheiro, sua agenda cheia começa aqui.',
-      '/Planos': 'Escolha o plano ideal para expandir seus serviços em Trancoso. Comece grátis e cresça com nossa plataforma de profissionais da nossa rede.',
+      '/Planos': 'Escolha o plano ideal para expandir seus serviços em Trancoso. Assine e cresça com nossa plataforma de profissionais da nossa rede.',
       '/Assistentevirtual': 'Converse com o TrIA, o assistente inteligente da Trancoso Resolve. Encontre o profissional certo para sua necessidade em segundos.',
       '/login': 'Acesse sua conta na Trancoso Resolve para gerenciar pedidos, contratar serviços e conectar-se com profissionais da nossa rede em Trancoso.',
-      '/register': 'Crie sua conta gratuita na Trancoso Resolve e conheça profissionais da nossa rede de Trancoso, Bahia.',
-      '/prestador-fundador': 'Seja um Prestador Fundador da Trancoso Resolve. Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão, e ganhe o Selo Fundador.',
+      '/register': 'Crie sua conta na Trancoso Resolve e conheça profissionais da nossa rede de Trancoso, Bahia.',
+      '/prestador-fundador': 'Seja um Prestador Fundador da Trancoso Resolve. Plano Profissional de R$ 59,99 por mês e Selo Fundador.',
       '/AssinaturaConfirmada': 'Sua assinatura foi confirmada com sucesso. Bem-vindo ao Trancoso Resolve!',
       '/costa-do-descobrimento': 'Quatro destinos da Costa do Descobrimento conectados por uma experiência regional de descoberta de serviços, profissionais e negócios locais.',
       '/participar': 'Escolha como participar da Trancoso Resolve como cliente, prestador ou lojista. Preencha o formulário e entraremos em contato.',
@@ -467,6 +468,8 @@ export default function Layout({ children, currentPageName }) {
           }
 
           <main id="main-content" className="flex-1 pb-24 md:pb-0 pt-12 md:pt-0">{children}</main>
+
+          <TudoQueFazemos lang={lang} />
 
           <footer className="text-white py-8 mt-8 pb-safe footer-float-spacing bg-[hsl(var(--card))]" style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 2rem)" }}>
             <div className="container mx-auto px-4 text-center">

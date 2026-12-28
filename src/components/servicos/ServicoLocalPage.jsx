@@ -50,7 +50,7 @@ export default function ServicoLocalPage({
       return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
     };
     let seoDesc = metaDescription || `Encontre ${serviceLabel || category} da nossa rede em ${locationLabel}. Profissionais avaliados, atendimento rápido e seguro.`;
-    if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento grátis pela Trancoso Resolve.`;
+    if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento pela Trancoso Resolve.`;
     seoDesc = clampDesc(seoDesc);
     const label = serviceLabel || category || 'profissional';
 
@@ -136,9 +136,9 @@ export default function ServicoLocalPage({
     document.head.appendChild(faqScript);
 
     const breadcrumbItems = [
-      { position: 1, name: 'Trancoso Resolve', item: 'https://trancosoresolve.com.br' },
-      { position: 2, name: 'Serviços', item: 'https://trancosoresolve.com.br/ServicosCategoria' },
-      { position: 3, name: h1 || title, item: canonicalUrl || 'https://trancosoresolve.com.br' },
+      { position: 1, name: 'Trancoso Resolve', item: 'https://www.trancosoresolve.com.br' },
+      { position: 2, name: 'Serviços', item: 'https://www.trancosoresolve.com.br/ServicosCategoria' },
+      { position: 3, name: h1 || title, item: canonicalUrl || 'https://www.trancosoresolve.com.br' },
     ];
     const breadcrumbSchema = {
       '@context': 'https://schema.org/',

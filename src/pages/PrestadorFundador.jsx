@@ -15,18 +15,18 @@ const BENEFICIOS = [
   { icon: Search, title: "Mais visibilidade regional", desc: "Destaque nas buscas de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro." },
   { icon: CalendarCheck, title: "Até 10 serviços ativos", desc: "Cadastre até 10 serviços simultaneamente no seu perfil." },
   { icon: MessageSquare, title: "Contato direto com clientes", desc: "Receba pedidos e converse diretamente pelo chat da plataforma." },
-  { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com profissionais da nossa rede% do valor do serviço." },
+  { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com 100% do valor do serviço." },
   { icon: Calendar, title: "Agenda integrada", desc: "Gerencie seus atendimentos pela agenda integrada." },
   { icon: Crown, title: "Selo Fundador", desc: "O Selo Prestador Fundador para os profissionais da nossa rede." },
   { icon: HelpCircle, title: "Suporte por WhatsApp", desc: "Atendimento direto pela nossa equipe." },
 ];
 
 const PASSOS = [
-  { n: 1, title: "Crie sua conta", desc: "Cadastro gratuito como prestador na Trancoso Resolve." },
+  { n: 1, title: "Crie sua conta", desc: "Cadastro como prestador na Trancoso Resolve." },
   { n: 2, title: "Cadastre seus serviços", desc: "Adicione até 10 serviços com fotos e descrição." },
   { n: 3, title: "Complete seu perfil", desc: "Foto, biografia, especialidades, região e preços." },
   { n: 4, title: "Aguarde a aprovação", desc: "Nossa equipe analisa e aprova prestadores elegíveis." },
-  { n: 5, title: "Escolha o plano Profissional", desc: "Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão. Sem comissão." },
+  { n: 5, title: "Escolha o plano Profissional", desc: "Plano Profissional de R$ 59,99 por mês. Sem comissão." },
   { n: 6, title: "Receba o Selo Fundador", desc: "Você recebe o Selo Prestador Fundador." },
 ];
 
@@ -36,20 +36,20 @@ const FAQ = [
     r: "Prestadores de serviços que concluírem o cadastro e completarem o perfil. A promoção é exclusiva para prestadores. Lojistas não participam desta oferta.",
   },
   {
-    q: "Como funciona o período grátis?",
-    r: "Na oferta de Natal, o plano Profissional é grátis até 12/01/2027, sem cartão e sem nenhuma cobrança. Se quiser continuar depois, você escolhe; se cancelar antes do fim do período, não paga nada.",
+    q: "Como funciona a assinatura?",
+    r: "O plano Profissional custa R$ 59,99 por mês. Você escolhe assinar e pode cancelar a qualquer momento.",
   },
   {
     q: "Quando ocorre a primeira cobrança?",
-    r: "Nenhuma cobrança acontece durante o período grátis. Somente se você decidir continuar depois dele é que a assinatura de R$ 59,99/mês começa, e você pode cancelar a qualquer momento.",
+    r: "A assinatura do plano Profissional é de R$ 59,99/mês e você pode cancelar a qualquer momento.",
   },
   {
     q: "Preciso cadastrar cartão?",
-    r: "Não. O cadastro e o período grátis são sem cartão. O cartão só é usado se você decidir continuar depois do período grátis.",
+    r: "Não. Você só paga se decidir assinar o plano Profissional de R$ 59,99/mês.",
   },
   {
     q: "Existe comissão sobre os serviços?",
-    r: "Não. Você negocia diretamente com o cliente e fica com profissionais da nossa rede% do valor do serviço. Cobramos apenas a assinatura mensal da plataforma.",
+    r: "Não. Você negocia diretamente com o cliente e fica com 100% do valor do serviço. Cobramos apenas a assinatura mensal da plataforma.",
   },
   {
     q: "Posso cancelar?",
@@ -69,15 +69,15 @@ const FAQ = [
   },
   {
     q: "O cadastro garante uma vaga?",
-    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis entre profissionais da nossa rede. A concessão é por ordem de aprovação.",
+    r: "Não. O cadastro completo é pré-requisito, mas o Selo Fundador só é concedido se ainda houver vagas disponíveis. A concessão é por ordem de aprovação.",
   },
   {
-    q: "O que acontece quando profissionais da nossa rede vagas acabarem?",
+    q: "O que acontece quando as vagas acabarem?",
     r: "O plano Profissional continua disponível pelo preço vigente, sem renovação automática.",
   },
   {
     q: "Existe mais de um plano?",
-    r: "Não. Existe um único plano, o Profissional, por R$ 59,99/mês. Todos usam grátis até 12/01/2027, sem cartão.",
+    r: "Não. Existe um único plano, o Profissional, por R$ 59,99/mês. Sem comissão sobre os serviços.",
   },
 ];
 
@@ -113,7 +113,7 @@ export default function PrestadorFundador() {
             className="inline-flex flex-col items-center gap-1 mb-8"
           >
             <p className="text-2xl md:text-3xl font-extrabold text-orange-600">
-              Oferta de Natal: grátis até 12/01/2027, sem cartão.
+              Plano Profissional de R$ 59,99 por mês.
             </p>
             <p className="text-sm md:text-base text-muted-foreground">Sem comissão sobre seus serviços.</p>
           </motion.div>
@@ -209,9 +209,9 @@ export default function PrestadorFundador() {
         <div className="bg-orange-900/10 border border-orange-700/40 rounded-2xl p-6 text-center">
           <Lock className="w-6 h-6 text-orange-600 mx-auto mb-2" />
           <p className="text-sm text-foreground leading-relaxed">
-            <strong>Transparência total:</strong> Oferta exclusiva para prestadores aprovados no processo de verificação.
-            Oferta de Natal válida para cadastros até 12/01/2027. A cobrança começa somente após essa data;
-            cancele antes do término do período gratuito para não ser cobrado. O cancelamento posterior remove
+            <strong>Transparência total:</strong> Oferta exclusiva para prestadores aprovados no cadastro.
+            Plano Profissional de R$ 59,99 por mês.
+            o plano Profissional custa R$ 59,99 por mês somente se você optar por assinar. Cancelar a assinatura remove
             definitivamente o Selo Prestador Fundador. Ao retornar, serão aplicados o preço e as condições vigentes.
           </p>
         </div>
@@ -240,10 +240,10 @@ export default function PrestadorFundador() {
         <div className="bg-linear-to-br from-orange-500 to-amber-600 rounded-2xl p-8 md:p-12 text-white">
           <Users className="w-10 h-10 mx-auto mb-4 opacity-90" />
           <h2 className="text-2xl md:text-3xl font-extrabold mb-3">
-            Oferta única: grátis até 12/01/2027, sem cartão
+            Plano Profissional de R$ 59,99 por mês
           </h2>
           <p className="text-orange-50 mb-6 max-w-xl mx-auto">
-            Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão, sem cobrança e sem comissão sobre seus serviços.
+            Cadastre-se como prestador. Plano Profissional de R$ 59,99 por mês, sem comissão sobre seus serviços.
           </p>
           <Button asChild size="lg" className="bg-white text-orange-700 hover:bg-orange-50 font-bold text-base h-12 px-8">
             <Link to="/Planos" onClick={() => pixelClickFounderCTA('cta_final')}>Quero ser Prestador Fundador</Link>

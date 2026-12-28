@@ -36,7 +36,7 @@ const PLANO = {
     "Negociação direta com o cliente",
     "Suporte por WhatsApp",
   ],
-  ctaLabel: "Cadastre-se grátis até 12/01/2027",
+  ctaLabel: "Assinar o plano Profissional",
 };
 
 const FAQ_ITEMS = [
@@ -45,8 +45,8 @@ const FAQ_ITEMS = [
     r: "Sim. Você cancela quando quiser, sem multa e sem renovação automática. Seu acesso continua até o fim do período já pago.",
   },
   {
-    q: "Como funciona o período gratuito?",
-    r: "Oferta única: cadastro grátis até 12/01/2027, sem cartão e sem renovação automática. Depois dessa data, o plano Profissional custa R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre serviços.",
+    q: "Como funciona a assinatura?",
+    r: "O plano Profissional custa R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre serviços.",
   },
   {
     q: "Existe mais de um plano?",
@@ -126,7 +126,7 @@ function PlanCard({ plano, onCta, loading }) {
             <span className="text-sm font-normal opacity-90">/mês</span>
           </p>
           <p className="text-xs mt-1 flex items-center justify-center gap-1 text-white/95">
-            <Calendar className="w-3 h-3" /> Grátis até 12/01/2027 · sem cartão
+            <Calendar className="w-3 h-3" /> Sem comissão sobre serviços
           </p>
         </div>
 
@@ -151,7 +151,7 @@ function PlanCard({ plano, onCta, loading }) {
             </Button>
             <div className="flex items-center gap-2 text-xs text-muted-foreground mt-2 px-1">
               <Lock className="w-3 h-3 text-green-500 shrink-0" />
-              Sem cobrança até 12/01/2027
+              Cancele quando quiser
             </div>
           </div>
         </CardContent>
@@ -191,7 +191,7 @@ export default function PlanosPage() {
         window.location.href = "/CadastroNovo";
         return;
       }
-      toast.success("O plano Profissional está grátis até 12/01/2027. Não precisa pagar nada agora.");
+      toast.info("O pagamento pelo site ainda não está disponível. Nada foi cobrado.");
       return;
     }
     if (!user) {
@@ -222,7 +222,7 @@ export default function PlanosPage() {
     <div className="bg-background min-h-screen py-12">
       <MetaTags
         title="Planos para Profissionais"
-        description="Planos da Trancoso Resolve para prestadores: plano único Profissional por R$59,99/mês, grátis até 12/01/2027. Sem comissão sobre serviços — você negocia direto com o cliente e fica com 100% do valor."
+        description="Planos da Trancoso Resolve para prestadores: plano único Profissional por R$ 59,99/mês. Sem comissão sobre serviços — você negocia direto com o cliente e fica com 100% do valor."
       />
       <div className="container mx-auto max-w-5xl px-4">
 
@@ -260,7 +260,7 @@ export default function PlanosPage() {
         </div>
 
         <div className="bg-orange-900/20 border border-orange-700/50 rounded-xl p-4 text-sm text-orange-200 text-center mb-8">
-          <strong>Transparência total:</strong> Oferta única: grátis até 12/01/2027, sem cartão e sem renovação automática. Depois, R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre seus serviços: você negocia diretamente com o cliente e fica com 100% do valor.
+          <strong>Transparência total:</strong> Plano Profissional de R$ 59,99 por mês e sem renovação automática. Depois, R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre seus serviços: você negocia diretamente com o cliente e fica com 100% do valor.
         </div>
 
         {/* Prova social */}

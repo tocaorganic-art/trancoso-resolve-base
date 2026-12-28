@@ -12,7 +12,7 @@ const faqContent = {
       { question: "Como criar uma conta?", answer: "Clique em 'Entrar' no canto superior direito. Você pode se cadastrar rapidamente usando sua conta do Google, ou com seu e-mail e uma senha. Após o cadastro, escolha se você é 'cliente' ou 'prestador'." },
       { question: "É seguro usar a plataforma?", answer: "Sim. Verificamos nossos prestadores e usamos um sistema de avaliação transparente para garantir a qualidade. Seus dados são protegidos seguindo as diretrizes da LGPD. Visite nossa página de Segurança para mais detalhes." },
       { question: "Como funciona o pagamento?", answer: "Atualmente, a negociação e o pagamento são feitos diretamente entre o cliente e o prestador. A plataforma facilita o contato inicial e o agendamento." },
-      { question: "A plataforma cobra alguma taxa dos clientes?", answer: "Não. Para clientes, o uso da plataforma para buscar e contratar serviços é totalmente gratuito." },
+      { question: "A plataforma cobra alguma taxa dos clientes?", answer: "Não. Para clientes, o uso da plataforma para buscar e contratar serviços é pela plataforma." },
     ]
   },
   clientes: {
@@ -32,7 +32,7 @@ const faqContent = {
     title: <><Briefcase className="w-5 h-5" /> Para Prestadores</>,
     items: [
       { question: "Como me cadastrar como prestador?", answer: "Clique em 'Seja um prestador' na página inicial e crie sua conta. Ao entrar, selecione 'Sou prestador de serviços'. Depois, acesse 'Meu Perfil de Prestador' para completar suas informações: foto, bio, especialidades, preços e métodos de pagamento aceitos." },
-      { question: "Quais são os custos para ser um prestador?", answer: "Oferecemos planos flexíveis: o plano Básico é gratuito com recursos essenciais. Planos pagos oferecem destaque na busca, mais serviços cadastrados e menor taxa de comissão. Visite a página 'Planos' para comparar." },
+      { question: "Quais são os custos para ser um prestador?", answer: "Oferecemos planos flexíveis: o plano Profissional custa R$ 59,99 por mês e oferece destaque na busca, mais serviços cadastrados e menor taxa de comissão. Visite a página 'Planos' para comparar." },
       { question: "Como cadastrar meus serviços?", answer: "Acesse 'Meus Serviços' no menu. Clique em 'Adicionar Serviço', preencha título, descrição detalhada, categoria, preço e adicione fotos do seu trabalho. Quanto mais completo, mais atrativo para clientes." },
       { question: "Como recebo mais solicitações?", answer: "Dicas para aumentar contratações: 1) Complete 100% do seu perfil; 2) Adicione fotos de qualidade dos seus trabalhos; 3) Responda rapidamente às solicitações; 4) Peça avaliações aos clientes satisfeitos; 5) Mantenha preços competitivos; 6) Atualize sua disponibilidade regularmente." },
       { question: "Como gerenciar minha agenda?", answer: "Acesse 'Minha Agenda' no painel. Lá você vê todas as solicitações pendentes, pode confirmar ou rejeitar. Após concluir um serviço, marque como 'Concluído' para que o cliente possa avaliar. Use os filtros para organizar por data ou status." },

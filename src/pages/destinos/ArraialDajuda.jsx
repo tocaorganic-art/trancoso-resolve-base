@@ -27,14 +27,14 @@ export default function DestinoArraialDajuda() {
   useDestinationSeo({
     title: "Arraial d'Ajuda Bahia | Serviços e Profissionais da nossa rede | Trancoso Resolve",
     description: "Encontre diaristas, eletricistas, piscineiros, chefs e mais em Arraial d'Ajuda, BA. Profissionais da nossa rede para sua vila, pousada ou residência no litoral baiano.",
-    canonical: "https://trancosoresolve.com.br/arraial-dajuda",
+    canonical: "https://www.trancosoresolve.com.br/arraial-dajuda",
     schemaId: "schema-destino-arraial-dajuda",
     schema: {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
       "name": "Trancoso Resolve: Serviços em Arraial d'Ajuda",
       "description": "Marketplace de serviços locais em Arraial d'Ajuda, Bahia. Profissionais da nossa rede para vilas, pousadas e residências.",
-      "url": "https://trancosoresolve.com.br/arraial-dajuda",
+      "url": "https://www.trancosoresolve.com.br/arraial-dajuda",
       "address": { "@type": "PostalAddress", "addressLocality": "Arraial d'Ajuda", "addressRegion": "BA", "addressCountry": "BR" },
       "geo": { "@type": "GeoCoordinates", "latitude": -16.4467, "longitude": -39.0744 },
       "areaServed": { "@type": "Place", "name": "Arraial d'Ajuda, Bahia, Brasil" }

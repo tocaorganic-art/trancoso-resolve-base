@@ -6,13 +6,13 @@ export default function DiaristaPortoSeguro() {
       title="Diarista em Porto Seguro | Trancoso Resolve"
       metaDescription="Encontre diarista da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="diarista Porto Seguro, diarista Porto Seguro BA, profissional Porto Seguro Bahia, limpeza Porto Seguro"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/diarista-porto-seguro"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-porto-seguro"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Diarista Porto Seguro",
         "description": "Diaristas da nossa rede em Porto Seguro, BA. Limpeza para hotéis, resorts, pousadas e residências.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Porto Seguro, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.4497, "longitude": -39.0647 }
       }}
@@ -28,7 +28,7 @@ export default function DiaristaPortoSeguro() {
         'Limpeza de áreas externas, varandas, solários e decks',
       ]}
       howTitle="Por que contratar diarista em Porto Seguro pela Trancoso Resolve?"
-      howText="Com o alto volume de imóveis de temporada e o fluxo intenso de hóspedes em Porto Seguro, ter uma diarista de confiança faz toda a diferença na gestão da propriedade. Todas as profissionais da plataforma passam por verificação de identidade e têm avaliações públicas, para você contratar com segurança, sem indicações de terceiros e sem riscos."
+      howText="Com o alto volume de imóveis de temporada e o fluxo intenso de hóspedes em Porto Seguro, ter uma diarista de confiança faz toda a diferença na gestão da propriedade. Pela plataforma você encontra diaristas da nossa rede sem depender de indicações de terceiros."
       cta="Descreva sua necessidade em Porto Seguro e receba contato de diaristas da nossa rede e experientes na região."
       ctaButton="Contratar diarista em Porto Seguro"
       category="Limpeza"

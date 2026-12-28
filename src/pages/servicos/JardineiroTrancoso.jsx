@@ -4,15 +4,15 @@ export default function JardineiroTrancoso() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Trancoso, BA | Jardins e Paisagismo para Villas | Trancoso Resolve"
-      metaDescription="Contrate jardineiro da nossa rede em Trancoso, Bahia. Manutenção de jardins, poda e paisagismo para villas e residências de alto padrão. Orçamento grátis."
+      metaDescription="Contrate jardineiro da nossa rede em Trancoso, Bahia. Manutenção de jardins, poda e paisagismo para villas e residências de alto padrão. Orçamento."
       keywords="jardineiro Trancoso, jardineiro Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, paisagismo Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/jardineiro-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/jardineiro-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Jardineiro Trancoso",
         "description": "Jardineiros da nossa rede em Trancoso, BA. Manutenção e paisagismo para villas e residências de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}

@@ -59,6 +59,11 @@ const ROUTES = [
     description: 'Escolha o plano ideal para seu negócio na Costa do Descobrimento e receba mais clientes com a vitrine da Trancoso Resolve.',
   },
   {
+    path: '/Concierge',
+    title: 'Concierge de Alto Padrão | Presencial em Todo o Brasil | Trancoso Resolve',
+    description: 'Concierge 100% presencial de alto padrão em qualquer destino do Brasil: mansões e vilas exclusivas, aviação executiva e helicóptero, receptivo de aeroporto, chef particular, equipe de casa e eventos privados. Matriz em Trancoso, equipes presenciais em São Paulo, Rio de Janeiro e sob demanda. Atendimento em português, espanhol e inglês.',
+  },
+  {
     path: '/About',
     title: 'Sobre a Trancoso Resolve | Nossa rede na Costa do Descobrimento',
     description: 'Conheça a Trancoso Resolve, vitrine que conecta moradores, turistas e prestadores em Trancoso, Arraial, Porto Seguro e Caraíva.',
@@ -96,8 +101,8 @@ const ROUTES = [
   { path: '/destinos/arraial-dajuda', title: "Serviços em Arraial d'Ajuda | Trancoso Resolve", description: "Profissionais da nossa rede em Arraial d'Ajuda, com disponibilidade confirmada por data." },
   { path: '/destinos/porto-seguro', title: 'Serviços em Porto Seguro | Trancoso Resolve', description: 'Profissionais da nossa rede em Porto Seguro, com disponibilidade confirmada por data.' },
   { path: '/destinos/caraiva', title: 'Serviços em Caraíva | Trancoso Resolve', description: 'Profissionais da nossa rede em Caraíva, com disponibilidade confirmada por data.' },
-  { path: '/PrestadorFundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão.' },
-  { path: '/prestador-fundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Oferta de Natal: cadastre-se grátis até 12/01/2027, sem cartão.' },
+  { path: '/PrestadorFundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Plano Profissional de R$ 59,99 por mês, sem comissão sobre serviços.' },
+  { path: '/prestador-fundador', title: 'Prestador Fundador | Trancoso Resolve', description: 'Plano Profissional de R$ 59,99 por mês, sem comissão sobre serviços.' },
   {
     path: '/CadastroNovo',
     title: 'Cadastro | Trancoso Resolve',
@@ -437,6 +442,11 @@ if (!fs.existsSync(indexPath)) {
 }
 
 const baseHtml = fs.readFileSync(indexPath, 'utf-8');
+
+// Casca do app para as rotas sem HTML próprio (regra geral do vercel.json).
+// Com cleanUrls ligado, o Vercel não serve /index.html como destino de rewrite
+// e essas rotas caíam no 404.html; uma cópia com outro nome resolve.
+fs.writeFileSync(path.join(DIST_DIR, 'app.html'), baseHtml, 'utf-8');
 
 let ok = 0;
 let fail = 0;

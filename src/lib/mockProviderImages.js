@@ -1,5 +1,5 @@
 // Mapa de imagens realistas por ocupação para demonstração
-// Todas as imagens são do Unsplash (gratuitas e com uso comercial permitido)
+// Todas as imagens são do Unsplash (com uso comercial permitido)
 // Fotos com pessoas em contexto real de trabalho, luz natural, diversidade
 
 export const mockProviderImages = {

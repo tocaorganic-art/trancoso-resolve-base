@@ -6,13 +6,13 @@ export default function PiscineiroTrancoso() {
       title="Piscineiro em Trancoso | Manutenção e Tratamento de Piscinas em Villas e Pousadas de Luxo"
       metaDescription="Piscineiro especializado em Trancoso para manutenção, limpeza e tratamento de piscinas em villas e pousadas de alto padrão. Contrate pela Trancoso Resolve."
       keywords="piscineiro Trancoso, piscineiro Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, piscina Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/piscineiro-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Piscineiro Trancoso",
         "description": "Piscineiros da nossa rede em Trancoso, BA. Manutenção e tratamento de piscinas em villas e pousadas de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}

@@ -9,11 +9,10 @@ test('popup Réveillon não tapa a home, só a rota própria', async () => {
   assert.doesNotMatch(s, /pathname === "\/" && !fechado/);
 });
 
-test('período grátis unificado na oferta de Natal até 12/01/2027', async () => {
-  for (const p of ['../src/pages/AjudaFaq.jsx','../src/pages/PrestadorFundador.jsx','../src/i18n/translations.js','../src/components/sejaprestador/HeroSection.jsx']) {
+test('sem oferta sem cobrança e sem banner na home', async () => {
+  for (const p of ['../src/pages/AjudaFaq.jsx','../src/pages/PrestadorFundador.jsx','../src/i18n/translations.js','../src/components/sejaprestador/HeroSection.jsx','../src/pages/Home.jsx']) {
     const s = await read(p);
-    assert.doesNotMatch(s, /2 meses|60 dias|dois meses|100 primeiros/i, p);
-    assert.match(s, /12\/01\/2027/, p);
+    assert.doesNotMatch(s, /grátis|gratuito|gratuita|12\/01\/2027|BannerRotativo/i, p);
   }
 });
 

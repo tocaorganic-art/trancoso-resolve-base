@@ -6,13 +6,13 @@ export default function DiaristaTrancoso() {
       title="Diarista em Trancoso | Limpeza Premium para Villas, Pousadas e Residências de Alto Padrão"
       metaDescription="Contrate diarista da nossa rede em Trancoso para limpeza residencial, villas, pousadas e casas de temporada. Profissionais treinados. Peça orçamento."
       keywords="diarista Trancoso, diarista Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, limpeza Trancoso"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/diarista-trancoso"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-trancoso"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Diarista Trancoso",
         "description": "Diaristas da nossa rede em Trancoso, BA. Limpeza para villas, pousadas e residências de alto padrão.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Trancoso, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
@@ -28,7 +28,7 @@ export default function DiaristaTrancoso() {
         'Plano de manutenção periódica para imóveis desocupados ou de segunda residência',
       ]}
       howTitle="Por que escolher uma diarista pela Trancoso Resolve?"
-      howText="Sabemos que em Trancoso, onde a maioria das residências é de alto valor e possui acabamentos especiais, não dá para arriscar com qualquer profissional. Por isso, todas as diaristas da plataforma passam por verificação de identidade, confirmação de disponibilidade criminais e têm avaliações públicas de clientes anteriores. Você combina diretamente valores, frequência e horário, sem intermediários nem taxas ocultas."
+      howText="Sabemos que em Trancoso, onde a maioria das residências é de alto valor e possui acabamentos especiais, não dá para arriscar com qualquer profissional. Você combina diretamente valores, frequência e horário, sem intermediários nem taxas ocultas."
       cta="Descreva sua necessidade e receba contato de diaristas da nossa rede e experientes em imóveis de alto padrão em Trancoso."
       ctaButton="Contratar diarista em Trancoso"
       category="Limpeza"

@@ -6,13 +6,13 @@ export default function EletricistaPortoSeguro() {
       title="Eletricista em Porto Seguro | Trancoso Resolve"
       metaDescription="Encontre eletricista da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="eletricista Porto Seguro, eletricista Porto Seguro BA, profissional Porto Seguro Bahia, elétrica Porto Seguro"
-      canonicalUrl="https://trancosoresolve.com.br/servicos/eletricista-porto-seguro"
+      canonicalUrl="https://www.trancosoresolve.com.br/servicos/eletricista-porto-seguro"
       schemaData={{
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Trancoso Resolve: Eletricista Porto Seguro",
         "description": "Eletricistas da nossa rede em Porto Seguro, BA. Emergências e instalações para hotéis, pousadas e residências.",
-        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://trancosoresolve.com.br" },
+        "provider": { "@type": "LocalBusiness", "name": "Trancoso Resolve", "url": "https://www.trancosoresolve.com.br" },
         "areaServed": { "@type": "City", "name": "Porto Seguro, BA" },
         "geo": { "@type": "GeoCoordinates", "latitude": -16.4497, "longitude": -39.0647 }
       }}
@@ -29,7 +29,7 @@ export default function EletricistaPortoSeguro() {
         'Adequação elétrica para piscinas, spas e equipamentos de lazer',
       ]}
       howTitle="Eletricistas da nossa rede em Porto Seguro"
-      howText="Todos os eletricistas da plataforma passam por verificação de identidade e têm histórico de avaliações de clientes anteriores. Você compara perfis, vê avaliações de clientes e escolhe com quem contratar, sem intermediários e sem riscos de profissionais sem referência."
+      howText="Você compara perfis e escolhe com quem contratar, sem intermediários."
       cta="Descreva o problema elétrico ou projeto na sua propriedade em Porto Seguro e receba contato de eletricistas da nossa rede."
       ctaButton="Contratar eletricista em Porto Seguro"
       category="Eletricista"

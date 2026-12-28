@@ -27,7 +27,7 @@ test('lerProps entende strings e expressões literais', () => {
 test('toda página tem canonical, formulário, honeypot e WhatsApp oficial', () => {
   for (const arq of ['index.html', 'servicos/diarista-trancoso/index.html', 'servicos/chef-trancoso/index.html']) {
     const h = ler(arq);
-    assert.match(h, /<link rel="canonical" href="https:\/\/trancosoresolve\.com\.br/);
+    assert.match(h, /<link rel="canonical" href="https:\/\/www\.trancosoresolve\.com\.br/);
     assert.match(h, /id="lead"/);
     assert.match(h, /name="site"/);
     assert.ok(h.includes(WHATSAPP_LINK));

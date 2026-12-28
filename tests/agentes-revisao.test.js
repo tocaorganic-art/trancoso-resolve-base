@@ -27,8 +27,7 @@ test('trial avisa só em D-7 e D-1, e só com status trial', () => {
 
 test('texto do aviso segue a oferta oficial', () => {
   const { subject, body } = rev.textoAvisoTrial(7);
-  assert.match(subject + body, /2 meses grátis/);
-  assert.match(body, /sem cartão/);
+  assert.match(subject + body, /período inicial/); assert.doesNotMatch(subject + body, /grátis|gratuito/);
   assert.doesNotMatch(subject + body, /30 dias/);
   assert.doesNotMatch(subject + body, /—/);
   assert.doesNotMatch(body, /wa\.me|whatsapp/i);

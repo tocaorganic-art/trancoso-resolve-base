@@ -1,12 +1,13 @@
 /* ============================================================
    Trancoso Resolve — Typography tokens
-   One family (Nunito) carries everything. Rounded terminals,
-   generous weight range. Display = heavy + tight; body = relaxed.
+   Nunito nos títulos, Inter no corpo (identidade 24/12/2026).
+   Display = heavy + tight; body = relaxed.
    ============================================================ */
 
 :root {
   /* Family */
-  --font-sans: "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", system-ui, "Segoe UI", Arial, sans-serif;
   --font-display: "Nunito", ui-rounded, system-ui, sans-serif;
 
   /* Weights */

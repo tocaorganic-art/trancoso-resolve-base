@@ -19,7 +19,7 @@ REGRAS CRÍTICAS:
 
 PLANOS:
 - Plano único Profissional: R$59,99/mês, sem comissão sobre os serviços
-- Teste grátis sem cartão para todos os prestadores até 12/01/2027
+- Plano Profissional de R$ 59,99 por mês para prestadores
 - Não existem outros planos
 
 FLUXO CLIENTE:

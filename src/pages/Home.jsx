@@ -13,13 +13,11 @@ import Testimonials from "@/components/home/Testimonials";
 import HeroSearch from "@/components/home/HeroSearch";
 import SocialProofBar from "@/components/home/SocialProofBar";
 import CTAPrestador from "@/components/home/CTAPrestador";
-import BannerRotativo from "@/components/BannerRotativo";
 import {
   Sparkles, UtensilsCrossed, Hammer, Leaf,
   Baby, Zap, Star, Shirt, Car, Compass, PartyPopper, BookOpen, Home, Wrench, BrainCircuit, ArrowRight, MapPin, Paintbrush
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
-import OnboardingTour from "@/components/onboarding/OnboardingTour";
 import { useApp } from "@/contexts/AppContext";
 import { fetchAllPublicProviders } from "@/lib/publicProviders";
 
@@ -457,95 +455,6 @@ export default function HomePage() {
     let ogUrl = document.querySelector('meta[property="og:url"]');
     if (!ogUrl) { ogUrl = document.createElement('meta'); ogUrl.setAttribute('property', 'og:url'); document.head.appendChild(ogUrl); }
     ogUrl.content = `${window.location.origin}/`;
-
-    // Schema Markup - LocalBusiness + WebSite + FAQPage
-    const existingSchema = document.getElementById('schema-home');
-    if (existingSchema) existingSchema.remove();
-    const schema = document.createElement('script');
-    schema.id = 'schema-home';
-    schema.type = 'application/ld+json';
-    schema.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "LocalBusiness",
-          "name": "Trancoso Resolve",
-          "description": "Marketplace de serviços locais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede para limpeza, elétrica, jardinagem, cozinha, encanamento e muito mais na Costa do Descobrimento.",
-          "url": `${window.location.origin}`,
-          "logo": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
-          "image": "https://trancosoresolve.com.br/brand/tr-perfil-app-icon-512x512.png",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Trancoso",
-            "addressRegion": "BA",
-            "addressCountry": "BR"
-          },
-          "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 },
-          "areaServed": [
-            { "@type": "Place", "name": "Trancoso, Bahia, Brasil" },
-            { "@type": "Place", "name": "Arraial d'Ajuda, Bahia, Brasil" },
-            { "@type": "Place", "name": "Porto Seguro, Bahia, Brasil" },
-            { "@type": "Place", "name": "Caraíva, Bahia, Brasil" }
-          ],
-          "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "Serviços na Costa do Descobrimento",
-            "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diarista em Trancoso" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Eletricista em Trancoso" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Encanador em Trancoso" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Jardinagem em Trancoso" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cozinheiro em Trancoso" } }
-            ]
-          },
-          "sameAs": ["https://trancosoresolve.com.br"]
-        },
-        {
-          "@type": "WebSite",
-          "url": `${window.location.origin}`,
-          "name": "Trancoso Resolve",
-          "potentialAction": {
-            "@type": "SearchAction",
-            "target": `${window.location.origin}/ServicosCategoria?q={search_term_string}`,
-            "query-input": "required name=search_term_string"
-          }
-        },
-        {
-          "@type": "FAQPage",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "Como encontrar prestadores de serviços em Trancoso?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Na Trancoso Resolve você encontra prestadores da nossa rede de limpeza, elétrica, jardinagem, garçom, pedreiro, encanador, pintor, cozinheiro e babá. Todos passam por confirmação de disponibilidade antes de serem listados." }
-            },
-            {
-              "@type": "Question",
-              "name": "Quanto custa contratar um prestador pelo Trancoso Resolve?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Para clientes, o acesso à plataforma é gratuito. Você encontra o prestador, entra em contato e negocia diretamente com ele, sem comissão ou taxa da plataforma." }
-            },
-            {
-              "@type": "Question",
-              "name": "Os prestadores são da nossa rede e confiáveis?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Sim. Todos os prestadores passam por confirmação de disponibilidade em bases oficiais (Polícia Federal e órgãos estaduais) antes de aparecerem nas buscas. Apenas prestadores aprovados recebem o Selo da nossa rede." }
-            },
-            {
-              "@type": "Question",
-              "name": "O Trancoso Resolve atende villas e pousadas?",
-              "acceptedAnswer": { "@type": "Answer", "text": "Sim. A plataforma é ideal para gestores de villas, pousadas e empreendimentos em Trancoso que precisam de prestadores de serviços pontuais ou recorrentes com confiança e rapidez." }
-            }
-          ]
-        },
-        {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            { "@type": "ListItem", "position": 1, "name": "Início", "item": `${window.location.origin}` },
-            { "@type": "ListItem", "position": 2, "name": "Serviços em Trancoso", "item": `${window.location.origin}/ServicosCategoria` }
-          ]
-        }
-      ]
-    });
-    document.head.appendChild(schema);
-    return () => { const s = document.getElementById('schema-home'); if (s) s.remove(); };
   }, []);
 
   const handleRefresh = useCallback(async () => {
@@ -626,12 +535,6 @@ export default function HomePage() {
           </div>
         </div>
       )}
-      <OnboardingTour />
-
-      {/* Carrossel de destaques — prestadores / empresas / clientes */}
-      <div className="w-full overflow-hidden">
-        <BannerRotativo />
-      </div>
 
       {/* Hero com busca */}
       <HeroSearch />

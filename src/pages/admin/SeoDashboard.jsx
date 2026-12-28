@@ -127,7 +127,7 @@ export default function SeoDashboard() {
       .sort((a, b) => (b.clicks || 0) - (a.clicks || 0))
       .slice(0, 10)
       .map(r => ({
-        page: r.page_url?.replace('https://trancosoresolve.com.br', '') || r.page_url,
+        page: r.page_url?.replace(/^https:\/\/(www\.)?trancosoresolve\.com\.br/, '') || r.page_url,
         clicks: r.clicks || 0,
       }));
   }, [filteredPages, latestWeek]);

@@ -13,14 +13,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { User, Briefcase, Shield, Building2, ChevronRight, Loader2 } from 'lucide-react';
 import PortfolioGallery from '@/components/perfil/PortfolioGallery';
 
-const formatCpf = (v) => {
-  const d = v.replace(/\D/g, '').substring(0, 11);
-  if (d.length > 9) return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6,9)}-${d.slice(9)}`;
-  if (d.length > 6) return `${d.slice(0,3)}.${d.slice(3,6)}.${d.slice(6)}`;
-  if (d.length > 3) return `${d.slice(0,3)}.${d.slice(3)}`;
-  return d;
-};
-
 const formatCnpj = (v) => {
   const d = v.replace(/\D/g, '').substring(0, 14);
   if (d.length > 12) return `${d.slice(0,2)}.${d.slice(2,5)}.${d.slice(5,8)}/${d.slice(8,12)}-${d.slice(12)}`;
@@ -54,11 +46,9 @@ export default function CadastroTipoPage() {
   const [step, setStep] = useState('tipo_conta');
   const [autorizouVerificacao, setAutorizouVerificacao] = useState(false);
   const [tipoPessoa, setTipoPessoa] = useState('pf');
-  const [cpf, setCpf] = useState('');
   const [cnpj, setCnpj] = useState('');
   const [temPontoFisico, setTemPontoFisico] = useState(false);
   const [nomeCompleto, setNomeCompleto] = useState('');
-  const [dataNascimento, setDataNascimento] = useState('');
   const [razaoSocial, setRazaoSocial] = useState('');
   const [nomFantasia, setNomeFantasia] = useState('');
 
@@ -73,7 +63,7 @@ export default function CadastroTipoPage() {
   // Ao corrigir qualquer campo, a mensagem de erro anterior some.
   useEffect(() => {
     setFormError('');
-  }, [tipoPessoa, cpf, cnpj, nomeCompleto, dataNascimento, autorizouVerificacao, clienteTipoPessoa, clienteCnpj]);
+  }, [tipoPessoa, cnpj, nomeCompleto, autorizouVerificacao, clienteTipoPessoa, clienteCnpj]);
 
   const { data: user, isLoading } = useQuery({
     queryKey: ['currentUser'],
@@ -91,7 +81,7 @@ export default function CadastroTipoPage() {
     const prazoFinal = Date.now() + PRAZO_TOTAL_REDIRECT_MS;
     const comPrazo = (promise) => withTimeout(promise, Math.max(1000, prazoFinal - Date.now()));
     // O cadastro completo acontece em MeuPerfilPrestador. Aqui criamos o registro
-    // mínimo e a autorização LGPD; CPF e data de nascimento vão só para ServiceProviderPrivate.
+    // mínimo e a autorização LGPD. CPF e data de nascimento não são pedidos aqui.
     const providerData = {
       tipo_pessoa: tipoPessoa,
       full_name: nomeCompleto?.trim() || name?.trim() || '',
@@ -112,28 +102,15 @@ export default function CadastroTipoPage() {
         providerId = providers[0].id;
         await comPrazo(api.entities.ServiceProvider.update(providerId, providerData));
       }
-      // PII em local seguro (LGPD): CPF e data de nascimento ficam só no
-      // ServiceProviderPrivate (nome_mae é coletado depois, no perfil).
-      try {
-        const privateRows = await comPrazo(api.entities.ServiceProviderPrivate.filter({ service_provider_id: providerId }));
-        const privateData = { cpf: cpf.replace(/\D/g, ''), data_nascimento: dataNascimento };
-        if (privateRows?.length) {
-          await comPrazo(api.entities.ServiceProviderPrivate.update(privateRows[0].id, privateData));
-        } else {
-          await comPrazo(api.entities.ServiceProviderPrivate.create({ service_provider_id: providerId, ...privateData }));
-        }
-        dadosSensiveisSalvos = Boolean(privateData.cpf && privateData.data_nascimento && autorizouVerificacao);
-      } catch (privateError) {
-        console.warn('[CadastroTipo] ServiceProviderPrivate não persistido:', privateError);
-      }
+      dadosSensiveisSalvos = Boolean(autorizouVerificacao);
     } catch (error) {
       // O próprio perfil também consegue criar o registro; não deixe uma
       // falha transitória do upsert bloquear o único formulário do usuário.
       console.warn('[CadastroTipo] Não foi possível preparar o perfil:', error);
     }
 
-    // sign_up / CompleteRegistration do prestador: só depois que CPF, data de
-    // nascimento e autorização LGPD foram salvos (achado A1 da auditoria).
+    // sign_up / CompleteRegistration do prestador: só depois que o registro e a
+    // autorização LGPD foram salvos (achado A1 da auditoria).
     if (dadosSensiveisSalvos) {
       const jaRastreado = registrationTrackedRef.current;
       registrationTrackedRef.current = trackFirstRegistration(userAntesDoCadastro, 'prestador', jaRastreado);
@@ -218,8 +195,7 @@ export default function CadastroTipoPage() {
 
   const handleLojistaClick = () => updateUserMutation.mutate('lojista');
 
-  // O card "Sou Prestador" abre o formulário de CPF, nome completo e data de
-  // nascimento. O tipo de conta só é gravado depois do formulário validado.
+  // O card "Sou Prestador" abre o formulário de tipo de pessoa, nome completo e autorização. O tipo de conta só é gravado depois do formulário validado.
   const handlePrestadorClick = () => {
     setFormError('');
     setStep('tipo_pessoa');
@@ -228,9 +204,7 @@ export default function CadastroTipoPage() {
   const handlePrestadorSubmit = () => {
     const erro = validatePrestadorForm({
       tipoPessoa,
-      cpf,
       nomeCompleto,
-      dataNascimento,
       cnpj,
       autorizouVerificacao,
     });
@@ -471,18 +445,8 @@ export default function CadastroTipoPage() {
             </div>
 
             <div>
-              <Label htmlFor="cpf_cad" className="text-foreground">CPF do responsável <span className="text-destructive">*</span></Label>
-              <Input id="cpf_cad" placeholder="000.000.000-00" value={cpf} onChange={(e) => setCpf(formatCpf(e.target.value))} className="bg-background border-border text-foreground placeholder:text-muted-foreground" />
-            </div>
-
-            <div>
               <Label htmlFor="nome_completo_cad" className="text-foreground">Nome completo <span className="text-destructive">*</span></Label>
               <Input id="nome_completo_cad" placeholder="Seu nome completo" value={nomeCompleto} onChange={(e) => setNomeCompleto(e.target.value)} className="bg-background border-border text-foreground placeholder:text-muted-foreground" />
-            </div>
-
-            <div>
-              <Label htmlFor="data_nasc_cad" className="text-foreground">Data de nascimento <span className="text-destructive">*</span></Label>
-              <Input id="data_nasc_cad" type="date" value={dataNascimento} onChange={(e) => setDataNascimento(e.target.value)} className="bg-background border-border text-foreground" />
             </div>
 
             {(tipoPessoa === 'mei' || tipoPessoa === 'pj') && (
@@ -516,7 +480,7 @@ export default function CadastroTipoPage() {
                 Atenção: a aprovação depende da conferência dos seus dados
               </p>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                O documento enviado (CNH, RG ou passaporte{(tipoPessoa === 'mei' || tipoPessoa === 'pj') ? ', ou CNPJ/certificado MEI' : ''}) deverá estar completo, nítido e pertencer ao titular do cadastro. Nossa equipe irá comparar o nome, CPF{(tipoPessoa === 'mei' || tipoPessoa === 'pj') ? '/CNPJ' : ''} e data de nascimento informados aqui com o documento enviado. Se a imagem estiver ilegível, cortada ou houver divergência, a verificação será recusada e o perfil não receberá o selo de verificado.
+                O documento enviado (CNH, RG ou passaporte{(tipoPessoa === 'mei' || tipoPessoa === 'pj') ? ', ou CNPJ/certificado MEI' : ''}) deverá estar completo, nítido e pertencer ao titular do cadastro. Nossa equipe irá comparar o nome informado aqui{(tipoPessoa === 'mei' || tipoPessoa === 'pj') ? ' e o CNPJ' : ''} com o documento enviado. O CPF e a data de nascimento não são pedidos neste cadastro. Se a imagem estiver ilegível, cortada ou houver divergência, a verificação será recusada e o perfil não receberá o selo de verificado.
               </p>
             </div>
 

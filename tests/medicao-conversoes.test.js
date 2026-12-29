@@ -76,14 +76,15 @@ test('SolicitacaoConfirmada: marca de envio só depois do envio de fato', async 
   assert.match(source, /if \(trackAnalyticsEvent\('conversion'[^)]*\)\) \{\s*sessionStorage\.setItem\(KEY, '1'\);/);
 });
 
-test('CadastroTipo: cadastro de prestador só é rastreado depois de CPF e LGPD salvos', async () => {
+test('CadastroTipo: cadastro de prestador só é rastreado depois do registro e da LGPD salvos (sem CPF)', async () => {
   const source = await read('../src/pages/CadastroTipo.jsx');
-  const salvaPrivado = source.indexOf('ServiceProviderPrivate.create');
+  const salvaRegistro = source.indexOf('ServiceProvider.update(providerId, providerData)');
   const marcaSalvo = source.indexOf('dadosSensiveisSalvos = Boolean(');
   const rastreiaPrestador = source.indexOf("trackFirstRegistration(userAntesDoCadastro, 'prestador'");
 
-  assert.ok(salvaPrivado > 0 && marcaSalvo > salvaPrivado, 'flag de dados salvos vem depois do upsert privado');
-  assert.ok(rastreiaPrestador > marcaSalvo, 'evento do prestador vem depois do upsert privado');
+  assert.doesNotMatch(source, /ServiceProviderPrivate/, 'cadastro não grava mais CPF nem data de nascimento');
+  assert.ok(salvaRegistro > 0 && marcaSalvo > salvaRegistro, 'flag de dados salvos vem depois do registro do prestador');
+  assert.ok(rastreiaPrestador > marcaSalvo, 'evento do prestador vem depois do registro salvo');
   assert.match(source, /if \(dadosSensiveisSalvos\) \{/);
   assert.match(source, /autorizouVerificacao\);/);
 

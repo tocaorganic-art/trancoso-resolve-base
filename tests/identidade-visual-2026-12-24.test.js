@@ -35,16 +35,13 @@ test('identidade 24/12/2026: botão laranja com texto espresso', async () => {
   assert.doesNotMatch(css, /--primary-foreground: 0 0% 100%/);
 });
 
-test('identidade 24/12/2026: logo, favicon e redirect da raiz preservados', async () => {
+test('identidade 24/12/2026: logo, favicon e home própria', async () => {
   const html = await read('../index.html');
   const vercel = JSON.parse(await read('../vercel.json'));
   assert.match(html, /href="\/favicon\.svg"/);
   assert.match(html, /\/brand\/tr-perfil-favicon-32x32\.png/);
   assert.match(html, /name="theme-color" content="#E8571A"/);
-  const raiz = vercel.redirects.find((r) => r.source === '/');
-  assert.ok(raiz, 'redirect da raiz sumiu');
-  assert.equal(raiz.permanent, false);
-  assert.equal(raiz.destination, 'https://www.meubilhete.com.br/reveillon-ayumar-?cupom=TOCAEXPERIENCE');
+  assert.equal(vercel.redirects.find((r) => r.source === '/'), undefined, 'home própria depois de 03/01/2027');
   const csp = JSON.stringify(vercel.headers);
   assert.match(csp, /fonts\.googleapis\.com/);
   assert.match(csp, /fonts\.gstatic\.com/);

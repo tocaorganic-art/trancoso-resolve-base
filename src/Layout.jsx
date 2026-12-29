@@ -216,6 +216,7 @@ export default function Layout({ children, currentPageName }) {
     { name: "Meu Perfil", path: createPageUrl("MeuPerfilPrestador"), icon: UserCog },
     { name: "Financeiro", path: createPageUrl("Financeiro"), icon: TrendingUp },
     { name: "Planos", path: createPageUrl("Planos"), icon: CreditCard },
+    { name: "Pedidos", path: createPageUrl("AdminPedidos"), icon: ListOrdered },
     { name: "Verificações", path: "/FilaVerificacao", icon: ShieldCheck },
     { name: "disponibilidade", path: "/AdminAntecedentes", icon: ShieldCheck },
     { name: "Pagamentos", path: "/AdminPagamentos", icon: Banknote },

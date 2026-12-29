@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { trackSolicitacaoServico } from '@/utils/analytics';
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { avisarPedidoLogado } from "@/lib/pedidoPublico";
 import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -55,6 +56,7 @@ export default function BookingForm({ provider, services, user, onCancel }) {
       setSuccess(true);
       queryClient.invalidateQueries({ queryKey: ['serviceRequests'] });
       const selectedService = services?.find(s => s.id === payload.service_id);
+      avisarPedidoLogado(payload, { prestador: provider?.full_name, servico: selectedService?.title }).catch(() => {});
       trackSolicitacaoServico({
         service_title: selectedService?.title || provider?.full_name || '',
         category: selectedService?.category || '',

@@ -174,6 +174,14 @@ export function ordenar(lista = [], sort) {
 }
 
 // Só deixa ir para caminhos do próprio site (evita redirecionar para fora depois do login).
+// Início da Resolve. Enquanto "/" redireciona para o ingresso no vercel.json (até 03/01),
+// toda navegação que recarrega a página vai para cá. Depois, pode voltar a ser "/".
+export const INICIO_RESOLVE = '/?entrar=resolve';
+
+export function paraOInicio(url) {
+  return url === '/' || url === '' || url == null ? INICIO_RESOLVE : url;
+}
+
 export function caminhoSeguro(url) {
   if (!url || typeof url !== 'string') return '/';
   try {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { INICIO_RESOLVE } from '@/api/regras';
 import { motion, AnimatePresence } from 'framer-motion';
 import { trackFirstRegistration } from '@/utils/analytics.js';
 import { validatePrestadorForm } from '@/utils/cadastroPrestador.js';
@@ -175,7 +176,7 @@ export default function CadastroTipoPage() {
         localStorage.setItem('user_type_lojista_pendente', Date.now().toString());
         window.location.replace('/DashboardLojista');
       } else {
-        window.location.replace('/');
+        window.location.replace(INICIO_RESOLVE);
       }
     },
     onError: (_error, userType) => {

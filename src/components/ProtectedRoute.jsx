@@ -1,4 +1,5 @@
 import { Outlet, Navigate, useLocation } from 'react-router-dom';
+import { INICIO_RESOLVE } from '@/api/regras';
 import { useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import { Card, CardContent } from '@/components/ui/card';
@@ -18,7 +19,7 @@ const AdminOnlyNotice = () => (
         <AlertCircle className="w-16 h-16 text-amber-500 mx-auto mb-4" />
         <h2 className="text-2xl font-bold text-foreground mb-2">Acesso Restrito</h2>
         <p className="text-muted-foreground mb-6">Esta página é exclusiva para administradores da plataforma.</p>
-        <Button onClick={() => window.location.href = '/'} className="w-full">Ir para Início</Button>
+        <Button onClick={() => window.location.href = INICIO_RESOLVE} className="w-full">Ir para Início</Button>
       </CardContent>
     </Card>
   </div>

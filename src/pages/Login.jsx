@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { INICIO_RESOLVE } from '@/api/regras';
 import { useLocation } from "react-router-dom";
 import { api } from '@/api/client';
 import { Button } from "@/components/ui/button";
@@ -40,7 +41,7 @@ export default function Login() {
   };
 
   const redirectAfterLogin = (user) => {
-    if (!user) { window.location.href = "/"; return; }
+    if (!user) { window.location.href = INICIO_RESOLVE; return; }
     if (!user.user_type || user.user_type === "indefinido") {
       window.location.href = "/CadastroNovo";
       return;
@@ -54,7 +55,7 @@ export default function Login() {
     } else if (user.user_type === "cliente") {
       window.location.href = "/MeusPedidos";
     } else {
-      window.location.href = "/";
+      window.location.href = INICIO_RESOLVE;
     }
   };
 

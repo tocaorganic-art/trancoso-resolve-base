@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { INICIO_RESOLVE } from '@/api/regras';
 import { useLocation } from 'react-router-dom';
 import { api } from '@/api/client';
 import { useQuery } from '@tanstack/react-query';
@@ -73,7 +74,7 @@ export default function PageNotFound({}) {
                     {/* Action Button */}
                     <div className="pt-6">
                         <button 
-                            onClick={() => window.location.href = '/'} 
+                            onClick={() => window.location.href = INICIO_RESOLVE} 
                             className="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 hover:border-slate-300 transition-colors duration-200 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-slate-500"
                         >
                             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

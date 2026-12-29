@@ -6,7 +6,7 @@ import { carregarFirebase, marcarSessao, temSessaoMarcada } from './firebase.js'
 import {
   ENTIDADES, configEntidade, CAMPOS_PROTEGIDOS_PRESTADOR, CAMPOS_PROTEGIDOS_USUARIO,
   separarPrestador, juntarPrestador, ordenar, limpar, filtroLocal, prestadorPublico,
-  ehPrestadorDeTeste, caminhoSeguro, traduzirErro,
+  ehPrestadorDeTeste, caminhoSeguro, traduzirErro, paraOInicio,
 } from './regras.js';
 
 export { ENTIDADES };
@@ -80,7 +80,7 @@ async function usuarioAtual({ obrigatorio = false } = {}) {
 }
 
 function irPara(url) {
-  if (typeof window !== 'undefined') window.location.href = url;
+  if (typeof window !== 'undefined') window.location.href = paraOInicio(url);
 }
 
 const auth = {

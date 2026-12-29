@@ -27,6 +27,7 @@ const ManutencaoSistema = lazy(() => import('./pages/ManutencaoSistema'));
 const MonitoringDashboard = lazy(() => import('./pages/MonitoringDashboard'));
 const AdminControleFinanceiro = lazy(() => import('./pages/AdminControleFinanceiro'));
 const AdminUserManagement = lazy(() => import('./pages/AdminUserManagement'));
+const AdminPedidos = lazy(() => import('./pages/AdminPedidos'));
 const DeployDashboard = lazy(() => import('./pages/DeployDashboard'));
 const Chat = lazy(() => import('./pages/Chat'));
 const DashboardLojista = lazy(() => import('./pages/DashboardLojista'));
@@ -58,6 +59,7 @@ export const PAGES = {
     "MonitoringDashboard": MonitoringDashboard,
     "AdminControleFinanceiro": AdminControleFinanceiro,
     "AdminUserManagement": AdminUserManagement,
+    "AdminPedidos": AdminPedidos,
     "DeployDashboard": DeployDashboard,
     "Chat": Chat,
     "DashboardLojista": DashboardLojista,

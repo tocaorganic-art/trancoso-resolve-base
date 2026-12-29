@@ -150,7 +150,7 @@ const AUTHENTICATED_PAGE_KEYS = [
 const ADMIN_PAGE_KEYS = [
   'AdminAssinaturas', 'DiagnosticosCompletos', 'ManutencaoSistema',
   'MonitoringDashboard', 'AdminControleFinanceiro', 'AdminUserManagement',
-  'DeployDashboard',
+  'DeployDashboard', 'AdminPedidos',
 ];
 
 // Rotas do chat IA in-platform suspenso (Rodada 3) — /AssistenteIA já

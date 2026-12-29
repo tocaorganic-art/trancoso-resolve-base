@@ -23,6 +23,8 @@ export const ENTIDADES = {
   Transaction: { col: 'resolve_financeiro', acesso: 'dono' },
   Anuncio: { col: 'resolve_anuncios', acesso: 'dono' },
   Subscription: { col: 'resolve_assinaturas', acesso: 'email' },
+  // Pedidos do formulário público (sem login). A coleção é do projeto toca-eventos e não leva prefixo.
+  PedidoSite: { col: 'leads_resolve', acesso: 'admin' },
   Payment: { col: 'resolve_pagamentos', acesso: 'admin', desligada: true },
   Verificacao: { col: 'resolve_verificacoes', acesso: 'admin', desligada: true },
   AcompanhamentoVerificacao: { col: 'resolve_adm_acompanhamento', acesso: 'admin', desligada: true },

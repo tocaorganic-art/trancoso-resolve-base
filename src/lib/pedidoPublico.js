@@ -80,19 +80,49 @@ export async function enviarPedidoPublico(dados, { fetchFn = fetch, config = env
   if (!r.ok) throw new Error(`Firestore ${r.status}`);
 
   // O aviso por e-mail não pode derrubar o pedido que já foi gravado.
-  let email = 'email_nao_configurado';
-  const { VITE_EMAILJS_SERVICE_ID: s, VITE_EMAILJS_TEMPLATE_ID: t, VITE_EMAILJS_PUBLIC_KEY: k } = config;
-  if (s && t && k) {
-    try {
-      const re = await fetchFn('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ service_id: s, template_id: t, user_id: k, template_params: parametrosEmail(pedido) }),
-      });
-      email = re.ok ? 'email_ok' : `email_erro_${re.status}`;
-    } catch {
-      email = 'email_erro_rede';
-    }
-  }
+  const email = await enviarAvisoEmail(pedido, { fetchFn, config });
   return { ok: true, email };
+}
+
+// Manda o aviso para a equipe pelo EmailJS. Nunca lança: devolve só o resultado.
+export async function enviarAvisoEmail(pedido, { fetchFn = fetch, config = env } = {}) {
+  const { VITE_EMAILJS_SERVICE_ID: s, VITE_EMAILJS_TEMPLATE_ID: t, VITE_EMAILJS_PUBLIC_KEY: k } = config;
+  if (!s || !t || !k) return 'email_nao_configurado';
+  try {
+    const re = await fetchFn('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ service_id: s, template_id: t, user_id: k, template_params: parametrosEmail(pedido) }),
+    });
+    return re.ok ? 'email_ok' : `email_erro_${re.status}`;
+  } catch {
+    return 'email_erro_rede';
+  }
+}
+
+// Pedido feito com login (fica em resolve_pedidos): monta o mesmo aviso do formulário público.
+export function montarAvisoPedidoLogado(dados = {}, { prestador, servico, pagina = '' } = {}, agora = new Date()) {
+  const loc = dados.location || {};
+  const endereco = [loc.address, loc.number, loc.complement].filter(Boolean).join(', ');
+  const quando = [dados.date, dados.time].filter(Boolean).join(' às ');
+  const linhas = [
+    prestador ? `Prestador: ${prestador}` : '',
+    quando ? `Data: ${quando}` : '',
+    dados.message || '',
+  ].filter(Boolean).join('\n');
+  return montarPedido({
+    name: dados.client_name,
+    phone: dados.client_phone,
+    email: dados.client_email,
+    service_interest: servico,
+    location: endereco,
+    message: linhas,
+    source: 'pedido-logado',
+  }, agora, pagina);
+}
+
+export async function avisarPedidoLogado(dados, contexto = {}, { fetchFn = fetch, config = env } = {}) {
+  const pagina = contexto.pagina ?? (typeof window !== 'undefined' ? window.location.pathname : '');
+  const pedido = montarAvisoPedidoLogado(dados, { ...contexto, pagina });
+  return enviarAvisoEmail(pedido, { fetchFn, config });
 }

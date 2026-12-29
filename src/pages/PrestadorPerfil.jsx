@@ -25,6 +25,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import StarRating from "@/components/reviews/StarRating";
 import StartChatButton from "@/components/chat/StartChatButton";
 import { fetchPublicProviderById } from "@/lib/publicProviders";
+import { avisarPedidoLogado } from "@/lib/pedidoPublico";
 
 const ServiceLocationMap = lazy(() => import("@/components/map/ServiceLocationMap"));
 import WhatsAppCallButton from "@/components/whatsapp/WhatsAppCallButton";
@@ -86,8 +87,13 @@ export default function PrestadorPerfilPage() {
 
   const createRequestMutation = useMutation({
     mutationFn: (data) => api.entities.ServiceRequest.create(data),
-    onSuccess: () => {
+    onSuccess: (_r, data) => {
+      const servico = services?.find((s) => s.id === data.service_id);
+      avisarPedidoLogado(data, { prestador: provider?.full_name, servico: servico?.title }).catch(() => {});
       navigate('/SolicitacaoConfirmada');
+    },
+    onError: () => {
+      toast.error("Não conseguimos enviar seu pedido. Confira a conexão e tente de novo.");
     },
   });
 
@@ -140,6 +146,7 @@ export default function PrestadorPerfilPage() {
     createRequestMutation.mutate({
       ...requestData,
       client_id: user?.id,
+      client_email: user?.email,
       provider_id: providerId,
       date: requestData.date ? format(requestData.date, "yyyy-MM-dd") : null,
       time: requestData.time || null,

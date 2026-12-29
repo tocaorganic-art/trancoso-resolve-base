@@ -28,3 +28,20 @@ Precisa de Java 21 e firebase-tools 14 (o 15+ pede Java 25).
 npx firebase emulators:exec --only firestore --project demo-resolve "node regras-resolve.test.mjs"
 npx firebase emulators:exec --only auth,firestore --project demo-resolve "cd <repo> && npx vitest run src/api/client.emulador.test.js"
 ```
+
+## Leitura dos pedidos do formulário pelo admin (`leads_resolve`)
+
+A tela **Pedidos** do painel admin (`/AdminPedidos`) lê `leads_resolve`. A regra publicada hoje
+(vem do repositório do Trancoso Eventos) bloqueia toda leitura. Para o admin ler, trocar no console,
+dentro de `match /leads_resolve/{id}`, só a última linha:
+
+```
+// antes
+      allow read, update, delete: if false;
+// depois
+      allow read: if rsAdmin();
+      allow update, delete: if false;
+```
+
+`rsAdmin()` já existe no bloco do Resolve (mesmo nível), então funciona sem mais nada.
+O `allow create` fica igual: o formulário público continua gravando do mesmo jeito.

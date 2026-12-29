@@ -172,7 +172,7 @@ export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSucc
            <DialogDescription className="text-slate-600">
              {isBusinessDocument
                ? 'Envie uma foto nítida do CNPJ ou certificado MEI. Os dados serão comparados com o cadastro da empresa e do responsável.'
-               : 'Envie uma foto nítida da CNH, RG ou passaporte. Os dados serão comparados com o nome, CPF e data de nascimento do seu cadastro.'}
+               : 'Envie uma foto nítida da CNH, RG ou passaporte. Os dados serão comparados com o nome do seu cadastro.'}
            </DialogDescription>
          </DialogHeader>
 
@@ -181,7 +181,7 @@ export default function VerificarIdentidadeModal({ isOpen, onClose, user, onSucc
           <p className="mt-1 text-xs leading-relaxed text-amber-900">
             {isBusinessDocument
               ? 'O CNPJ ou certificado MEI deve estar completo, legível e corresponder aos dados cadastrados da empresa e do responsável.'
-              : 'O documento deve estar completo, nítido, sem reflexos ou sombras, e corresponder ao nome, CPF e data de nascimento cadastrados.'}
+              : 'O documento deve estar completo, nítido, sem reflexos ou sombras, e corresponder ao nome cadastrado.'}
             {' '}Se houver divergência ou a foto não permitir a leitura, a verificação poderá ser recusada e o perfil não receberá o selo.
           </p>
         </div>

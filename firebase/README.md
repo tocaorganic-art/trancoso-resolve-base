@@ -19,6 +19,16 @@ Tudo do Resolve fica em coleções com prefixo `resolve_`.
    no projeto `trancoso-resolve`. Se a chave do Firebase tiver restrição de domínio no Google Cloud,
    incluir `www.trancosoresolve.com.br`.
 
+## Fotos sem listagem (`resolve_arquivos`)
+
+No console (Firestore → Regras), dentro de `match /resolve_arquivos/{id}`, trocar só a linha
+`allow read: if true;` por estas duas e publicar:
+
+```
+      allow get: if true;
+      allow list: if rsAdmin();
+```
+
 ## Testes das regras (emulador)
 
 Precisa de Java 21 e firebase-tools 14 (o 15+ pede Java 25).

@@ -41,8 +41,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Skip chrome extensions and internal requests
-  if (event.request.url.startsWith('chrome-extension://')) {
+  // Só cuida dos arquivos do próprio site. Endereços de fora (imagens, fontes)
+  // passam direto pelo navegador: o fetch do service worker obedece ao
+  // connect-src da CSP e bloquearia essas imagens.
+  if (new URL(event.request.url).origin !== self.location.origin) {
     return;
   }
 

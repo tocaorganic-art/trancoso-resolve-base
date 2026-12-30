@@ -103,6 +103,8 @@ test('coleções de dono, fotos, assinatura e admin', async () => {
   await assertFails(addDoc(collection(ana, 'resolve_arquivos'), { created_by_id: 'ana', dados: 'AAAA', tipo: 'text/html' }));
   await assertFails(addDoc(collection(db(null), 'resolve_arquivos'), { dados: 'AAAA', tipo: 'image/webp' }));
   await assertSucceeds(getDoc(doc(db(null), `resolve_arquivos/${foto.id}`)));
+  await assertFails(getDocs(collection(db(null), 'resolve_arquivos')));
+  await assertFails(getDocs(collection(ana, 'resolve_arquivos')));
   await assertFails(updateDoc(doc(ana, `resolve_arquivos/${foto.id}`), { dados: 'BBBB' }));
 
   await assertSucceeds(getDocs(query(collection(ana, 'resolve_assinaturas'), where('user_email', '==', 'ana@x.com'))));

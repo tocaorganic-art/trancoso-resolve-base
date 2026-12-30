@@ -9,9 +9,7 @@ import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 export default function BackgroundCheckFlow({ prestadorId, onVerificationComplete }) {
   const [step, setStep] = useState('form'); // 'form', 'processing', 'result'
   const [formData, setFormData] = useState({
-    cpf: '',
     fullName: '',
-    dateOfBirth: '',
   });
   const [isProcessing, setIsProcessing] = useState(false);
   const [verificationResult, setVerificationResult] = useState(null);
@@ -22,13 +20,8 @@ export default function BackgroundCheckFlow({ prestadorId, onVerificationComplet
   };
 
   const validateForm = () => {
-    if (!formData.cpf || !formData.fullName || !formData.dateOfBirth) {
-      setFormError('Preencha todos os campos obrigatórios.');
-      return false;
-    }
-    // Validar CPF básico
-    if (formData.cpf.replace(/\D/g, '').length !== 11) {
-      setFormError('CPF inválido. Confira os 11 dígitos.');
+    if (!formData.fullName.trim()) {
+      setFormError('Informe seu nome completo.');
       return false;
     }
     setFormError('');
@@ -42,19 +35,6 @@ export default function BackgroundCheckFlow({ prestadorId, onVerificationComplet
     setStep('processing');
 
     try {
-      // CPF fica em ServiceProviderPrivate (LGPD); o backend consulta a partir dele
-      const cpfDigitos = formData.cpf.replace(/\D/g, '');
-      const privados = await api.entities.ServiceProviderPrivate.filter({ service_provider_id: prestadorId });
-      if (privados?.length) {
-        await api.entities.ServiceProviderPrivate.update(privados[0].id, { cpf: cpfDigitos });
-      } else {
-        await api.entities.ServiceProviderPrivate.create({
-          service_provider_id: prestadorId,
-          cpf: cpfDigitos,
-          data_nascimento: formData.dateOfBirth,
-        });
-      }
-
       const res = await api.functions.invoke('verificarAntecedentes', {
         service_provider_id: prestadorId,
       });
@@ -96,24 +76,10 @@ export default function BackgroundCheckFlow({ prestadorId, onVerificationComplet
 
   const resetFlow = () => {
     setFormData({
-      cpf: '',
       fullName: '',
-      dateOfBirth: '',
     });
     setVerificationResult(null);
     setStep('form');
-  };
-
-  const formatCPF = (value) => {
-    const cleaned = value.replace(/\D/g, '');
-    if (cleaned.length <= 11) {
-      return cleaned
-        .replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4')
-        .replace(/(\d{3})(\d{3})(\d{3})/, '$1.$2.$3')
-        .replace(/(\d{3})(\d{3})/, '$1.$2')
-        .replace(/(\d{3})/, '$1');
-    }
-    return value;
   };
 
   return (
@@ -141,33 +107,12 @@ export default function BackgroundCheckFlow({ prestadorId, onVerificationComplet
             </div>
 
             <div className="space-y-3">
-              <label className="text-sm font-semibold text-slate-900">CPF *</label>
-              <Input
-                type="text"
-                placeholder="000.000.000-00"
-                value={formData.cpf}
-                onChange={(e) => handleInputChange('cpf', formatCPF(e.target.value))}
-                className="h-11"
-              />
-            </div>
-
-            <div className="space-y-3">
               <label className="text-sm font-semibold text-slate-900">Nome Completo *</label>
               <Input
                 type="text"
                 placeholder="Digite seu nome completo"
                 value={formData.fullName}
                 onChange={(e) => handleInputChange('fullName', e.target.value.toUpperCase())}
-                className="h-11"
-              />
-            </div>
-
-            <div className="space-y-3">
-              <label className="text-sm font-semibold text-slate-900">Data de Nascimento *</label>
-              <Input
-                type="date"
-                value={formData.dateOfBirth}
-                onChange={(e) => handleInputChange('dateOfBirth', e.target.value)}
                 className="h-11"
               />
             </div>

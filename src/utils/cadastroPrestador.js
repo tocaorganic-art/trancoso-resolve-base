@@ -40,27 +40,17 @@ export function isValidBirthDate(value, today = new Date()) {
 
 /**
  * Retorna a primeira mensagem de erro do formulário do prestador, ou null
- * quando tudo está válido. A ordem segue a ordem visual dos campos.
+ * quando tudo está válido. CPF e data de nascimento não são pedidos aqui:
+ * a verificação de identidade os coleta depois.
  */
 export function validatePrestadorForm({
   tipoPessoa = 'pf',
-  cpf = '',
   nomeCompleto = '',
-  dataNascimento = '',
   cnpj = '',
   autorizouVerificacao = false,
 } = {}, today = new Date()) {
-  if (!isValidCpf(cpf)) {
-    return 'Informe um CPF válido.';
-  }
   if (String(nomeCompleto).trim().length < 5) {
     return 'Informe seu nome completo.';
-  }
-  if (!dataNascimento) {
-    return 'Informe sua data de nascimento. Ela é obrigatória para a confirmação de disponibilidade.';
-  }
-  if (!isValidBirthDate(dataNascimento, today)) {
-    return 'Informe uma data de nascimento válida.';
   }
   if ((tipoPessoa === 'mei' || tipoPessoa === 'pj') && onlyDigits(cnpj).length < 14) {
     return 'Informe um CNPJ válido.';

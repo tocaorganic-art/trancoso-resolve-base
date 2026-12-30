@@ -40,10 +40,9 @@ test('Formulário válido não retorna erro', () => {
   assert.equal(validatePrestadorForm(formValido, HOJE), null);
 });
 
-test('Formulário exige CPF, nome, nascimento, CNPJ (MEI/PJ) e autorização LGPD', () => {
-  assert.match(validatePrestadorForm({ ...formValido, cpf: '123' }, HOJE), /CPF/);
+test('Formulário exige nome, CNPJ (MEI/PJ) e autorização LGPD; CPF e nascimento não são pedidos', () => {
+  assert.equal(validatePrestadorForm({ ...formValido, cpf: '', dataNascimento: '' }, HOJE), null);
   assert.match(validatePrestadorForm({ ...formValido, nomeCompleto: 'Ana' }, HOJE), /nome completo/);
-  assert.match(validatePrestadorForm({ ...formValido, dataNascimento: '' }, HOJE), /data de nascimento/);
   assert.match(validatePrestadorForm({ ...formValido, tipoPessoa: 'mei', cnpj: '12' }, HOJE), /CNPJ/);
   assert.match(validatePrestadorForm({ ...formValido, autorizouVerificacao: false }, HOJE), /Autorize/);
 });

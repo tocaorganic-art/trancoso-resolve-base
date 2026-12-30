@@ -4,7 +4,7 @@ export default function PiscineiroCaraiva() {
   return (
     <ServicoLocalPage
       title="Piscineiro em Caraíva | Trancoso Resolve"
-      metaDescription="Encontre piscineiro da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre piscineiro da nossa rede em Caraíva, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="piscineiro Caraíva, piscineiro Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, piscina Caraíva"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-caraiva"
       schemaData={{

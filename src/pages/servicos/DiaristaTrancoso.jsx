@@ -4,7 +4,7 @@ export default function DiaristaTrancoso() {
   return (
     <ServicoLocalPage
       title="Diarista em Trancoso | Limpeza Premium para Villas, Pousadas e Residências de Alto Padrão"
-      metaDescription="Contrate diarista da nossa rede em Trancoso para limpeza residencial, villas, pousadas e casas de temporada. Profissionais treinados. Peça orçamento."
+      metaDescription="Contrate diarista da nossa rede em Trancoso para limpeza residencial, villas, pousadas e casas de temporada. Peça orçamento."
       keywords="diarista Trancoso, diarista Trancoso Bahia, profissional Trancoso BA, serviços Trancoso, limpeza Trancoso"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-trancoso"
       schemaData={{
@@ -17,7 +17,7 @@ export default function DiaristaTrancoso() {
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
       h1="Diarista em Trancoso: Limpeza Especializada para Residências de Alto Padrão"
-      intro="Sua villa ou residência em Trancoso merece atenção aos detalhes que só uma profissional treinada para ambientes de alto padrão pode oferecer. Na Trancoso Resolve, cada diarista passa por confirmação de disponibilidade e é avaliada por clientes, para que você contrate com total tranquilidade."
+      intro="Sua villa ou residência em Trancoso merece atenção aos detalhes que um ambiente de alto padrão pede. Na Trancoso Resolve, a disponibilidade é confirmada por data antes da proposta."
       servicesTitle="Serviços de diarista premium em Trancoso"
       services={[
         'Limpeza residencial completa para villas, casas e apartamentos de alto padrão',

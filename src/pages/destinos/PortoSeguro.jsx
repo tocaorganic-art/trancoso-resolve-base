@@ -80,7 +80,7 @@ export default function DestinoPortoSeguro() {
               <div className="flex flex-wrap gap-3">
                 {[
                   { icon: Star, label: 'Profissionais da nossa rede' },
-                  { icon: Heart, label: 'Avaliados pela comunidade' },
+                  { icon: Heart, label: 'Profissionais locais' },
                   { icon: Anchor, label: 'Especialistas locais' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2 bg-orange-50 rounded-full px-3 py-1.5 text-sm text-orange-800 font-medium">

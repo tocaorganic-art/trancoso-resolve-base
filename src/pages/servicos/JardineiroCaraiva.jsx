@@ -4,7 +4,7 @@ export default function JardineiroCaraiva() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Caraíva | Trancoso Resolve"
-      metaDescription="Encontre jardineiro da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre jardineiro da nossa rede em Caraíva, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="jardineiro Caraíva, jardineiro Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, paisagismo Caraíva"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/jardineiro-caraiva"
       schemaData={{

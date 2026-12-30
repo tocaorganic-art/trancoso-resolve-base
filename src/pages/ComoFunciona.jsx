@@ -169,7 +169,7 @@ export default function ComoFuncionaPage() {
     document.title = 'Como Funciona o Trancoso Resolve | Contrate Profissionais em Trancoso, BA';
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = 'Entenda como contratar profissionais em Trancoso em 3 passos simples. Busque, agende e resolve, com profissionais da nossa rede e avaliados pela comunidade.';
+    meta.content = 'Entenda como contratar profissionais em Trancoso em 3 passos simples. Busque, agende e resolve, com profissionais da nossa rede.';
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -209,7 +209,7 @@ export default function ComoFuncionaPage() {
 
   const trustBadges = [
     { icon: <BadgeCheck className="w-6 h-6 text-orange-500" />, label: 'Nossa rede', sub: 'Disponibilidade por data' },
-    { icon: <Star className="w-6 h-6 text-orange-500" />, label: 'Avaliados', sub: 'Feedbacks reais de clientes' },
+    { icon: <Star className="w-6 h-6 text-orange-500" />, label: 'Avaliação', sub: 'Você avalia depois do serviço' },
     { icon: <MapPin className="w-6 h-6 text-orange-500" />, label: 'Locais', sub: 'Profissionais de Trancoso' },
     { icon: <MessageCircle className="w-6 h-6 text-orange-500" />, label: 'Ágeis', sub: 'Contato direto via WhatsApp' },
   ];

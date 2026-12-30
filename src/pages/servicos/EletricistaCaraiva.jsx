@@ -4,7 +4,7 @@ export default function EletricistaCaraiva() {
   return (
     <ServicoLocalPage
       title="Eletricista em Caraíva | Trancoso Resolve"
-      metaDescription="Encontre eletricista da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre eletricista da nossa rede em Caraíva, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="eletricista Caraíva, eletricista Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, elétrica Caraíva"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/eletricista-caraiva"
       schemaData={{

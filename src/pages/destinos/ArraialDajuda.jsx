@@ -79,12 +79,12 @@ export default function DestinoArraialDajuda() {
                 Arraial d'Ajuda é o refúgio perfeito para quem busca tranquilidade, natureza intocada e beleza rústica. Conhecido pela Igreja de São João Batista colorida, praias virgens e uma atmosfera de aconchego, o destino atrai viajantes em busca de autenticidade.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                A Trancoso Resolve conecta proprietários de residências, gestores de pousadas e moradores a profissionais da nossa rede e avaliados, da limpeza ao reparo, da reforma à jardinagem.
+                A Trancoso Resolve conecta proprietários de residências, gestores de pousadas e moradores a profissionais da nossa rede, da limpeza ao reparo, da reforma à jardinagem.
               </p>
               <div className="flex flex-wrap gap-3">
                 {[
                   { icon: Star, label: 'Profissionais da nossa rede' },
-                  { icon: Heart, label: 'Avaliados pela comunidade' },
+                  { icon: Heart, label: 'Profissionais locais' },
                   { icon: MapPin, label: 'Locais e conhecidos' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2 bg-orange-50 rounded-full px-3 py-1.5 text-sm text-orange-800 font-medium">

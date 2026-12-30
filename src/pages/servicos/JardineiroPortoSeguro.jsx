@@ -4,7 +4,7 @@ export default function JardineiroPortoSeguro() {
   return (
     <ServicoLocalPage
       title="Jardineiro em Porto Seguro | Trancoso Resolve"
-      metaDescription="Encontre jardineiro da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre jardineiro da nossa rede em Porto Seguro, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="jardineiro Porto Seguro, jardineiro Porto Seguro BA, profissional Porto Seguro Bahia, paisagismo Porto Seguro"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/jardineiro-porto-seguro"
       schemaData={{

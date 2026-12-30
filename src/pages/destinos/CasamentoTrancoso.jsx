@@ -36,7 +36,7 @@ export default function CasamentoTrancoso() {
         },
       ]}
       h1="Planeje seu Casamento em Trancoso com Profissionais da nossa rede"
-      intro="Casar em Trancoso é realizar um sonho, o Quadrado histórico, as praias de água cristalina e as pousadas boutique criam o cenário perfeito. A Trancoso Resolve conecta você a todos os fornecedores de que você precisa: chef, DJ, segurança, garçom e mais, todos da nossa rede e avaliados por outros casais."
+      intro="Casar em Trancoso é realizar um sonho, o Quadrado histórico, as praias de água cristalina e as pousadas boutique criam o cenário perfeito. A Trancoso Resolve conecta você a todos os fornecedores de que você precisa: chef, DJ, segurança, garçom e mais, todos da nossa rede."
       servicesTitle="Fornecedores para casamento disponíveis em Trancoso"
       services={[
         'Chef e cozinheiro para jantar de recepção e cardápio personalizado',

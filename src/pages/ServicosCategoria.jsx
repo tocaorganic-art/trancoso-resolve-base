@@ -214,7 +214,7 @@ export default function ServicosCategoriaPage() {
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
     meta.content = cat
-      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento.`
+      ? `Encontre profissionais de ${cat} da nossa rede em Trancoso, Bahia. Solicite orçamento.`
       : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais da nossa rede para limpeza, elétrica, encanamento, jardinagem e muito mais.';
 
     let canonical = document.querySelector('link[rel="canonical"]');
@@ -234,7 +234,7 @@ export default function ServicosCategoriaPage() {
     let ogDesc = document.querySelector('meta[property="og:description"]');
     if (!ogDesc) { ogDesc = document.createElement('meta'); ogDesc.setAttribute('property', 'og:description'); document.head.appendChild(ogDesc); }
     ogDesc.content = cat
-      ? `Encontre profissionais de ${cat} em Trancoso, Bahia. da nossa rede, avaliados pela comunidade. Solicite orçamento.`
+      ? `Encontre profissionais de ${cat} da nossa rede em Trancoso, Bahia. Solicite orçamento.`
       : 'Navegue por todos os serviços disponíveis em Trancoso, BA. Profissionais da nossa rede para limpeza, elétrica, encanamento, jardinagem e muito mais.';
 
     const pageUrl = `${window.location.origin}/ServicosCategoria${cat ? `?cat=${encodeURIComponent(cat)}` : ''}`;

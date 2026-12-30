@@ -49,7 +49,7 @@ export default function ServicoLocalPage({
       const cut = text.slice(0, 157);
       return `${cut.slice(0, cut.lastIndexOf(' '))}...`;
     };
-    let seoDesc = metaDescription || `Encontre ${serviceLabel || category} da nossa rede em ${locationLabel}. Profissionais avaliados, atendimento rápido e seguro.`;
+    let seoDesc = metaDescription || `Encontre ${serviceLabel || category} da nossa rede em ${locationLabel}. Peça o profissional para sua casa, villa ou pousada.`;
     if (seoDesc.length < 120) seoDesc = `${seoDesc} Peça orçamento pela Trancoso Resolve.`;
     seoDesc = clampDesc(seoDesc);
     const label = serviceLabel || category || 'profissional';
@@ -111,11 +111,11 @@ export default function ServicoLocalPage({
       },
       {
         question: `Como contratar ${label} da nossa rede em ${locationLabel}?`,
-        answer: `Acesse a Trancoso Resolve, descreva sua necessidade e nossa plataforma conecta você a profissionais qualificados com disponibilidade confirmada e avaliações de clientes.`,
+        answer: `Acesse a Trancoso Resolve, descreva sua necessidade e nossa plataforma conecta você a profissionais da nossa rede, com disponibilidade confirmada por data.`,
       },
       {
         question: `É seguro contratar via Trancoso Resolve?`,
-        answer: `Sim. Todos os profissionais passam por confirmação de disponibilidade, têm perfil avaliado e histórico visível. Atendimento rápido e sem compromisso.`,
+        answer: `A disponibilidade do profissional é confirmada por data antes da proposta. Confira o perfil antes de contratar e peça o orçamento sem compromisso.`,
       },
     ];
     const faqSchema = {

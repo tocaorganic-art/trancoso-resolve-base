@@ -4,7 +4,7 @@ export default function CozinheiroCaraiva() {
   return (
     <ServicoLocalPage
       title="Cozinheiro em Caraíva | Trancoso Resolve"
-      metaDescription="Encontre cozinheiro da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre cozinheiro da nossa rede em Caraíva, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="cozinheiro Caraíva, cozinheiro Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, chef Caraíva"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/cozinheiro-caraiva"
       schemaData={{

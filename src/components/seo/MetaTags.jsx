@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 export default function MetaTags({
   title = "Trancoso Resolve | Encontre os Melhores Serviços",
   description = "A forma mais fácil de encontrar e contratar serviços de confiança em Trancoso, Bahia.",
-  image = "https://media.base44.com/images/public/68eb21726a9614db4a82ba99/322d721b1_tocaapresenta.jpg",
+  image = "https://www.trancosoresolve.com.br/brand/tr-og-link-1200x630.png",
   url = typeof window !== 'undefined' ? window.location.href : '',
   type = "website"
 }) {

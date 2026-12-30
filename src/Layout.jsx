@@ -96,8 +96,8 @@ export default function Layout({ children, currentPageName }) {
     };
 
     const pageDescriptions = {
-      '/': 'Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.',
-      '/Home': 'Encontre diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Profissionais da nossa rede, avaliados e prontos para atender sua villa ou pousada na Costa do Descobrimento.',
+      '/': 'Diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Peça o profissional para sua casa, villa ou pousada.',
+      '/Home': 'Diaristas, eletricistas, piscineiros, cozinheiros e mais em Trancoso, Porto Seguro e Caraíva. Peça o profissional para sua casa, villa ou pousada.',
       '/ServicosCategoria': 'Navegue por categorias e encontre o profissional que resolve seu problema em Trancoso.',
       '/PrestadorPerfil': 'Veja o perfil detalhado e avaliações dos profissionais da nossa rede em Trancoso.',
       '/ServicoDetalhes': 'Conheça os detalhes de cada serviço e contrate com confiança em Trancoso.',
@@ -186,7 +186,7 @@ export default function Layout({ children, currentPageName }) {
     setTwitterMeta('twitter:description', currentDescription);
 
     // og:image por página (fallback = imagem padrão do site)
-    const BASE_OG_IMAGE = 'https://media.base44.com/images/public/68eb21726a9614db4a82ba99/322d721b1_tocaapresenta.jpg';
+    const BASE_OG_IMAGE = 'https://www.trancosoresolve.com.br/brand/tr-og-link-1200x630.png';
     const ogImages = {
       '/PrestadorFundador': BASE_OG_IMAGE, // pode ser substituído por imagem da campanha futuramente
     };

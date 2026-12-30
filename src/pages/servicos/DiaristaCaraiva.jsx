@@ -4,7 +4,7 @@ export default function DiaristaCaraiva() {
   return (
     <ServicoLocalPage
       title="Diarista em Caraíva | Limpeza da nossa rede | Trancoso Resolve"
-      metaDescription="Encontre diarista da nossa rede em Caraíva, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre diarista da nossa rede em Caraíva, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="diarista Caraíva, diarista Caraíva Bahia, profissional Caraíva BA, serviços Caraíva, limpeza Caraíva"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-caraiva"
       schemaData={{

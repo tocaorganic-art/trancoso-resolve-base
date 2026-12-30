@@ -28,10 +28,10 @@
   ],
   "screenshots": [
     {
-      "src": "https://media.base44.com/images/public/68eb21726a9614db4a82ba99/322d721b1_tocaapresenta.jpg",
-      "sizes": "540x720",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
+      "src": "/brand/tr-og-link-1200x630.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
       "label": "Trancoso Resolve | Busque serviços"
     }
   ],

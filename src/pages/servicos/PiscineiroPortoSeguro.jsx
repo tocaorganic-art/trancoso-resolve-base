@@ -4,7 +4,7 @@ export default function PiscineiroPortoSeguro() {
   return (
     <ServicoLocalPage
       title="Piscineiro em Porto Seguro | Trancoso Resolve"
-      metaDescription="Encontre piscineiro da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre piscineiro da nossa rede em Porto Seguro, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="piscineiro Porto Seguro, piscineiro Porto Seguro BA, profissional Porto Seguro Bahia, piscina Porto Seguro"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/piscineiro-porto-seguro"
       schemaData={{

@@ -71,7 +71,7 @@ const servicoConfig = {
   "limpeza-trancoso": {
     title: "Diaristas e Faxineiras em Trancoso, BA",
     h1: "Diaristas e Limpeza Doméstica em Trancoso",
-    description: "Contrate diaristas e faxineiras da nossa rede em Trancoso, Bahia. Serviço de limpeza residencial e de pousadas com profissionais avaliados pela comunidade.",
+    description: "Contrate diaristas e faxineiras da nossa rede em Trancoso, Bahia. Serviço de limpeza residencial e de pousadas com disponibilidade confirmada por data.",
     occupation: "Limpeza",
     keywords: "diarista Trancoso, faxineira Trancoso, limpeza doméstica Trancoso, serviço limpeza Trancoso BA, diarista Arraial d'Ajuda, faxineira Porto Seguro, limpeza doméstica Caraíva",
     ogImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/e267f2bad_servico_landing.webp",
@@ -180,7 +180,7 @@ const servicoConfig = {
   "garcom-trancoso": {
     title: "Garçom para Eventos em Trancoso, BA",
     h1: "Garçom e Serviço de Eventos em Trancoso, Bahia",
-    description: "Garçons profissionais em Trancoso para eventos, jantares e celebrações. Equipe treinada e uniformizada para elevar o padrão do seu evento na Bahia.",
+    description: "Garçons profissionais em Trancoso para eventos, jantares e celebrações. Peça orçamento para o seu evento na Bahia.",
     occupation: "Garçom",
     keywords: "garçom Trancoso, garçom eventos Trancoso, serviço evento Trancoso BA, garçom Arraial d'Ajuda, garçom Porto Seguro, garçom Caraíva",
     ogImage: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
@@ -411,7 +411,7 @@ export default function ServicoLandingPage() {
         <div className="container mx-auto max-w-6xl px-4 py-6 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           {[
             { icon: <Shield className="w-6 h-6 text-[#3E8E5A] mx-auto mb-1" />, label: "da nossa rede", sub: "disponibilidade consultados" },
-            { icon: <Star className="w-6 h-6 text-amber-400 mx-auto mb-1" />, label: "Avaliados", sub: "Feedbacks reais de clientes" },
+            { icon: <Star className="w-6 h-6 text-amber-400 mx-auto mb-1" />, label: "Avaliação", sub: "Você avalia depois do serviço" },
             { icon: <Clock className="w-6 h-6 text-orange-600 mx-auto mb-1" />, label: "Ágeis", sub: "Resposta rápida via WhatsApp" },
             { icon: <MapPin className="w-6 h-6 text-red-500 mx-auto mb-1" />, label: "Locais", sub: "Profissionais de Trancoso" },
           ].map((item, i) => (

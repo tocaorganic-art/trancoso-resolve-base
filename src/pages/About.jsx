@@ -116,7 +116,7 @@ const pillars = [
 ];
 
 const audience = [
-  { icon: <MapPin className="w-7 h-7 text-white" />, title: "Moradores & Proprietários", desc: "Mantenha sua casa, pousada ou villa com os melhores profissionais locais, avaliados e com disponibilidade confirmada por data quando você precisa." },
+  { icon: <MapPin className="w-7 h-7 text-white" />, title: "Moradores & Proprietários", desc: "Mantenha sua casa, pousada ou villa com profissionais locais, com disponibilidade confirmada por data quando você precisa." },
   { icon: <Sparkles className="w-7 h-7 text-white" />, title: "Turistas & Visitantes", desc: "Chegou a Trancoso e precisa de um eletricista, diarista ou cozinheiro? Contrate com segurança em minutos, sem precisar de indicação." },
   { icon: <Heart className="w-7 h-7 text-white" />, title: "Prestadores de Serviço", desc: "Acesse uma audiência VIP, receba mais pedidos, organize seu negócio com IA e construa uma reputação digital sólida em Trancoso." },
 ];

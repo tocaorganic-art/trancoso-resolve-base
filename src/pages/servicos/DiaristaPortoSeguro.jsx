@@ -4,7 +4,7 @@ export default function DiaristaPortoSeguro() {
   return (
     <ServicoLocalPage
       title="Diarista em Porto Seguro | Trancoso Resolve"
-      metaDescription="Encontre diarista da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre diarista da nossa rede em Porto Seguro, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="diarista Porto Seguro, diarista Porto Seguro BA, profissional Porto Seguro Bahia, limpeza Porto Seguro"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/diarista-porto-seguro"
       schemaData={{

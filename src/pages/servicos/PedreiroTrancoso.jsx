@@ -17,7 +17,7 @@ export default function PedreiroTrancoso() {
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
       h1="Pedreiro em Trancoso: Obras e Reformas para Residências de Alto Padrão"
-      intro="Trancoso concentra um dos mercados imobiliários mais valorizados da Bahia. Obras, reformas e ampliações acontecem o ano inteiro, e encontrar um pedreiro que conheça as particularidades da região, os materiais locais e os padrões exigidos por villas e residências de luxo faz toda a diferença no resultado e no prazo. Na Trancoso Resolve, todos os pedreiros são da nossa rede e avaliados por clientes."
+      intro="Trancoso concentra um dos mercados imobiliários mais valorizados da Bahia. Obras, reformas e ampliações acontecem o ano inteiro, e encontrar um pedreiro que conheça as particularidades da região, os materiais locais e os padrões exigidos por villas e residências de luxo faz toda a diferença no resultado e no prazo. Na Trancoso Resolve, os pedreiros são da nossa rede e a disponibilidade é confirmada por data."
       servicesTitle="Serviços de pedreiro em Trancoso"
       services={[
         'Obras de reforma e ampliação em villas e residências de alto padrão',

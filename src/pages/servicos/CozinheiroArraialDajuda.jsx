@@ -45,7 +45,7 @@ export default function CozinheiroArraialDajuda() {
         'Aulas de culinária baiana para grupos de hóspedes',
       ]}
       howTitle="Por que contratar cozinheiro pela Trancoso Resolve em Arraial d'Ajuda?"
-      howText="Em Arraial d'Ajuda, os melhores ingredientes locais, pescado fresco do dia, frutos do mar, ervas e especiarias, estão na feira e nas peixarias da região. Os cozinheiros da plataforma sabem onde comprar e como preparar esses ingredientes com maestria. Todos são da nossa rede e têm avaliações de clientes anteriores."
+      howText="Em Arraial d'Ajuda, os melhores ingredientes locais, pescado fresco do dia, frutos do mar, ervas e especiarias, estão na feira e nas peixarias da região. Os cozinheiros da plataforma sabem onde comprar e como preparar esses ingredientes com maestria. Todos são da nossa rede."
       cta="Descreva seu evento ou o tipo de refeição desejada em Arraial d'Ajuda e receba contato de chefs da nossa rede."
       ctaButton="Contratar cozinheiro em Arraial d'Ajuda"
       category="Cozinheiro"

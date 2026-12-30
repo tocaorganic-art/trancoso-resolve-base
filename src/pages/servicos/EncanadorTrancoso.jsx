@@ -30,7 +30,7 @@ export default function EncanadorTrancoso() {
         'Reparo de infiltrações e impermeabilização de lajes e paredes',
       ]}
       howTitle="Por que contratar um encanador pela Trancoso Resolve?"
-      howText="Encontrar um encanador confiável em Trancoso para uma emergência, especialmente em imóvel de temporada, quando o proprietário está longe, é um problema recorrente. Todos os encanadores da plataforma são da nossa rede, têm avaliações de clientes anteriores publicadas e podem ser acionados diretamente pelo WhatsApp, com prazo de resposta rápido mesmo na temporada de alta."
+      howText="Encontrar um encanador confiável em Trancoso para uma emergência, especialmente em imóvel de temporada, quando o proprietário está longe, é um problema recorrente. Todos os encanadores da plataforma são da nossa rede, e a disponibilidade é confirmada por data antes da proposta."
       cta="Descreva o problema hidráulico e receba contato de encanadores da nossa rede com experiência em imóveis de alto padrão em Trancoso."
       ctaButton="Contratar encanador em Trancoso"
       category="Encanador"

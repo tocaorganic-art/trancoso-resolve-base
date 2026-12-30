@@ -49,7 +49,7 @@ export default function CasamentoTrancoso() {
         'Eletricista e técnico de som para montagem de equipamentos',
       ]}
       howTitle="Como funciona a Trancoso Resolve para casamentos?"
-      howText="Você descreve seu casamento, data, número de convidados, espaço e serviços que precisa, e a Trancoso Resolve conecta você a fornecedores locais da nossa rede. Cada profissional tem avaliações de clientes anteriores e passou por confirmação de disponibilidade. Você negocia diretamente, sem intermediários. Simples assim, a gente resolve."
+      howText="Você descreve seu casamento, data, número de convidados, espaço e serviços que precisa, e a Trancoso Resolve conecta você a fornecedores locais da nossa rede. A disponibilidade de cada profissional é confirmada por data. Você negocia diretamente, sem intermediários. Simples assim, a gente resolve."
       cta="Descreva seu casamento e receba contato de fornecedores da nossa rede em Trancoso: chef, DJ, segurança, garçom e mais."
       ctaButton="Encontrar fornecedores para casamento"
       category="Eventos"
@@ -58,7 +58,7 @@ export default function CasamentoTrancoso() {
       locationLabel="Trancoso, Bahia"
       seoText={[
         'Trancoso é um dos destinos mais procurados para casamentos no Brasil. O Quadrado histórico, as praias de Nativos e Itapororoca, e as pousadas boutique da região criam um cenário único para cerimônias intimistas e festas sofisticadas. A demanda crescente trouxe uma rede de fornecedores locais especializados em eventos de alto padrão.',
-        'Organizar um casamento em Trancoso de fora da Bahia pode ser desafiador: encontrar fornecedores confiáveis, coordenar logística e garantir qualidade sem conhecer pessoalmente os profissionais. A Trancoso Resolve resolve isso conectando noivos a fornecedores da nossa rede, com histórico público de avaliações e atendimento via WhatsApp.',
+        'Organizar um casamento em Trancoso de fora da Bahia pode ser desafiador: encontrar fornecedores confiáveis, coordenar logística e garantir qualidade sem conhecer pessoalmente os profissionais. A Trancoso Resolve resolve isso conectando noivos a fornecedores da nossa rede, com disponibilidade confirmada por data.',
         'Além do DJ e do chef, um casamento em Trancoso precisa de uma equipe completa: garçons, segurança para controle de acesso, motoristas para transfer de convidados e profissionais de manutenção para preparação do espaço. A plataforma cobre todos esses perfis com profissionais que já atuaram em casamentos na região.',
       ]}
     />

@@ -45,7 +45,7 @@ export default function PedreiroArraialDajuda() {
         'Construção de áreas gourmet, churrasqueiras e áreas de lazer',
       ]}
       howTitle="Por que contratar pedreiro pela Trancoso Resolve em Arraial d'Ajuda?"
-      howText="Reformar em Arraial d'Ajuda à distância é um desafio: acompanhar o andamento da obra sem estar presente exige total confiança no profissional. Todos os pedreiros da plataforma são da nossa rede, têm avaliações públicas e se comunicam ativamente pelo WhatsApp, para que você acompanhe cada etapa da reforma sem precisar viajar."
+      howText="Reformar em Arraial d'Ajuda à distância é um desafio: acompanhar o andamento da obra sem estar presente exige total confiança no profissional. Todos os pedreiros da plataforma são da nossa rede. Combine com o profissional como vai acompanhar cada etapa da reforma à distância."
       cta="Descreva o projeto ou reforma em Arraial d'Ajuda e receba contato de pedreiros da nossa rede com experiência na região."
       ctaButton="Contratar pedreiro em Arraial d'Ajuda"
       category="Pedreiro"

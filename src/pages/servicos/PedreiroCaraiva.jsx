@@ -28,7 +28,7 @@ export default function PedreiroCaraiva() {
         'Construção de banheiros, lavabos e áreas molhadas completas',
       ]}
       howTitle="Por que contratar pedreiro em Caraíva pela Trancoso Resolve?"
-      howText="A arquitetura de Caraíva mistura construção vernacular com requinte contemporâneo, usando bambu, madeira de reflorestamento, barro e pedras locais. Pedreiros com experiência nesse estilo entendem as técnicas específicas e os cuidados com materiais naturais em clima tropical úmido. Todos são da nossa rede e têm avaliações de clientes na plataforma."
+      howText="A arquitetura de Caraíva mistura construção vernacular com requinte contemporâneo, usando bambu, madeira de reflorestamento, barro e pedras locais. Pedreiros com experiência nesse estilo entendem as técnicas específicas e os cuidados com materiais naturais em clima tropical úmido. Todos são da nossa rede."
       cta="Descreva sua obra em Caraíva e receba contato de pedreiros da nossa rede com experiência na região."
       ctaButton="Contratar pedreiro em Caraíva"
       category="Pedreiro"

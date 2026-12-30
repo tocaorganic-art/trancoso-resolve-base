@@ -55,7 +55,7 @@ export default function ServicoDetalhesPage() {
     // Meta description
     let meta = document.querySelector('meta[name="description"]');
     if (!meta) { meta = document.createElement('meta'); meta.name = 'description'; document.head.appendChild(meta); }
-    meta.content = `${service.title} com ${provider?.full_name || 'profissional da nossa rede'}. R$ ${service.price.toFixed(2)} por ${service.price_unit}. Avaliações de clientes, agendamento seguro em Trancoso.`;
+    meta.content = `${service.title} com ${provider?.full_name || 'profissional da nossa rede'}. R$ ${service.price.toFixed(2)} por ${service.price_unit}. Peça orçamento em Trancoso.`;
 
     // Canonical
     let canonical = document.querySelector('link[rel="canonical"]');

@@ -30,7 +30,7 @@ export default function JardineiroTrancoso() {
         'Irrigação e sistema de aspersão para grandes jardins',
       ]}
       howTitle="Por que contratar um jardineiro pela Trancoso Resolve?"
-      howText="O micro-clima de Trancoso, com alta pluviosidade no verão, sol intenso no inverno e proximidade com o mar, exige conhecimento específico sobre quais espécies prosperam e como manejar cada uma delas. Os jardineiros da plataforma são da nossa rede, têm histórico de trabalhos em propriedades da região e avaliações publicadas por proprietários de villas e pousadas reais."
+      howText="O micro-clima de Trancoso, com alta pluviosidade no verão, sol intenso no inverno e proximidade com o mar, exige conhecimento específico sobre quais espécies prosperam e como manejar cada uma delas. Os jardineiros da plataforma são da nossa rede, e a disponibilidade é confirmada por data antes da proposta."
       cta="Descreva seu jardim e receba contato de jardineiros da nossa rede com experiência em propriedades de alto padrão em Trancoso."
       ctaButton="Contratar jardineiro em Trancoso"
       category="Jardinagem"

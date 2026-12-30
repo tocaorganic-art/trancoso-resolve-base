@@ -30,7 +30,7 @@ export default function PintorTrancoso() {
         'Consultoria de cores e paletas para o estilo arquitetônico de Trancoso',
       ]}
       howTitle="Por que contratar um pintor pela Trancoso Resolve?"
-      howText="O clima de Trancoso, com alta umidade, maresia e chuvas tropicais, exige pintores que conheçam os produtos certos para cada superfície e a frequência ideal de manutenção. Todos os pintores da plataforma são da nossa rede, têm fotos de trabalhos anteriores e avaliações publicadas por clientes, para que você contrate com total segurança."
+      howText="O clima de Trancoso, com alta umidade, maresia e chuvas tropicais, exige pintores que conheçam os produtos certos para cada superfície e a frequência ideal de manutenção. Todos os pintores da plataforma são da nossa rede. Peça fotos de trabalhos anteriores antes de fechar."
       cta="Descreva o ambiente que precisa ser pintado e receba orçamentos de pintores da nossa rede com experiência em residências de alto padrão em Trancoso."
       ctaButton="Contratar pintor em Trancoso"
       category="Pintor"

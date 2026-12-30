@@ -28,7 +28,7 @@ export default function JardineiroCaraiva() {
         'Manejo de hortas orgânicas com ervas e temperos locais',
       ]}
       howTitle="Jardineiros que conhecem a vegetação de Caraíva"
-      howText="O solo arenoso de Caraíva e a proximidade com o rio exigem conhecimento específico sobre drenagem, irrigação e escolha das espécies certas. Jardineiros com experiência local evitam os erros comuns, como plantar espécies que não sobrevivem à brisa marinha ou que crescem em demasia e precisam de manejo intensivo. Todos são da nossa rede e têm avaliações públicas de clientes."
+      howText="O solo arenoso de Caraíva e a proximidade com o rio exigem conhecimento específico sobre drenagem, irrigação e escolha das espécies certas. Jardineiros com experiência local evitam os erros comuns, como plantar espécies que não sobrevivem à brisa marinha ou que crescem em demasia e precisam de manejo intensivo. Todos são da nossa rede."
       cta="Descreva seu jardim em Caraíva e receba contato de jardineiros da nossa rede com experiência na região."
       ctaButton="Contratar jardineiro em Caraíva"
       category="Jardinagem"

@@ -29,7 +29,7 @@ export default function EletricistaTrancoso() {
         'Instalação de sistemas fotovoltaicos e gestão de energia solar',
       ]}
       howTitle="Eletricistas que conhecem as especificidades de Trancoso"
-      howText="Trancoso tem características únicas: oscilações de tensão, instalações em madeira de demolição, propriedades sem planta elétrica atualizada e demanda alta nas temporadas. Os eletricistas da plataforma conhecem essas realidades e chegam preparados para resolver, não para improvisar. Todos são da nossa rede, têm histórico de avaliações públicas e atendem com responsabilidade técnica."
+      howText="Trancoso tem características únicas: oscilações de tensão, instalações em madeira de demolição, propriedades sem planta elétrica atualizada e demanda alta nas temporadas. Os eletricistas da plataforma conhecem essas realidades e chegam preparados para resolver, não para improvisar. Todos são da nossa rede, e a disponibilidade é confirmada por data antes da proposta."
       cta="Descreva o problema ou projeto elétrico na sua propriedade em Trancoso e receba retorno de eletricistas da nossa rede rapidamente."
       ctaButton="Contratar eletricista em Trancoso"
       category="Eletricista"

@@ -85,7 +85,7 @@ const servicoConfig = {
   "eletricista-trancoso": {
     title: "Eletricista em Trancoso, BA | Profissionais da nossa rede",
     h1: "Eletricista em Trancoso, Bahia",
-    description: "Eletricistas qualificados em Trancoso para instalações, manutenção e emergências. Profissionais da nossa rede com avaliações de clientes.",
+    description: "Eletricistas qualificados em Trancoso para instalações, manutenção e emergências. Profissionais da nossa rede.",
     occupation: "Eletricista",
     keywords: "eletricista Trancoso, serviço elétrico Trancoso, instalação elétrica Trancoso BA, eletricista Arraial d'Ajuda, eletricista Porto Seguro, eletricista Caraíva",
     ogImage: "https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/4a27966ba_sl_loNdoqfPbYrpiZUY.webp",
@@ -167,7 +167,7 @@ const servicoConfig = {
   "baba-trancoso": {
     title: "Babá e Cuidadora em Trancoso, BA",
     h1: "Babá e Cuidadora de Crianças em Trancoso, Bahia",
-    description: "Babás da nossa rede em Trancoso para cuidados de crianças durante viagens, hospedagem ou eventos. Profissionais com referências e experiência comprovada.",
+    description: "Babás da nossa rede em Trancoso para cuidados de crianças durante viagens, hospedagem ou eventos. Profissionais da nossa rede.",
     occupation: "Babá",
     keywords: "babá Trancoso, cuidadora criança Trancoso, babysitter Trancoso BA, babá Arraial d'Ajuda, cuidadora Porto Seguro, babysitter Caraíva",
     ogImage: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=80",

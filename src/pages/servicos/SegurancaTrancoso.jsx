@@ -17,7 +17,7 @@ export default function SegurancaTrancoso() {
         "geo": { "@type": "GeoCoordinates", "latitude": -16.5897, "longitude": -39.0828 }
       }}
       h1="Segurança Particular em Trancoso: Vigilância para Villas e Eventos Privados"
-      intro="A segurança de uma villa ou propriedade em Trancoso, especialmente durante eventos privados ou períodos de temporada com alto fluxo de pessoas, exige profissionais que conheçam a região e tenham experiência comprovada. Na Trancoso Resolve você contrata profissionais de segurança da nossa rede para proteger sua propriedade e seus convidados."
+      intro="A segurança de uma villa ou propriedade em Trancoso, especialmente durante eventos privados ou períodos de temporada com alto fluxo de pessoas, exige profissionais que conheçam a região. Na Trancoso Resolve você contrata profissionais de segurança da nossa rede para proteger sua propriedade e seus convidados."
       servicesTitle="Serviços de segurança em Trancoso"
       services={[
         'Vigilância presencial em villas, mansões e propriedades de luxo',
@@ -41,7 +41,7 @@ export default function SegurancaTrancoso() {
         "Propriedades de segunda residência em Trancoso costumam ficar desocupadas por longos períodos, o que as torna alvo potencial. A Trancoso Resolve conecta proprietários a profissionais de segurança da nossa rede para rondas perimetrais e monitoramento durante a baixa temporada, com relatórios periódicos pelo WhatsApp.",
         "Para eventos privados no Quadrado ou em villas à beira-mar, a contratação de segurança qualificada garante controle de acesso e tranquilidade para anfitriões e convidados.",
         "Em condomínios e loteamentos fechados de Trancoso, a segurança privada costuma trabalhar em conjunto com a portaria local, reforçando o controle de veículos e visitantes em datas de maior movimento, como réveillon, carnaval e temporada de casamentos. Profissionais que já atuaram na região conhecem o fluxo de entregadores, prestadores de serviço e convidados típico das villas, o que reduz falhas de comunicação e agiliza o acesso de quem realmente deveria entrar.",
-        "Famílias que passam apenas parte do ano em Trancoso costumam combinar segurança patrimonial com uma rotina de checagem da propriedade: portas, janelas, piscina e sistemas elétricos, evitando prejuízos silenciosos como vazamentos ou falhas de energia que só seriam percebidos na próxima visita. A Trancoso Resolve permite comparar profissionais com esse tipo de experiência, filtrando por avaliações de outros proprietários de segunda residência na região.",
+        "Famílias que passam apenas parte do ano em Trancoso costumam combinar segurança patrimonial com uma rotina de checagem da propriedade: portas, janelas, piscina e sistemas elétricos, evitando prejuízos silenciosos como vazamentos ou falhas de energia que só seriam percebidos na próxima visita. Descreva no pedido o imóvel e o período para receber o profissional adequado.",
         "Em festas de casamento e Réveillon no Quadrado, a equipe de segurança costuma trabalhar em conjunto com organizadores de evento e fornecedores, orientando o fluxo de convidados e reforçando o perímetro em pontos de maior movimento. Profissionais com esse histórico sabem equilibrar discrição com atenção constante, sem interferir na experiência dos anfitriões e convidados.",
       ]}
     />

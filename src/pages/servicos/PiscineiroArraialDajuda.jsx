@@ -45,7 +45,7 @@ export default function PiscineiroArraialDajuda() {
         'Abertura e fechamento de temporada',
       ]}
       howTitle="Por que contratar piscineiro pela Trancoso Resolve em Arraial d'Ajuda?"
-      howText="Em Arraial d'Ajuda, onde muitos proprietários moram fora e alugam por temporada, um piscineiro confiável é essencial para manter a piscina em boas condições o ano todo. Todos os profissionais da plataforma passam por verificação e têm avaliações públicas, você acompanha o serviço mesmo à distância."
+      howText="Em Arraial d'Ajuda, onde muitos proprietários moram fora e alugam por temporada, um piscineiro confiável é essencial para manter a piscina em boas condições o ano todo. Todos os profissionais da plataforma passam por confirmação de disponibilidade antes da proposta."
       cta="Descreva sua piscina e frequência desejada em Arraial d'Ajuda e receba contato de piscineiros da nossa rede."
       ctaButton="Contratar piscineiro em Arraial d'Ajuda"
       category="Piscineiro"

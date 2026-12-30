@@ -19,7 +19,7 @@ const FAQS = {
   ],
   encanador: [
     { q: 'Atende com urgência?', r: 'Sim! Descreva o problema e receba contato de encanadores disponíveis para atendimento rápido.' },
-    { q: 'O serviço tem garantia?', r: 'Cada profissional define sua política. Confirme antes de contratar. Todos têm avaliações públicas.' },
+    { q: 'O serviço tem garantia?', r: 'Cada profissional define sua política. Confirme antes de contratar.' },
     { q: 'Atendem pousadas e condomínios?', r: 'Sim! Nossos encanadores têm experiência em residências, pousadas e villas da região.' },
   ],
   jardineiro: [
@@ -110,7 +110,7 @@ export default function ServicoDestino() {
           {[
             { icon: CheckCircle, title: 'Profissional da nossa rede',  desc: 'Identidade e disponibilidade conferidos antes de aparecer na plataforma.' },
             { icon: Clock,       title: 'Resposta rápida',          desc: 'Retorno em até 2 horas após o pedido de orçamento.' },
-            { icon: Shield,      title: 'Contrate com segurança',   desc: 'Avaliações de clientes de clientes. Combine direto sem intermediários.' },
+            { icon: Shield,      title: 'Contrate com segurança',   desc: 'Disponibilidade confirmada por data. Combine direto sem intermediários.' },
           ].map(({ icon: Icon, title, desc }) => (
             <div key={title} className="flex gap-4 p-6 rounded-2xl border border-border">
               <Icon className="w-6 h-6 text-orange-700 shrink-0 mt-0.5" />

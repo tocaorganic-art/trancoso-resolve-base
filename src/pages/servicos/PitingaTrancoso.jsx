@@ -30,7 +30,7 @@ export default function PitingaTrancoso() {
         'Chefs particulares para jantares e celebrações privadas à beira-mar',
       ]}
       howTitle="Por que usar a Trancoso Resolve em Pitinga?"
-      howText="Imóveis em Pitinga têm desafios específicos: a maresia corrói instalações elétricas e metálicas, a umidade acelera problemas hidráulicos e os jardins exigem plantas adaptadas ao litoral. Os profissionais da plataforma conhecem essas particularidades e têm avaliações publicadas por proprietários de casas de praia e pousadas na região. Verificação de identidade e confirmação de disponibilidade são obrigatórias para entrar na plataforma."
+      howText="Imóveis em Pitinga têm desafios específicos: a maresia corrói instalações elétricas e metálicas, a umidade acelera problemas hidráulicos e os jardins exigem plantas adaptadas ao litoral. Os profissionais da plataforma atendem casas de praia e pousadas na região. Verificação de identidade e confirmação de disponibilidade são obrigatórias para entrar na plataforma."
       cta="Descreva o serviço que precisa na sua propriedade em Pitinga e receba contato de profissionais da nossa rede com experiência em imóveis costeiros de Trancoso."
       ctaButton="Contratar profissional em Pitinga"
       category="Diarista"
@@ -39,7 +39,7 @@ export default function PitingaTrancoso() {
       locationLabel="Pitinga, Trancoso, Bahia"
       seoText={[
         "Pitinga é conhecida por seu paredão de falésias e propriedades exclusivas de frente para o mar, um cenário deslumbrante que também impõe desafios de manutenção únicos. A maresia constante acelera a corrosão de instalações elétricas e metálicas, exigindo profissionais que conheçam essas condições específicas.",
-        "As pousadas boutique e casas de temporada de Pitinga recebem hóspedes de alto padrão durante toda a temporada, o que exige limpeza e manutenção impecáveis entre uma estadia e outra. A Trancoso Resolve filtra diaristas, eletricistas e encanadores com experiência comprovada em propriedades costeiras da região.",
+        "As pousadas boutique e casas de temporada de Pitinga recebem hóspedes de alto padrão durante toda a temporada, o que exige limpeza e manutenção impecáveis entre uma estadia e outra. A Trancoso Resolve conecta você a diaristas, eletricistas e encanadores da nossa rede.",
         "Para proprietários que vivem fora de Trancoso, contar com profissionais de confiança em Pitinga é essencial para manter a propriedade em condições ideais mesmo à distância, desde o jardim adaptado ao litoral até a piscina de frente para o mar, passando por reparos elétricos e hidráulicos sazonais.",
         "O acesso às propriedades de Pitinga costuma envolver trechos de areia e estradas não pavimentadas, o que exige planejamento de quem vai prestar serviço com equipamentos pesados, como piscineiros e encanadores que precisam levar ferramentas e peças de reposição. Profissionais acostumados com a região já sabem quais veículos conseguem chegar até a porta de cada propriedade e evitam atrasos causados por terreno arenoso, especialmente após chuvas fortes.",
         "A vegetação de restinga predominante em Pitinga exige um tipo de paisagismo diferente do praticado em áreas mais urbanas de Trancoso: plantas resistentes ao vento salino e à pouca retenção de água do solo arenoso. Jardineiros com experiência na praia sabem recomendar espécies nativas que exigem menos manutenção e resistem melhor à exposição direta ao sol e à brisa do mar ao longo do ano.",

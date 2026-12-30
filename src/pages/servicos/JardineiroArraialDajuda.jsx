@@ -46,7 +46,7 @@ export default function JardineiroArraialDajuda() {
         'Limpeza de áreas externas, decks e caminhos',
       ]}
       howTitle="Jardineiros da nossa rede em Arraial d'Ajuda"
-      howText="Em Arraial d'Ajuda, onde o verde faz parte da identidade do destino, um jardim bem cuidado valoriza o imóvel e encanta os hóspedes. Todos os jardineiros da plataforma são da nossa rede e têm avaliações de clientes, para proprietários que moram fora, é a garantia de que o jardim está em boas mãos."
+      howText="Em Arraial d'Ajuda, onde o verde faz parte da identidade do destino, um jardim bem cuidado valoriza o imóvel e encanta os hóspedes. Todos os jardineiros da plataforma são da nossa rede. Para quem mora fora, vale combinar visitas fixas."
       cta="Descreva o tamanho e tipo de jardim em Arraial d'Ajuda e receba contato de jardineiros da nossa rede."
       ctaButton="Contratar jardineiro em Arraial d'Ajuda"
       category="Jardineiro"

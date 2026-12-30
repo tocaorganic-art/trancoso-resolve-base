@@ -86,12 +86,12 @@ export default function DestinoTrancoso() {
                 Trancoso é sinônimo de exclusividade. Com o famoso Quadrado repleto de casas coloridas, restaurantes de alto padrão e praias como Rio Verde e Pitinga, o destino atrai viajantes VIP do Brasil e do mundo.
               </p>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                A Trancoso Resolve conecta proprietários de villas, gestores de pousadas e moradores a profissionais da nossa rede e avaliados, da diarista ao chef particular, do eletricista ao piscineiro.
+                A Trancoso Resolve conecta proprietários de villas, gestores de pousadas e moradores a profissionais da nossa rede, da diarista ao chef particular, do eletricista ao piscineiro.
               </p>
               <div className="flex flex-wrap gap-3">
                 {[
                   { icon: Star, label: 'Profissionais da nossa rede' },
-                  { icon: Heart, label: 'Avaliados pela comunidade' },
+                  { icon: Heart, label: 'Profissionais locais' },
                   { icon: MapPin, label: 'Locais e conhecidos' },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2 bg-orange-50 rounded-full px-3 py-1.5 text-sm text-orange-800 font-medium">

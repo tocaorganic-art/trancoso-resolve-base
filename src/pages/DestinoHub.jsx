@@ -98,7 +98,7 @@ export default function DestinoHub() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
-            { icon: Star,   title: 'Profissionais da nossa rede',  desc: 'disponibilidade checados e avaliações de clientes.' },
+            { icon: Star,   title: 'Profissionais da nossa rede',  desc: 'Disponibilidade confirmada por data.' },
             { icon: Clock,  title: 'Resposta em até 2h',         desc: 'Conectamos você rapidamente ao profissional certo.' },
             { icon: Shield, title: 'Contrate com segurança',     desc: 'Sem intermediários. Combine direto com o profissional.' },
           ].map(({ icon: Icon, title, desc }, i) => (

@@ -4,7 +4,7 @@ export default function PedreiroPortoSeguro() {
   return (
     <ServicoLocalPage
       title="Pedreiro em Porto Seguro | Trancoso Resolve"
-      metaDescription="Encontre pedreiro da nossa rede em Porto Seguro, BA. Profissionais avaliados para sua pousada ou villa. Solicite agora pela Trancoso Resolve."
+      metaDescription="Encontre pedreiro da nossa rede em Porto Seguro, BA. Profissionais para sua casa, pousada ou villa. Solicite agora pela Trancoso Resolve."
       keywords="pedreiro Porto Seguro, pedreiro Porto Seguro BA, profissional Porto Seguro Bahia, obra Porto Seguro"
       canonicalUrl="https://www.trancosoresolve.com.br/servicos/pedreiro-porto-seguro"
       schemaData={{

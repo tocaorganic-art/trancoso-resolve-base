@@ -73,6 +73,25 @@ export default function AcompanhamentoPrestadores() {
     }
   };
 
+  const handleAprovar = async (provider) => {
+    const nome = provider.full_name || "este prestador";
+    if (!window.confirm(`Aprovar ${nome}? O perfil passa a aparecer no site com o selo de verificado.`)) return;
+    setSavingId(provider.id);
+    try {
+      await api.entities.ServiceProvider.update(provider.id, {
+        verified: true,
+        status_verificacao: "aprovado",
+        data_verificacao: new Date().toISOString(),
+      });
+      toast.success(`${nome} aprovado.`);
+      queryClient.invalidateQueries({ queryKey: ["prestadoresSemVerificacao"] });
+    } catch (error) {
+      toast.error("Não foi possível aprovar.", { description: error.message });
+    } finally {
+      setSavingId(null);
+    }
+  };
+
   const rows = providers
     .filter((p) => {
       const acomp = byProvider[p.id];
@@ -248,6 +267,15 @@ export default function AcompanhamentoPrestadores() {
                               );
                             })}
                           </div>
+                          <Button
+                            size="sm"
+                            disabled={isSaving}
+                            onClick={() => handleAprovar(p)}
+                            className="mt-3 gap-1.5 bg-brand-primary hover:bg-orange-700 text-white"
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                            Aprovar e publicar
+                          </Button>
                           {isSaving && (
                             <p className="flex items-center gap-1.5 text-xs text-muted-foreground mt-2">
                               <Loader2 className="w-3 h-3 animate-spin" /> Salvando...

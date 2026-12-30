@@ -10,7 +10,7 @@ export default function HeroSection() {
       {/* Background Image — 3 profissionais da Costa do Descobrimento */}
       <div className="absolute inset-0">
         <img
-          src="https://base44.app/api/apps/6a0754c82a7c1aae19211408/files/mp/public/6a0754c82a7c1aae19211408/0d15d2c04_hero_sejaprestador_3prof.png"
+          src="https://media.base44.com/images/public/6a0754c82a7c1aae19211408/0d15d2c04_hero_sejaprestador_3prof.png"
           alt="Eletricista, chef e arquiteto, profissionais que atuam na Costa do Descobrimento"
           className="w-full h-full object-cover"
           loading="eager"

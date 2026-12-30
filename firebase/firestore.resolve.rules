@@ -132,7 +132,8 @@
 
     // Fotos: qualquer um vê (servidas por /api/arquivo/<id>); quem está logado envia; ninguém edita.
     match /resolve_arquivos/{id} {
-      allow read: if true;
+      allow get: if true;
+      allow list: if rsAdmin();
       allow create: if rsDonoNovo()
         && request.resource.data.dados is string
         && request.resource.data.dados.size() < 950000

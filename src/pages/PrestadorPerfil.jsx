@@ -91,7 +91,7 @@ export default function PrestadorPerfilPage() {
     onSuccess: (_r, data) => {
       const servico = services?.find((s) => s.id === data.service_id);
       avisarPedidoLogado(data, { prestador: provider?.full_name, servico: servico?.title }).catch(() => {});
-      navigate('/SolicitacaoConfirmada');
+      navigate('/SolicitacaoConfirmada', { state: { prestador: true } });
     },
     onError: () => {
       toast.error("Não conseguimos enviar seu pedido. Confira a conexão e tente de novo.");

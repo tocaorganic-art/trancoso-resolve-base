@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { motion } from 'framer-motion';
 import { CheckCircle, Clock, Star, ArrowRight, Home } from 'lucide-react';
@@ -21,6 +21,21 @@ const TIMELINE = [
 ];
 
 export default function SolicitacaoConfirmadaPage() {
+  // Pedido feito no perfil de um prestador fala do prestador; o do formulário do site vai para a equipe.
+  const { state } = useLocation();
+  const prestador = Boolean(state?.prestador);
+  const temMeusPedidos = prestador || Boolean(state?.naConta);
+  const passos = prestador
+    ? [
+      'O prestador recebeu sua solicitação e irá entrar em contato em breve.',
+      'Aguarde o contato e combine todos os detalhes diretamente com ele.',
+      'Após o serviço, não esqueça de deixar sua avaliação!',
+    ]
+    : [
+      'A equipe da Trancoso Resolve recebeu sua solicitação.',
+      'Aguarde o contato para combinar os detalhes.',
+      ...(state?.naConta ? ['Você acompanha o pedido em Meus Pedidos.'] : []),
+    ];
   useEffect(() => {
     document.title = "Solicitação Enviada! | Trancoso Resolve";
   }, []);
@@ -108,7 +123,9 @@ export default function SolicitacaoConfirmadaPage() {
           transition={{ duration: 0.45, delay: 0.42 }}
           className="text-slate-300 text-sm leading-relaxed mb-10"
         >
-          Em breve o prestador entrará em contato pelo WhatsApp ou telefone informado.
+          {prestador
+            ? 'Em breve o prestador entrará em contato pelo WhatsApp ou telefone informado.'
+            : 'A equipe da Trancoso Resolve vai falar com você pelo WhatsApp ou telefone informado.'}
         </motion.p>
 
         {/* Timeline animada */}
@@ -148,11 +165,7 @@ export default function SolicitacaoConfirmadaPage() {
             <span className="text-amber-300 text-sm font-semibold">Próximos passos</span>
           </div>
           <ul className="space-y-2 text-slate-300 text-xs leading-relaxed">
-            {[
-              'O prestador recebeu sua solicitação e irá entrar em contato em breve.',
-              'Aguarde o contato e combine todos os detalhes diretamente com ele.',
-              'Após o serviço, não esqueça de deixar sua avaliação!',
-            ].map((text, i) => (
+            {passos.map((text, i) => (
               <motion.li
                 key={i}
                 initial={{ opacity: 0, x: -12 }}
@@ -168,6 +181,11 @@ export default function SolicitacaoConfirmadaPage() {
 
         {/* CTAs */}
         <div className="flex flex-col gap-3">
+          {temMeusPedidos && (
+            <Link to={createPageUrl("MeusPedidos")} className="block w-full py-3 rounded-xl border border-orange-400/40 text-orange-200 hover:bg-white/10 font-semibold text-center">
+              Ver meus pedidos
+            </Link>
+          )}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

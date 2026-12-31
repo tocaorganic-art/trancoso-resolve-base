@@ -106,7 +106,7 @@ export default function AdminPedidos() {
       <Card className="rounded-brand-lg">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            Pedidos com login (para um prestador)
+            Pedidos com login
             {logados.data && <Badge variant="secondary">{logados.data.length}</Badge>}
           </CardTitle>
         </CardHeader>
@@ -131,7 +131,7 @@ export default function AdminPedidos() {
                 </p>
               )}
               {p.message && <p className="mt-2 whitespace-pre-line text-sm text-neutral-600">{p.message}</p>}
-              <p className="mt-2 text-xs text-neutral-400">Prestador: {p.provider_id}</p>
+              <p className="mt-2 text-xs text-neutral-400">{p.provider_id ? `Prestador: ${p.provider_id}` : 'Sem prestador: a equipe indica'}</p>
               {p.status === 'Confirmado' && (
                 <Button size="sm" variant="outline" className="mt-3" disabled={concluir.isPending} onClick={() => concluir.mutate(p.id)}>
                   Marcar como concluído

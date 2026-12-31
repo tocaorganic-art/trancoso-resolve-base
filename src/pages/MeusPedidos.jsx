@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, Calendar, Info, Star, CreditCard, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Link, Navigate } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
@@ -26,8 +26,15 @@ const statusConfig = {
 
 function providerLabel(request, provider, providersLoaded) {
   if (provider?.full_name) return provider.full_name;
-  if (!request.provider_id) return "Prestador não atribuído";
+  if (!request.provider_id) return "A equipe vai indicar";
   return providersLoaded ? "Prestador não encontrado" : "Carregando...";
+}
+
+// A data do serviço é "aaaa-mm-dd" (parseISO lê no fuso local; new Date mostraria o dia anterior).
+function dataDoPedido(request) {
+  if (request.date) return format(parseISO(request.date), "PPP", { locale: ptBR });
+  if (request.created_date) return `Enviado em ${format(parseISO(request.created_date), "PPP", { locale: ptBR })}`;
+  return "Data a combinar";
 }
 
 function RequestCard({ request, provider, providersLoaded, onReviewClick, hasReview, payment, onPaymentConfirmed, index = 0 }) {
@@ -58,9 +65,9 @@ function RequestCard({ request, provider, providersLoaded, onReviewClick, hasRev
       <CardContent className="grow space-y-3">
         <div className="flex items-center gap-2 text-sm">
           <Calendar className="w-4 h-4 text-muted-foreground" />
-          <span>{format(new Date(request.date), "PPP", { locale: ptBR })}</span>
+          <span>{dataDoPedido(request)}</span>
         </div>
-        <p className="text-sm text-muted-foreground bg-muted p-3 rounded-md border border-border">{request.message || "Nenhuma observação enviada."}</p>
+        <p className="text-sm text-muted-foreground bg-muted p-3 rounded-md border border-border whitespace-pre-line">{request.message || "Nenhuma observação enviada."}</p>
 
         {/* Informações de pagamento */}
         {payment && (
@@ -86,7 +93,7 @@ function RequestCard({ request, provider, providersLoaded, onReviewClick, hasRev
       </CardContent>
 
       {/* Botão avaliação */}
-      {(request.status === 'Concluído' || hasReview) && (
+      {((request.status === 'Concluído' && request.provider_id) || hasReview) && (
         <div className="p-4 pt-0">
           <Button
             className="w-full border-border text-foreground"

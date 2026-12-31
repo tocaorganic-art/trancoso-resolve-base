@@ -117,7 +117,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Como excluo minha conta?',
-        answer: 'Fale com nosso suporte pelo chat no canto da tela. A exclusão apaga seus dados pessoais conforme a LGPD, respeitando os prazos legais de armazenamento.'
+        answer: 'Escreva para suporte@trancosoresolve.com.br. A exclusão apaga seus dados pessoais conforme a LGPD, respeitando os prazos legais de armazenamento.'
       }
     ]
   }

@@ -54,6 +54,10 @@ export default function StartChatButton({ provider, service, className = "" }) {
     },
   });
 
+  // 30/12/2026: chat com prestador fora do ar (sem backend). Botão escondido.
+  const chatAtivo = false;
+  if (!chatAtivo) return null;
+
   const handleClick = () => {
     if (!currentUser) {
       api.auth.redirectToLogin();

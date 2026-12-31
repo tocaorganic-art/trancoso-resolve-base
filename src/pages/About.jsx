@@ -125,7 +125,6 @@ const checklist = [
   'Disponibilidade confirmada por data antes da proposta',
   'Avaliações de clientes e portfólio de trabalhos',
   'Suporte em português, inglês e espanhol (argentino)',
-  'Pagamentos seguros via Asaas',
   'IA integrada: TrIA e Toca Vision',
   'Dashboard financeiro completo para prestadores',
 ];

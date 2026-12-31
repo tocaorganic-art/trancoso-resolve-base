@@ -34,7 +34,7 @@ PRESTADORES:
 CLIENTES:
 - Pedidos: seção "Meus Pedidos" no menu
 - Avaliações: disponíveis após conclusão de cada serviço
-- Comunicação: chat interno com o prestador
+- Comunicação: o cliente envia o pedido e combina direto com o prestador
 
 SEGURANÇA:
 - Nunca afirme que os prestadores passam por verificação de identidade, checagem de antecedentes ou certificação

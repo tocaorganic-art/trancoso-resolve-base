@@ -14,7 +14,7 @@ const BENEFICIOS = [
   { icon: ShieldCheck, title: "Perfil na nossa rede", desc: "Perfil de prestador da nossa rede na plataforma." },
   { icon: Search, title: "Mais visibilidade regional", desc: "Destaque nas buscas de Trancoso, Arraial d'Ajuda, Caraíva e Porto Seguro." },
   { icon: CalendarCheck, title: "Até 10 serviços ativos", desc: "Cadastre até 10 serviços simultaneamente no seu perfil." },
-  { icon: MessageSquare, title: "Contato direto com clientes", desc: "Receba pedidos e converse diretamente pelo chat da plataforma." },
+  { icon: MessageSquare, title: "Contato direto com clientes", desc: "Receba pedidos de clientes e combine direto com eles." },
   { icon: Wallet, title: "Sem comissão", desc: "Você negocia direto com o cliente e fica com 100% do valor do serviço." },
   { icon: Calendar, title: "Agenda integrada", desc: "Gerencie seus atendimentos pela agenda integrada." },
   { icon: Crown, title: "Selo Fundador", desc: "O Selo Prestador Fundador para os profissionais da nossa rede." },

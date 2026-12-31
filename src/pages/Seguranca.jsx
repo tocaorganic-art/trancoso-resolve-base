@@ -230,7 +230,7 @@ export default function SegurancaPage() {
           </CardHeader>
           <CardContent className="space-y-6 text-slate-700">
             <div>
-              <h4 className="font-semibold text-lg text-slate-800">Pagamentos Seguros</h4>
+              <h4 className="font-semibold text-lg text-slate-800">Como pagar</h4>
               <p>Atualmente, os pagamentos são diretos entre cliente e prestador. Recomendamos o uso de métodos rastreáveis como PIX ou transferência.</p>
             </div>
             <div>

@@ -1,4 +1,4 @@
-import { ShieldCheck, CreditCard, Users, MapPin } from "lucide-react";
+import { ShieldCheck, Users, MapPin } from "lucide-react";
 import { useApp } from "@/contexts/AppContext";
 
 export default function SocialProofBar({ totalRede = 0 }) {
@@ -13,7 +13,6 @@ export default function SocialProofBar({ totalRede = 0 }) {
       : []),
     { icon: ShieldCheck, value: t('stats.verified'), label: t('stats.backgroundChecked') },
     { icon: MapPin, value: t('stats.destinations'), label: t('stats.destinationList') },
-    { icon: CreditCard, value: t('stats.securePayment'), label: t('stats.allServices') },
   ];
 
   return (

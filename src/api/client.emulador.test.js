@@ -79,6 +79,12 @@ describe.skipIf(!ligado)('cliente de dados no emulador', () => {
     await expect(api.functions.invoke('createSubscriptionCheckout', {})).rejects.toMatchObject({ status: 501 });
     expect(cli.role).toBe('user');
 
+    // Pedido do formulário do site, logado: aparece em "Meus Pedidos" sem prestador.
+    const { registrarPedidoNaConta } = await import('../lib/pedidoNaConta.js');
+    expect(await registrarPedidoNaConta({ nome: 'Cli', telefone: '73999990000', servico: 'Limpeza', local: 'Trancoso' })).toBe(true);
+    const doSite = (await api.entities.ServiceRequest.filter({}, '-date')).find((p) => p.origem === 'formulario-site');
+    expect(doSite).toMatchObject({ status: 'Pendente', provider_user_id: '', created_by_id: cli.id });
+
     // Prestadora vê o pedido na agenda dela e confirma.
     await api.auth.logout('/');
     await api.auth.loginViaEmailPassword(ana.email, senha);

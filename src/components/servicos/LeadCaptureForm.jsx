@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { CheckCircle, Loader2, ArrowRight } from 'lucide-react';
 import { useApp } from '@/contexts/AppContext';
 import { enviarPedidoPublico } from '@/lib/pedidoPublico.js';
+import { registrarPedidoNaConta } from '@/lib/pedidoNaConta.js';
 
 function formatPhone(value) {
   const digits = value.replace(/\D/g, '').slice(0, 11);
@@ -84,11 +85,18 @@ export default function LeadCaptureForm({ serviceInterest, serviceLabel, source 
         consent: form.consent,
         website: form.website,
       });
-      await enviarPedidoPublico(payload);
+      const enviado = await enviarPedidoPublico(payload);
+      const naConta = !enviado?.ignorado && await registrarPedidoNaConta({
+        nome: form.name,
+        telefone: form.phone,
+        servico: form.service || serviceInterest,
+        local: form.location,
+        mensagem: form.message,
+      });
       trackLead({ service_interest: form.service || serviceInterest, source: source, city: form.location });
       setStatus('success');
       // Redireciona para a página de confirmação — URL rastreável como conversão (Google Ads/Meta)
-      navigate('/SolicitacaoConfirmada', { replace: true });
+      navigate('/SolicitacaoConfirmada', { replace: true, state: { naConta } });
     } catch {
       submittingRef.current = false;
       setStatus('error');

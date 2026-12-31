@@ -4,7 +4,7 @@ import { api } from '@/api/client';
 import { Loader2 } from "lucide-react";
 import RequestDetailsModal from "@/components/agenda/RequestDetailsModal";
 import DisponibilidadeEditor from "@/components/agenda/DisponibilidadeEditor";
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { toast } from "sonner";
 import PermissionChecker from "../components/auth/PermissionChecker";
 import { motion } from "framer-motion";
@@ -31,7 +31,7 @@ const RequestCard = ({ request, service, onConfirm, onReject, onComplete }) => {
         </div>
       </div>
       <div className="mt-3 space-y-1 text-sm text-muted-foreground">
-        <p>📅 {format(new Date(request.date), "dd/MM/yyyy")}</p>
+        <p>📅 {request.date ? format(parseISO(request.date), "dd/MM/yyyy") : "Data a combinar"}</p>
         <p>📍 {request.location?.address || 'Endereço não informado'}</p>
       </div>
       {request.status === 'Pendente' && (

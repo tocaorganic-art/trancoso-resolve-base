@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { withTimeout } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -53,6 +54,7 @@ export default function CadastroNovo() {
   const [razaoSocial, setRazaoSocial] = useState('');
   const [nomeFantasia, setNomeFantasia] = useState('');
   const [consent, setConsent] = useState(false);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     document.title = 'Cadastro | Trancoso Resolve';
@@ -63,6 +65,8 @@ export default function CadastroNovo() {
   }, []);
 
   const applyUser = (current) => {
+    // O topo do site lê esta mesma consulta: sem isto continuaria mostrando "Entrar".
+    if (current?.id) queryClient.setQueryData(['currentUser'], current);
     setUser(current);
     setEmail(current?.email || '');
     setNome(current?.full_name || '');
@@ -196,7 +200,8 @@ export default function CadastroNovo() {
       const currentEmail = current?.email || email.trim();
       if (tipoConta === 'prestador') await savePrestador(currentEmail, current?.full_name);
       if (tipoConta === 'cliente') await saveClienteEmpresa(currentEmail);
-      await withTimeout(api.auth.updateMe({ user_type: tipoConta }));
+      // O nome digitado fica no perfil e volta preenchido na próxima visita.
+      await withTimeout(api.auth.updateMe({ user_type: tipoConta, ...(nome.trim() ? { full_name: nome.trim() } : {}) }));
       if (tipoConta === 'prestador') {
         localStorage.setItem('user_type_prestador_pendente', Date.now().toString());
         window.location.replace('/MeuPerfilPrestador');

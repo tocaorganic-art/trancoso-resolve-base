@@ -29,6 +29,7 @@ import { avisarPedidoLogado } from "@/lib/pedidoPublico";
 
 const ServiceLocationMap = lazy(() => import("@/components/map/ServiceLocationMap"));
 import WhatsAppCallButton from "@/components/whatsapp/WhatsAppCallButton";
+import { CONTATO_DIRETO_WHATSAPP } from "@/lib/feature-flags";
 import SlotPicker from "@/components/agenda/SlotPicker";
 import VerificacaoBadge from "@/components/verificacao/VerificacaoBadge";
 import FounderBadge from "@/components/prestador-fundador/FounderBadge";
@@ -436,9 +437,11 @@ export default function PrestadorPerfilPage() {
                   {user ? "Agendar Serviço" : "Faça login para Agendar"}
                 </Button>
               </motion.div>
-              <motion.div className="flex-1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} whileHover={{ y: -2 }}>
-                <WhatsAppCallButton provider={provider} className="w-full" size="lg" />
-              </motion.div>
+              {CONTATO_DIRETO_WHATSAPP && (
+                <motion.div className="flex-1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} whileHover={{ y: -2 }}>
+                  <WhatsAppCallButton provider={provider} className="w-full" size="lg" />
+                </motion.div>
+              )}
               {isUserLoaded && user && (
                 <motion.div className="flex-1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 }} whileHover={{ y: -2 }}>
                   <StartChatButton provider={provider} className="w-full" size="lg" />

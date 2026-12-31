@@ -10,7 +10,7 @@ import PermissionChecker from "../components/auth/PermissionChecker";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const RequestCard = ({ request, service, onConfirm, onReject }) => {
+const RequestCard = ({ request, service, onConfirm, onReject, onComplete }) => {
   const initial = request.client_name?.charAt(0).toUpperCase() || 'C';
   
   return (
@@ -53,6 +53,16 @@ const RequestCard = ({ request, service, onConfirm, onReject }) => {
             Recusar
           </motion.button>
         </div>
+      )}
+      {request.status === 'Confirmado' && (
+        <motion.button
+          onClick={() => onComplete(request.id)}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          className="w-full mt-4 py-2.5 rounded-xl gradient-amber text-white font-semibold text-sm"
+        >
+          Marcar como concluído
+        </motion.button>
       )}
     </motion.div>
   );
@@ -113,7 +123,8 @@ function MinhaAgendaContent() {
       return { previous };
     },
     onSuccess: (updatedRequest) => {
-      toast.success(`Solicitação ${updatedRequest.status.toLowerCase()} com sucesso!`);
+      const aviso = { Confirmado: 'Solicitação confirmada.', Rejeitado: 'Solicitação recusada.', Concluído: 'Serviço concluído. O cliente já pode avaliar.' };
+      toast.success(aviso[updatedRequest.status] || 'Solicitação atualizada.');
       setIsModalOpen(false);
       setSelectedRequest(null);
     },
@@ -134,6 +145,10 @@ function MinhaAgendaContent() {
 
   const handleReject = (id, reason) => {
     updateRequestMutation.mutate({ id, data: { status: 'Rejeitado', provider_response: reason } });
+  };
+
+  const handleComplete = (id) => {
+    updateRequestMutation.mutate({ id, data: { status: 'Concluído' } });
   };
 
   const openModal = (request) => {
@@ -197,6 +212,7 @@ function MinhaAgendaContent() {
               service={services?.[req.service_id]}
               onConfirm={handleConfirm}
               onReject={(req) => openModal(req)}
+              onComplete={handleComplete}
             />
           </motion.div>
         ))}

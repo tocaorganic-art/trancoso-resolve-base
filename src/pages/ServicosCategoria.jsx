@@ -478,8 +478,8 @@ export default function ServicosCategoriaPage() {
             </p>
             <h3 className="text-lg font-bold text-foreground pt-2">Quanto custa usar a plataforma</h3>
             <p>
-              Para quem contrata, buscar e falar com prestadores é pela plataforma. Para quem oferece serviço, o cadastro
-              custa R$ 59,99 por mês no plano Profissional, e os primeiros prestadores recebem o Selo Fundador.
+              Quem contrata não paga nada à plataforma para buscar e pedir um serviço. Para quem oferece serviço, o plano
+              Profissional custa R$ 59,99 por mês somente se você optar por assinar, e os primeiros prestadores recebem o Selo Fundador.
             </p>
             <p>
               Se você não encontrar a categoria que precisa, use a busca por palavra, como &quot;marido de

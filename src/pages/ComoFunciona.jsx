@@ -187,7 +187,7 @@ export default function ComoFuncionaPage() {
         { '@type': 'WebPage', name: 'Como Funciona o Trancoso Resolve', url: `${window.location.origin}/ComoFunciona` },
         { '@type': 'FAQPage', mainEntity: [
           { '@type': 'Question', name: 'Como contratar um serviço em Trancoso?', acceptedAnswer: { '@type': 'Answer', text: 'Acesse o Trancoso Resolve, navegue pelas categorias ou use a busca inteligente, escolha o profissional, envie sua solicitação e aguarde a confirmação.' } },
-          { '@type': 'Question', name: 'Quanto custa usar o Trancoso Resolve?', acceptedAnswer: { '@type': 'Answer', text: 'Para clientes, a plataforma é pela plataforma.' } },
+          { '@type': 'Question', name: 'Quanto custa usar o Trancoso Resolve?', acceptedAnswer: { '@type': 'Answer', text: 'Quem contrata não paga nada à plataforma. O valor do serviço é combinado direto com o prestador.' } },
         ]}
       ]
     });
@@ -231,7 +231,7 @@ export default function ComoFuncionaPage() {
     { q: 'Como o pagamento é feito?', a: 'O pagamento é combinado e realizado diretamente entre o cliente e o prestador. A plataforma facilita o contato e agendamento, e em breve teremos opções de pagamento integradas.' },
     { q: 'O que acontece se eu tiver um problema com o serviço?', a: 'Recomendamos que você entre em contato com o prestador para resolver. Se não for possível, nossa equipe de suporte pode mediar a situação. A avaliação após o serviço também é uma ferramenta importante.' },
     { q: 'Como sei que um prestador é de confiança?', a: "Confira o perfil e leia as avaliações e comentários de outros clientes, que são um ótimo termômetro da qualidade do serviço." },
-    { q: 'Quanto custa usar o Trancoso Resolve para contratar?', a: 'Para clientes, a plataforma é Você navega, compara e contrata sem pagar nada à plataforma. O valor é negociado diretamente com o prestador.' },
+    { q: 'Quanto custa usar o Trancoso Resolve para contratar?', a: 'Você navega, compara e contrata sem pagar nada à plataforma. O valor é negociado diretamente com o prestador.' },
     { q: 'Posso contratar serviços para uma villa ou pousada em Trancoso?', a: 'Sim! Muitos prestadores têm experiência em pousadas, villas e imóveis de temporada. Ao solicitar o serviço, informe o endereço e detalhes do local para facilitar o atendimento.' },
     { q: 'Como me cadastrar como prestador de serviços em Trancoso?', a: "Acesse a página 'Seja um Prestador', crie sua conta, preencha seu perfil com serviços, fotos e preços. Com o perfil completo, você fica visível para os clientes." },
   ];

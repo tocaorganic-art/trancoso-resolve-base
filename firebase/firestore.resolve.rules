@@ -32,6 +32,20 @@
               'verification_document_url', 'full_body_photo_url'];
     }
 
+    // Serviço só pode ser publicado no próprio perfil de prestador.
+    function rsPerfilMeu(prestadorId) {
+      return prestadorId is string && prestadorId != ''
+        && get(/databases/$(database)/documents/resolve_prestadores/$(prestadorId)).data.created_by_id == request.auth.uid;
+    }
+    // Avalia só o cliente, só depois de concluído e nunca o próprio perfil.
+    function rsPedidoAvaliavel(pedidoId, prestadorId) {
+      let pedido = get(/databases/$(database)/documents/resolve_pedidos/$(pedidoId)).data;
+      return pedido.created_by_id == request.auth.uid
+        && pedido.status == 'Concluído'
+        && pedido.provider_id == prestadorId
+        && pedido.provider_user_id != request.auth.uid;
+    }
+
     // Perfil da pessoa: só ela (e admin). Ninguém se promove a admin.
     match /resolve_usuarios/{uid} {
       allow get: if (rsLogado() && request.auth.uid == uid) || rsAdmin();
@@ -68,8 +82,9 @@
     // Leitura pública, escrita de quem criou.
     match /resolve_servicos/{id} {
       allow read: if true;
-      allow create: if rsDonoNovo() || rsAdmin();
-      allow update: if rsAdmin() || (rsDonoAtual() && rsMantemDono());
+      allow create: if rsAdmin()
+        || (rsDonoNovo() && rsPerfilMeu(request.resource.data.get('provider_id', '')));
+      allow update: if rsAdmin() || (rsDonoAtual() && rsMantemDono() && rsNaoMexeEm(['provider_id']));
       allow delete: if rsDonoAtual() || rsAdmin();
     }
     match /resolve_agenda/{id} {
@@ -80,7 +95,12 @@
     }
     match /resolve_avaliacoes/{id} {
       allow read: if true;
-      allow create: if rsDonoNovo();
+      // Uma por pedido: o id da avaliação é o id do pedido.
+      allow create: if rsDonoNovo()
+        && request.resource.data.get('request_id', '') == id
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && rsPedidoAvaliavel(id, request.resource.data.provider_id);
       allow update: if rsAdmin();
       allow delete: if rsDonoAtual() || rsAdmin();
     }
@@ -90,13 +110,19 @@
       allow read: if rsDonoAtual() || rsAdmin()
         || (rsLogado() && resource.data.provider_user_id == request.auth.uid);
       allow create: if rsDonoNovo()
+        && request.resource.data.get('status', 'Pendente') == 'Pendente'
         && request.resource.data.provider_user_id is string
         && (request.resource.data.provider_user_id == ''
             || get(/databases/$(database)/documents/resolve_prestadores/$(request.resource.data.provider_id)).data.created_by_id
                == request.resource.data.provider_user_id);
+      // Só o prestador do pedido (ou admin) muda a situação; o cliente só cancela.
       allow update: if rsAdmin()
-        || ((rsDonoAtual() || (rsLogado() && resource.data.provider_user_id == request.auth.uid))
-            && rsMantemDono() && rsNaoMexeEm(['provider_user_id', 'provider_id']));
+        || (rsMantemDono() && rsNaoMexeEm(['provider_user_id', 'provider_id'])
+            && ((rsLogado() && resource.data.provider_user_id == request.auth.uid
+                  && (resource.data.created_by_id != request.auth.uid
+                      || request.resource.data.get('status', 'Pendente') != 'Concluído'))
+                || (rsDonoAtual()
+                  && (rsNaoMexeEm(['status']) || request.resource.data.status == 'Cancelado'))));
       allow delete: if rsDonoAtual() || rsAdmin();
     }
 

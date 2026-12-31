@@ -21,7 +21,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Quanto custa para usar a plataforma?',
-        answer: 'Para clientes, buscar, solicitar e contratar serviços. Prestadores assinam o plano Profissional de R$ 59,99 por mês. Confira a página de Planos para detalhes.'
+        answer: 'Quem contrata não paga nada à plataforma. Para prestadores, o plano Profissional custa R$ 59,99 por mês somente se você optar por assinar. Confira a página de Planos.'
       },
       {
         question: 'Em quais cidades a plataforma atende?',
@@ -75,7 +75,7 @@ const FAQ_CATEGORIES = [
       },
       {
         question: 'Quanto pago para usar a plataforma?',
-        answer: 'Você assina o plano Profissional de R$ 59,99 por mês, com benefícios como destaque nas buscas. Confira a página de Planos.'
+        answer: 'Quem contrata não paga nada. Prestador paga R$ 59,99 por mês somente se optar por assinar o plano Profissional, sem comissão sobre os serviços.'
       },
       {
         question: 'Como recebo pelos serviços?',

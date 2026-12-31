@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // O site responde em www e o domínio sem www redireciona para ele.
 // Canonical, og:url, breadcrumb e JSON-LD precisam usar o mesmo host
 // que o Google indexa, senão a página aponta para um endereço que redireciona.
-const raiz = new URL('../src/', import.meta.url).pathname;
+const raiz = fileURLToPath(new URL('../src/', import.meta.url));
 
 function arquivos(dir) {
   return readdirSync(dir).flatMap((nome) => {

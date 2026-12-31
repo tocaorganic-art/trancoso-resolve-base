@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
   separarPrestador, juntarPrestador, ordenar, filtroLocal, caminhoSeguro, configEntidade,
   prestadorPublico, traduzirErro,
@@ -20,7 +21,7 @@ async function arquivos(dir) {
 }
 
 test('nenhum arquivo do app usa o SDK do Base44', async () => {
-  const raiz = new URL('../src', import.meta.url).pathname;
+  const raiz = fileURLToPath(new URL('../src', import.meta.url));
   for (const f of await arquivos(raiz)) {
     const src = await readFile(f, 'utf8');
     assert.doesNotMatch(src, /@base44\/|base44Client|base44\.(auth|entities|functions|integrations|agents)/, f);

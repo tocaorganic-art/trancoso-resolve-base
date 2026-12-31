@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { INICIO_RESOLVE } from '@/api/regras';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { Card, CardContent } from '@/components/ui/card';
@@ -232,7 +233,7 @@ export default function PermissionChecker({ children, requiredRole = null, requi
             <h2 className="text-2xl font-bold text-slate-900 mb-2">Acesso Restrito</h2>
             <p className="text-slate-600 mb-6">{errorDetails?.details}</p>
             <div className="flex gap-3">
-              <Button variant="outline" onClick={() => window.location.href = '/'} className="flex-1">
+              <Button variant="outline" onClick={() => window.location.href = INICIO_RESOLVE} className="flex-1">
                 Ir para Início
               </Button>
               <Button onClick={() => api.auth.logout()} variant="destructive" className="flex-1">

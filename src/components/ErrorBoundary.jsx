@@ -1,4 +1,5 @@
 import React from 'react';
+import { INICIO_RESOLVE } from '@/api/regras';
 import { AlertCircle, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -70,7 +71,7 @@ class ErrorBoundary extends React.Component {
                   <RefreshCw className="w-4 h-4" />
                   Recarregar
                 </Button>
-                <Button variant="outline" onClick={() => window.location.href = '/'} className="gap-2">
+                <Button variant="outline" onClick={() => window.location.href = INICIO_RESOLVE} className="gap-2">
                   <Home className="w-4 h-4" />
                   Ir para Início
                 </Button>

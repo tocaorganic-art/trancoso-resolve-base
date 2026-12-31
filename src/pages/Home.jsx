@@ -507,7 +507,7 @@ export default function HomePage() {
   
   const { data: services, isLoading: isLoadingServices } = useQuery({
     queryKey: ['serviceListings'],
-    queryFn: () => api.entities.ServiceListing.filter({ active: true }, '-created_date', 6),
+    queryFn: async () => (await api.functions.invoke('listFeaturedServices', { limit: 6 })).services,
   });
 
   const { data: recommendedServices, isLoading: isLoadingRecommendations } = useQuery({

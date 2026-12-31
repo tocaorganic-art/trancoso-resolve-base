@@ -216,3 +216,16 @@ export function traduzirErro(err) {
   if (typeof err?.status === 'number') return { message: err.message || 'Algo deu errado.', status: err.status };
   return { message: 'Algo deu errado. Tente de novo.', status: 500 };
 }
+
+// Só entra na vitrine o serviço de prestador que o admin aprovou.
+export function servicosDeAprovados(servicos = [], prestadores = []) {
+  const aprovados = new Set(
+    prestadores.filter((p) => p?.verified === true && !ehPrestadorDeTeste(p)).map((p) => p.id),
+  );
+  return servicos.filter((s) => aprovados.has(s.provider_id));
+}
+
+// Pedidos antigos foram gravados sem situação e sumiam da agenda do prestador.
+export function pedidoComStatus(pedido) {
+  return pedido?.status ? pedido : { ...pedido, status: 'Pendente' };
+}

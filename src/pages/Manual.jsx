@@ -12,7 +12,7 @@ const faqContent = {
       { question: "Como criar uma conta?", answer: "Clique em 'Entrar' no canto superior direito. Você pode se cadastrar rapidamente usando sua conta do Google, ou com seu e-mail e uma senha. Após o cadastro, escolha se você é 'cliente' ou 'prestador'." },
       { question: "É seguro usar a plataforma?", answer: "Antes de contratar, confira o perfil do prestador; depois do serviço, você pode avaliar. Seus dados são protegidos seguindo as diretrizes da LGPD. Visite nossa página de Segurança para mais detalhes." },
       { question: "Como funciona o pagamento?", answer: "Atualmente, a negociação e o pagamento são feitos diretamente entre o cliente e o prestador. A plataforma facilita o contato inicial e o agendamento." },
-      { question: "A plataforma cobra alguma taxa dos clientes?", answer: "Não. Para clientes, o uso da plataforma para buscar e contratar serviços é pela plataforma." },
+      { question: "A plataforma cobra alguma taxa dos clientes?", answer: "Não. Quem contrata não paga nada à plataforma; o valor do serviço é combinado direto com o prestador." },
     ]
   },
   clientes: {

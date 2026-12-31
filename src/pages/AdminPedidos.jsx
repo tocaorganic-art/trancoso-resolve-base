@@ -1,4 +1,6 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
 import { api } from '@/api/client';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -49,6 +51,15 @@ export default function AdminPedidos() {
     queryKey: ['admin-pedidos-logados'],
     queryFn: () => api.entities.ServiceRequest.list('-created_date'),
     retry: false,
+  });
+  const queryClient = useQueryClient();
+  const concluir = useMutation({
+    mutationFn: (id) => api.entities.ServiceRequest.update(id, { status: 'Concluído' }),
+    onSuccess: () => {
+      toast.success('Pedido concluído. O cliente já pode avaliar.');
+      queryClient.invalidateQueries({ queryKey: ['admin-pedidos-logados'] });
+    },
+    onError: (e) => toast.error('Não deu para concluir o pedido.', { description: e.message }),
   });
 
   return (
@@ -121,6 +132,11 @@ export default function AdminPedidos() {
               )}
               {p.message && <p className="mt-2 whitespace-pre-line text-sm text-neutral-600">{p.message}</p>}
               <p className="mt-2 text-xs text-neutral-400">Prestador: {p.provider_id}</p>
+              {p.status === 'Confirmado' && (
+                <Button size="sm" variant="outline" className="mt-3" disabled={concluir.isPending} onClick={() => concluir.mutate(p.id)}>
+                  Marcar como concluído
+                </Button>
+              )}
             </article>
           ))}
         </CardContent>

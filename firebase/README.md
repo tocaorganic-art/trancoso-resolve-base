@@ -19,6 +19,11 @@ Tudo do Resolve fica em coleções com prefixo `resolve_`.
    no projeto `trancoso-resolve`. Se a chave do Firebase tiver restrição de domínio no Google Cloud,
    incluir `www.trancosoresolve.com.br`.
 
+## Travas de serviço, pedido e avaliação (31/12/2026)
+
+Colar o bloco novo **só depois** de o código correspondente estar no ar: a versão antiga grava a
+avaliação com outro id e seria recusada.
+
 ## Fotos sem listagem (`resolve_arquivos`)
 
 No console (Firestore → Regras), dentro de `match /resolve_arquivos/{id}`, trocar só a linha

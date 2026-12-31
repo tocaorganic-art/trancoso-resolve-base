@@ -6,7 +6,7 @@ import { carregarFirebase, marcarSessao, temSessaoMarcada } from './firebase.js'
 import {
   ENTIDADES, configEntidade, CAMPOS_PROTEGIDOS_PRESTADOR, CAMPOS_PROTEGIDOS_USUARIO,
   separarPrestador, juntarPrestador, ordenar, limpar, filtroLocal, prestadorPublico,
-  ehPrestadorDeTeste, caminhoSeguro, traduzirErro,
+  ehPrestadorDeTeste, caminhoSeguro, traduzirErro, servicosDeAprovados, pedidoComStatus,
 } from './regras.js';
 
 export { ENTIDADES };
@@ -333,6 +333,7 @@ function repositorio(nome) {
       }
 
       docs = docs.filter(locais);
+      if (nome === 'ServiceRequest') docs = docs.map(pedidoComStatus);
 
       if (cfg.acesso === 'prestador') {
         const dono = esc.user && (esc.user.role === 'admin' || esc.onde.created_by_id === esc.user.id);
@@ -372,6 +373,7 @@ function repositorio(nome) {
 
       if (nome === 'ServiceRequest') {
         registro.provider_user_id = registro.provider_id ? await donoDoPrestador(f, registro.provider_id) : '';
+        registro.status = 'Pendente';
       }
 
       if (cfg.acesso === 'prestador') {
@@ -380,6 +382,13 @@ function repositorio(nome) {
         const ref = await addDoc(collection(f.db, cfg.col), publico);
         await setDoc(doc(f.db, cfg.colPrivada, ref.id), { ...privado, created_by_id: user.id, created_by: user.email });
         return juntarPrestador({ ...publico, id: ref.id }, privado);
+      }
+
+      // Uma avaliação por pedido: o id dela é o id do pedido (as regras exigem).
+      if (nome === 'ServiceReview') {
+        if (!registro.request_id) throw new ErroApi('Avaliação sem pedido.', 400);
+        await setDoc(doc(f.db, cfg.col, String(registro.request_id)), registro);
+        return { ...registro, id: String(registro.request_id) };
       }
 
       const ref = await addDoc(collection(f.db, cfg.col), registro);
@@ -540,10 +549,18 @@ async function listarPrestadoresPublicos({ occupation, provider_id, page = 1, li
   return { ok: true, providers: pagina, page: pag, limit: lim, has_more: inicio + lim < lista.length };
 }
 
+async function servicosAprovados() {
+  const [lista, prestadores] = await Promise.all([
+    entities.ServiceListing.filter({ active: true }, '-created_date'),
+    entities.ServiceProvider.filter({ verified: true }),
+  ]);
+  return servicosDeAprovados(lista, prestadores);
+}
+
 async function buscarServicos({ query: termo = '', limit = 8 } = {}) {
   const q = String(termo).trim().toLowerCase();
   if (!q) return { services: [] };
-  const lista = await entities.ServiceListing.filter({ active: true });
+  const lista = await servicosAprovados();
   const services = lista
     .filter((s) => [s.title, s.category, s.description].some((v) => String(v || '').toLowerCase().includes(q)))
     .slice(0, limit);
@@ -566,6 +583,7 @@ const FUNCOES_LOCAIS = {
   adminDashboardData: async () => ({ data: await dadosDoAdmin() }),
   listPublicProviders: async (p) => ({ data: await listarPrestadoresPublicos(p) }),
   searchServices: async (p) => buscarServicos(p),
+  listFeaturedServices: async ({ limit = 6 } = {}) => ({ services: (await servicosAprovados()).slice(0, limit) }),
   getRecommendations: async () => ({ data: { recommendations: [] } }),
   getProviderFounderStatus: async () => ({ data: null }),
   getFounderStats: async () => ({ data: { unavailable: true } }),

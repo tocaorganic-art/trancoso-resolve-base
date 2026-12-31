@@ -116,3 +116,27 @@ test('coleções de dono, fotos, assinatura e admin', async () => {
   await assertFails(getDocs(collection(db('adm', 'adm@x.com'), 'outra_colecao')));
   await assertFails(addDoc(collection(ana, 'resolve_pagamentos'), { valor: 1 }));
 });
+
+test('serviço só no próprio perfil; avaliação só de pedido concluído', async () => {
+  await env.clearFirestore();
+  await semRegras(async (fs) => setDoc(doc(fs, 'resolve_prestadores/p1'), { created_by_id: 'ana', verified: true }));
+  const ana = db('ana', 'ana@x.com');
+  const cli = db('cli', 'cli@x.com');
+  const bia = db('bia', 'bia@x.com');
+  await assertSucceeds(addDoc(collection(ana, 'resolve_servicos'), { created_by_id: 'ana', provider_id: 'p1' }));
+  await assertFails(addDoc(collection(bia, 'resolve_servicos'), { created_by_id: 'bia', provider_id: 'p1' }));
+  await assertFails(addDoc(collection(bia, 'resolve_servicos'), { created_by_id: 'bia' }));
+
+  const base = { created_by_id: 'cli', provider_id: 'p1', provider_user_id: 'ana' };
+  await assertFails(setDoc(doc(cli, 'resolve_pedidos/r0'), { ...base, status: 'Concluído' }));
+  await assertSucceeds(setDoc(doc(cli, 'resolve_pedidos/r1'), { ...base, status: 'Pendente' }));
+  const nota = { created_by_id: 'cli', request_id: 'r1', provider_id: 'p1', rating: 5 };
+  await assertFails(setDoc(doc(cli, 'resolve_avaliacoes/r1'), nota));
+  await assertFails(updateDoc(doc(cli, 'resolve_pedidos/r1'), { status: 'Concluído' }));
+  await assertSucceeds(updateDoc(doc(ana, 'resolve_pedidos/r1'), { status: 'Concluído' }));
+  await assertFails(setDoc(doc(bia, 'resolve_avaliacoes/r1'), { ...nota, created_by_id: 'bia' }));
+  await assertFails(setDoc(doc(cli, 'resolve_avaliacoes/outra'), nota));
+  await assertFails(setDoc(doc(cli, 'resolve_avaliacoes/r1'), { ...nota, rating: 50 }));
+  await assertSucceeds(setDoc(doc(cli, 'resolve_avaliacoes/r1'), nota));
+  await assertFails(setDoc(doc(cli, 'resolve_avaliacoes/r1'), { ...nota, rating: 1 }));
+});

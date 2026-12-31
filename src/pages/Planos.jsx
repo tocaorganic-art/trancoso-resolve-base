@@ -260,7 +260,7 @@ export default function PlanosPage() {
         </div>
 
         <div className="bg-orange-900/20 border border-orange-700/50 rounded-xl p-4 text-sm text-orange-200 text-center mb-8">
-          <strong>Transparência total:</strong> Plano Profissional de R$ 59,99 por mês e sem renovação automática. Depois, R$ 59,99 por mês somente se você optar por assinar. Sem comissão sobre seus serviços: você negocia diretamente com o cliente e fica com 100% do valor.
+          <strong>Transparência total:</strong> Plano Profissional de R$ 59,99 por mês, somente se você optar por assinar, sem renovação automática. Sem comissão sobre seus serviços: você negocia diretamente com o cliente e fica com 100% do valor.
         </div>
 
         {/* Prova social */}

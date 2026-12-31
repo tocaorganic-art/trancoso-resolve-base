@@ -17,7 +17,7 @@ test('termos pagamento direto sem promessas',()=>{
 test('cadastro ajuda rodape privacidade',()=>{
  assert.match(read('src/pages/CadastroNovo.jsx'),/Termos de Serviço/);
  assert.doesNotMatch(read('src/pages/CadastroNovo.jsx'),/grátis|gratuito|criarTrialPrestador/i);
- assert.match(read('src/App.jsx'),/path="\/Ajuda"/);
+ assert.match(read('src/App.jsx'),/path="\/ajuda"/);
  const l=read('src/Layout.jsx'); for(const x of ['/ajuda','/ComoFunciona','/Seguranca','/TermosDeServico']) assert.ok(l.includes(x));
  assert.match(read('src/pages/PoliticaPrivacidade.jsx'),/Compartilhamentos/);
  assert.doesNotMatch(read('src/pages/Seguranca.jsx'),/Feedbacks reais|Nunca vendemos ou compartilhamos/);

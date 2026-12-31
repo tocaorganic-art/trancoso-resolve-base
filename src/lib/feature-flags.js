@@ -12,3 +12,7 @@ export const AI_CHAT_SUSPENDED = true;
 // assinatura enquanto o app roda só no Firebase grátis; o plano Profissional segue
 // grátis (a oferta pública já diz "grátis até 12/01/2027"). Ligar só com o ok dele.
 export const PAGAMENTOS_ATIVOS = false;
+
+// 31/12/2026: o botão "Chamar no WhatsApp" do perfil ficava sempre desligado (o perfil público
+// não expõe contato). Escondido até o Tony decidir se o cliente fala direto ou pela equipe.
+export const CONTATO_DIRETO_WHATSAPP = false;
